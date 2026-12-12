@@ -1,8 +1,9 @@
 // جسر الأبلكيشن: دخول جوجل من الموبايل نفسه، وزرار الرجوع.
 // الصفحة نفسها (index.html) بتشوف window.MizanNative موجود ولا لأ وتتصرف على أساسه.
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
+import { LocalNotifications } from '@capacitor/local-notifications';
 
 window.MizanNative = {
   isNative: () => Capacitor.isNativePlatform(),
@@ -17,7 +18,50 @@ window.MizanNative = {
 
   signOut: () => FirebaseAuthentication.signOut().catch(() => {}),
   exitApp: () => App.exitApp(),
+
+  // لون أيقونات شريط الحالة حسب الثيم: غامقة على الفاتح، فاتحة على الليلي.
+  bars: (dark) => SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {}),
+
+  // إشعارات الموبايل: كلها بتتجدول على الموبايل نفسه، من غير سيرفر.
+  notif: {
+    ask: async () => (await LocalNotifications.requestPermissions()).display,
+    // بيمسح المجدول (ما عدا تذكير النصايح رقم 3) ويجدول القايمة من الأول.
+    plan: async (list) => {
+      const pend = await LocalNotifications.getPending();
+      const old = pend.notifications.filter((n) => n.id !== 3).map((n) => ({ id: n.id }));
+      if (old.length) await LocalNotifications.cancel({ notifications: old });
+      if (!list || !list.length) return;
+      await LocalNotifications.schedule({ notifications: list.map(toNative) });
+    },
+    once: async (n) => {
+      await LocalNotifications.cancel({ notifications: [{ id: n.id }] }).catch(() => {});
+      await LocalNotifications.schedule({ notifications: [toNative(n)] });
+    },
+    cancel: (ids) => LocalNotifications.cancel({ notifications: ids.map((id) => ({ id })) }).catch(() => {}),
+  },
 };
+
+function toNative(n) {
+  return {
+    id: n.id,
+    title: n.title,
+    body: n.body,
+    largeBody: n.body,
+    smallIcon: 'ic_stat_mizan',
+    iconColor: '#4C4DDC',
+    extra: { to: n.to || '' },
+    schedule: n.every
+      ? { on: { hour: n.hour, minute: n.minute }, allowWhileIdle: true }
+      : { at: new Date(n.at), allowWhileIdle: true },
+  };
+}
+
+// الضغط على الإشعار بيفتح المكان بتاعه جوه التطبيق.
+LocalNotifications.addListener('localNotificationActionPerformed', (a) => {
+  const to = a && a.notification && a.notification.extra ? a.notification.extra.to : '';
+  const open = () => (window.MizanOpen ? window.MizanOpen(to) : setTimeout(open, 300));
+  open();
+});
 
 // زرار الرجوع: لو الصفحة قافلة نافذة أو رجعت تبويب، سيبها؛ غير كده اخرج.
 App.addListener('backButton', () => {

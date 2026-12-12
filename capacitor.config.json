@@ -3,7 +3,7 @@
   "appName": "ميزان",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#0F1113"
+    "backgroundColor": "#F4F5FA"
   },
   "plugins": {
     "SystemBars": {
@@ -12,7 +12,13 @@
     },
     "FirebaseAuthentication": {
       "skipNativeAuth": true,
-      "providers": ["google.com"]
+      "providers": [
+        "google.com"
+      ]
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_mizan",
+      "iconColor": "#4C4DDC"
     }
   }
 }
