@@ -691,6 +691,32 @@ i.ei svg{width:100%;height:100%}
 .ccline .ic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
 .ccline .ic svg{width:18px;height:18px}.ccline .tm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .ccline .tm b{font-size:14px}.ccline .tm i{font-style:normal;font-size:12px;color:var(--sub)}.ccline .v{font-weight:700;font-size:16px;color:var(--red)}
+/* 2.5: accounts, needs-an-answer, wealth, ask */
+.nsec{margin-bottom:12px}.nst{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;margin:2px 2px 8px}
+.nst .chn{font-size:12.5px;color:var(--acc);font-weight:600;cursor:pointer}
+.hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.ncard{flex:0 0 84%;scroll-snap-align:start;background:var(--pa);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.ncard:only-child{flex-basis:100%}
+.ncard .nh{display:flex;align-items:center;gap:8px}.ncard .nh svg{width:18px;height:18px;color:var(--acc);flex:none}
+.ncard .nh b{flex:1;font-size:14px}.ncard p{font-size:12.5px;color:var(--sub);line-height:1.7;margin:0}
+.xb.sm{width:26px;height:26px}
+.acard{flex:0 0 46%;scroll-snap-align:start;background:var(--pa);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:start;display:flex;flex-direction:column;gap:4px;color:var(--text);font:inherit;cursor:pointer;min-width:0}
+.acard .an{font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acard .av{font-size:18px;font-weight:700}.acard .av.neg{color:var(--red)}.acard .ak{font-size:11px;color:var(--sub)}
+.acard.add{flex-basis:22%;align-items:center;justify-content:center;border-style:dashed;color:var(--acc)}.acard.add svg{width:22px;height:22px}
+.wl{font-size:13px;color:var(--sub)}.wv{font-size:30px;font-weight:800;margin-top:2px}.wv small{font-size:14px;color:var(--sub);font-weight:500}.wv.neg{color:var(--red)}
+.wrow{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line2);font-size:13.5px}.wrow b.neg{color:var(--red)}
+.sgh{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.3px;margin:14px 4px 6px}
+.accrow{display:flex;align-items:center;gap:7px;overflow-x:auto;margin:6px 0 4px;scrollbar-width:none}.accrow::-webkit-scrollbar{display:none}
+.accrow .al{font-size:12px;color:var(--sub);flex:none}.accrow .chip{flex:none;padding:6px 11px;font-size:12.5px}
+.askc{padding:12px}.chatbox{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;margin-bottom:10px}
+.msg{align-self:flex-start;max-width:88%;background:var(--inset);border:1px solid var(--line2);border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:13.5px;line-height:1.75}
+.msg.me{align-self:flex-end;background:var(--acc);color:#fff;border-color:transparent;border-radius:14px 14px 4px 14px}
+[dir="rtl"] .msg{border-radius:14px 14px 4px 14px}[dir="rtl"] .msg.me{border-radius:14px 14px 14px 4px}
+.askq{margin-bottom:10px}.askq .chip{font-size:12.5px;padding:7px 11px}
+.askf{display:flex;gap:8px}.askf input{flex:1}.askf .ib{width:44px;height:44px;flex:none;background:var(--acc);color:#fff;border:none}
+.spr .rk{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -708,8 +734,17 @@ appId:"1:147347678300:web:b3fd9d3fc8640d11483299"};
 const FB_ON=firebaseConfig.apiKey!=="YOUR_API_KEY";
 const K={data:"mizan_data_v1",lang:"mizan_lang",theme:"mizan_theme",cur:"mizan_currency",sync:"mizan_sync_code"};
 /* Keep APP_VER equal to version.json — the Android workflow fails the build if they drift. */
-const APP_VER="2.4.0";
-const CHANGES={"2.4.0":[
+const APP_VER="2.5.0";
+const CHANGES={"2.5.0":[
+ "حساباتك وكروتك بتظهر لوحدها من رسايل البنك، وميزان بيقولك «الكارت ده لسه مش متضاف»",
+ "الرصيد بييجي من آخر رسالة بنك فيها «الرصيد المتاح»، ولو مفيش، بتكتبه مرة واحدة وميزان يكمّل عليه",
+ "قسم «محتاج رد منك» في الرئيسية، وتحته حساباتك وأرصدتها",
+ "التحويل بين حساباتك بيتسجّل تحويل، مش مصروف",
+ "«فلوسي»: صافي فلوسك، يعني الحسابات والاستثمار والأهداف ناقص الديون والجمعيات والكريدت",
+ "تبويب «اسأل»: اسأل ميزان صرفت كام، أو في محل معيّن، أو هتوصل لهدفك إمتى. والنصايح بقت تحته",
+ "الإعدادات اتقسمت مجموعات، ومعاها قواعد المحلات والكروت المتجاهلة",
+ "آخر الحركات بتبين اسم المحل الأول، وتحته البند"],
+"2.4.0":[
  "فلتر للرسايل: تختار أنواع الحركات والبنوك اللي ميزان يقراها",
  "رسالة المرتب بتظهر الأول ومتعلّمة «قبض»، والدورة الجديدة بتبدأ منها",
  "الكريدت كارت: الصرف بيتحسب وقت ما تصرف، والسداد مش بيتحسب مصروف تاني. وفي الرئيسية هتشوف عليك كام للكارت",
@@ -974,7 +1009,7 @@ payoffPlan:"ترتيب سداد الديون",doneBy:m=>`يخلص ${m}`,payMore:
 boostT:n=>`زوّد قسط «${n}» بـ ٥٠٠`,
 boostB:(n,v,c)=>`يخلص في ${n} شهر بدل ما هو، وتوفّر ${v} ${c} فوايد.`,boostA:"عدّل القسط",
 moreIns:n=>`شوف ${n} كمان`,less:"اعرض أقل",
-notePh:"اكتب الحاجة… (جمعية، إيجار، بنزين)",smsTitle:"حركة من البنك",smsFiltT:"فلتر الرسايل",smsFiltB:"اختار أنواع الحركات والجهات اللي ميزان يقراها. اللي تشيله مش هيظهرلك.",smsFiltK:"نوع الحركة",smsFiltS:"الجهة",smsKCard:"مشتريات بالكارت",smsKIpn:"تحويلات",smsKIn:"فلوس داخلة",smsCcPay:"سداد الكريدت",smsThndr:"ثندر",smsSal:"شكله القبض. هيتسجّل «قبض» والدورة الجديدة هتبدأ منه.",smsCcB:"صرف بالكريدت كارت: هيتحسب مصروف دلوقتي، ويزوّد اللي عليك للكارت.",thndrIn:"فلوس طالعة من ثندر لحسابك: هتتسجّل دخل.",thndrOut:"فلوس داخلة ثندر: سجّلها في بند الاستثمار.",thndrSrc:"سحب من ثندر",ccPayT:"سداد الكريدت كارت",ccPayB:v=>`ده مش مصروف جديد، لأن اللي صرفته بالكارت اتحسب وقت ما صرفته. السداد بيقلّل اللي عليك للكارت (عليك دلوقتي ${v}).`,ccPaySave:"سجّل السداد",ccPaid:v=>`اتسجّل السداد. فاضل عليك للكارت ${v}`,ccOwedT:"الكريدت كارت",ccOwedB:"اللي عليك للكارت. دوس عشان تسجّل سداد.",notifB:"ثندر ومعاه إنستاباي ساعات بيحوّلوا من غير رسالة، وبيبعتوا إشعار بس. فعّل الوصول للإشعارات عشان ميزان يلقطها. لو الاختيار مقفول: من معلومات التطبيق دوس على النقط التلاتة واختار «السماح بالإعدادات المقيدة».",notifOn:"اسمح بقراية إشعارات ثندر",notifOff:"وقّف قراية الإشعارات",notifGo:"فعّل «ميزان» من الشاشة اللي هتفتح وارجع",notifOk:"تمام، إشعارات ثندر هتتقرا",hGams:x=>`دي أقساط الجمعيات: ${x}`,notThis:"مش دي",svGams:n=>n>1?`اتسجّل ${n} أقساط جمعيات`:"اتسجّل قسط الجمعية",svSaved:(v,n)=>`اتسجّل، ووفرت ${v} من «${n}»`,svLeft:(v,n)=>`اتسجّل. فاضلك ${v} في «${n}»`,smsOldT:"اقرا الرسايل القديمة",smsOldB:"ميزان هيقرا رسايل البنك القديمة اللي لسه على موبايلك. اللي اتقرا قبل كده مش هيتكرر.",smsR30:"آخر شهر",smsR90:"آخر ٣ شهور",smsRAll:"كل الرسايل",smsReading:"بقرا الرسايل…",smsListB:"خلّص الواضح بضغطة، والباقي نعدّي عليه واحدة واحدة.",smsAutoKnown:"سجّل المحلات اللي عارف بندها",smsIgSelf:"تجاهل التحويلات بين حساباتك",smsIgDup:"تجاهل اللي شكلها متسجّلة",smsIgOld:"تجاهل اللي قبل الدورة دي",smsOneByOne:"نعدّي عليهم واحدة واحدة",smsSaved:n=>`اتسجّل ${n}`,smsIgnored:n=>`اتجاهل ${n}`,smsSet:"رسايل البنك والمحافظ",smsPriv:"ميزان بيقرا رسايل البنوك والمحافظ وإنستاباي على موبايلك بس، ويسألك كل حركة دي إيه. نص الرسالة مش بيتحفظ ولا بيترفع: بيتحفظ المبلغ والتاريخ واسم الجهة بس.",smsOn:"شغّل قراية الرسايل",smsOff:"وقّف قراية الرسايل",smsNow:"افحص الرسايل دلوقتي",smsNoPerm:"محتاج إذن قراية الرسايل من إعدادات الموبايل",smsErr:"معرفتش أقرا الرسايل",smsNew:n=>n===1?"لقيت حركة جديدة":`لقيت ${n} ${n<=10?"حركات جديدة":"حركة جديدة"}`,smsNone:"مفيش حركات جديدة",smsQT:n=>n===1?"حركة من البنك مستنياك":`${n} ${n<=10?"حركات":"حركة"} من البنك مستنياك`,smsQB:"قولّي كل واحدة كانت إيه، وتقدر تقسمها على أكتر من بند.",smsGo:"صنّفها",smsOfferT:"خلّي ميزان يقرا رسايل البنك",smsOfferB:"كل تحويل أو شراية بالكارت أو إنستاباي هتظهرلك هنا تقول دي إيه.",smsCard:"بنك",bkAhly:"الأهلي",bkMisr:"بنك مصر",smsCredit:"كريدت كارت",smsSelf:(a,b)=>`شكله تحويل بين حساباتك (${a} ← ${b}). لو كده اختار «تجاهل» ومش هيتحسب مصروف.`,smsCash:"سحب كاش",smsIpn:"إنستاباي",smsWallet:"محفظة",smsDup:"شكلك سجّلتها قبل كده. لو كده اختار «تجاهل».",smsCashB:"لو هتصرف الكاش بعدين، اختار «تجاهل» وسجّل اللي تصرفه منه.",smsLeft:n=>`فاضل ${n}`,smsSkip:"تجاهل",noteShort:"ملاحظة (اختياري)",
+notePh:"اكتب الحاجة… (جمعية، إيجار، بنزين)",smsTitle:"حركة من البنك",accDebit:"كارت ديبت",accCredit:"كريدت كارت",accPrepaid:"كارت مسبق الدفع",accAccount:"حساب بنكي",accWallet:"محفظة",accCash:"كاش",accEditT:"تعديل الحساب",accAddT:"ضيف حساب",accFrom:(b,l)=>`لقيته في رسايل ${b} بالرقم اللي آخره ${l}.`,accName:"اسم الحساب",accKind:"النوع",accBalNow:"الرصيد دلوقتي",accLimitNow:"الحد المتاح دلوقتي",accBankBal:(v,d)=>`آخر رصيد في رسايل البنك: ${v} (${d}). ميزان بيحدّثه لوحده مع كل رسالة.`,accBalB:"اكتب رصيدك دلوقتي مرة واحدة، وميزان يكمّل عليه من الحركات.",accIgnore:"تجاهل الكارت ده",accIgnored:"اتجاهل، ورسايله مش هتظهر",needsT:"محتاج رد منك",accNewT:x=>`${x} لسه مش متضاف`,accNewB:(b,k)=>`${k} من ${b}. ضيفه عشان حركاته تتحسب على حسابه.`,accNewBal:v=>`رصيده في آخر رسالة ${v}.`,accAddIt:"ضيفه",accsT:"حساباتك",accNoBal:"اكتب رصيده",accAvail:"متاح",netW:"صافي فلوسك",netWB:"حساباتك واستثمارك وأهدافك، ناقص الديون والجمعيات والكريدت.",wCash:"في الحسابات",wxInv:"الاستثمار",wxSav:"الأهداف",wDebts:"الديون",wxGam:"باقي الجمعيات",wCc:"الكريدت كارت",accNewTag:"جديد",accFromBank:"الرصيد من البنك",accNone:"لسه مفيش حسابات. هتظهر لوحدها من رسايل البنك، أو ضيفها بنفسك.",rulesT:"قواعد المحلات",rulesB:"كل محل صنّفته قبل كده، ميزان بيحطه في نفس البند لوحده. غيّر البند أو امسح القاعدة من هنا.",rulesNone:"لسه مفيش قواعد. هتتعمل لوحدها لما تصنّف حركات من البنك.",ignT:"الكروت المتجاهلة",ignB:"رسايل الكروت دي مش بتتقرا.",ignBack:"رجّعه",ignNone:"مفيش كروت متجاهلة.",smsIsTrf:"ده تحويل بين حساباتي",accTo:"على:",accFrom2:"من:",hWealth:"فلوسي",mWealth:"حساباتك وصافي فلوسك",gAcc:"الحساب",gAuto:"التلقائي",gMoney:"فلوسك",gPref:"التفضيلات",gData:"البيانات",tAsk:"اسأل",hAsk:"اسأل ميزان",advTitle:"نصايح ميزان",askPh:"اسأل أي حاجة عن فلوسك…",askSend:"ابعت",askPriv:"الردود من بياناتك على موبايلك، ومفيش حاجة بتطلع برّه.",askSpend:"صرفت كام الدورة دي؟",askTop:"أكتر بنود صرفت فيها",askCmp:"مقارنة باللي فاتت",askToday:"متاح أصرف كام النهاردة؟",askGoal:"هوصل لهدفي إمتى؟",askWorth:"فلوسي كام؟",askRoast:"اقسى عليّا",aHi:n=>`أهلًا${n?" يا "+n:""}. اسألني عن صرفك أو أهدافك أو فلوسك.`,aFav:(k,n)=>`على فكرة، روحت «${k}» ${n} مرات الدورة دي.`,aNoData:"لسه مفيش صرف متسجّل في الدورة دي.",aRoast:(c,v,up)=>`بصراحة؟ «${c}» واكل ${v} الدورة دي، وده أكتر بند عندك.${up}`,aRoastUp:v=>` وصارف ${v} زيادة عن الدورة اللي فاتت. هدّي شوية.`,aShop:(k,v,n,a,an)=>`صرفت ${v} في «${k}» الدورة دي (${n} مرة). ومن أول ما بدأت تسجّل: ${a} في ${an} مرة.`,aCat:(c,v,x)=>`صرفت ${v} في «${c}» الدورة دي.${x}`,aCatLeft:v=>` فاضلك ${v} من ميزانيته.`,aCatOver:v=>` عدّيت ميزانيته بـ ${v}.`,aTop:"أكتر بنود الدورة دي:",aCmp:(a,b,x)=>`الدورة دي صرفت ${a}، واللي فاتت ${b}. ${x}`,aMore:v=>`يعني ${v} زيادة.`,aLess:v=>`يعني وفرت ${v}.`,aCmpNone:a=>`الدورة دي صرفت ${a}، ومفيش دورة قبلها متسجّلة أقارن بيها.`,aToday:(a,b)=>`متاح تصرف ${a} النهاردة، وفاضل للدورة ${b}.`,aNoPay:"سجّل قبضك الأول عشان أقدر أحسب.",aNoGoal:"مفيش أهداف لسه. ضيف هدف من تبويب الأهداف.",aGoal:(n,a,b,e,nd)=>`«${n}»: معاك ${a} من ${b}. هتوصل حوالي ${e}.${nd?` عشان توصل في ميعادك محتاج ${nd} في الشهر.`:""}`,aGoalNoEta:"لما تحدد مبلغ شهري",aWorth:(n,c,d)=>`صافي فلوسك ${n}. في حساباتك ${c}، وعليك ${d}.`,aCc:v=>`عليك للكريدت كارت ${v}.`,aNoGam:"مفيش جمعيات شغالة.",aGam:(n,a,l,x)=>`«${n}»: قسطها ${a}، فاضل ${l} أقساط. ${x}`,aGamTook:"قبضتها خلاص.",aGamTurn:k=>k<=0?"دورك الشهر ده.":`دورك بعد ${k} شهر.`,aSpend:(v,p,n)=>`صرفت ${v} ${p} في ${n} حركة.`,aCycle:"الدورة دي",aMonth:"الشهر ده",aDunno:"لسه مش فاهم السؤال ده. جرّب تسأل عن محل أو بند، أو اختار سؤال من تحت.",smsFiltT:"فلتر الرسايل",smsFiltB:"اختار أنواع الحركات والجهات اللي ميزان يقراها. اللي تشيله مش هيظهرلك.",smsFiltK:"نوع الحركة",smsFiltS:"الجهة",smsKCard:"مشتريات بالكارت",smsKIpn:"تحويلات",smsKIn:"فلوس داخلة",smsCcPay:"سداد الكريدت",smsThndr:"ثندر",smsSal:"شكله القبض. هيتسجّل «قبض» والدورة الجديدة هتبدأ منه.",smsCcB:"صرف بالكريدت كارت: هيتحسب مصروف دلوقتي، ويزوّد اللي عليك للكارت.",thndrIn:"فلوس طالعة من ثندر لحسابك: هتتسجّل دخل.",thndrOut:"فلوس داخلة ثندر: سجّلها في بند الاستثمار.",thndrSrc:"سحب من ثندر",ccPayT:"سداد الكريدت كارت",ccPayB:v=>`ده مش مصروف جديد، لأن اللي صرفته بالكارت اتحسب وقت ما صرفته. السداد بيقلّل اللي عليك للكارت (عليك دلوقتي ${v}).`,ccPaySave:"سجّل السداد",ccPaid:v=>`اتسجّل السداد. فاضل عليك للكارت ${v}`,ccOwedT:"الكريدت كارت",ccOwedB:"اللي عليك للكارت. دوس عشان تسجّل سداد.",notifB:"ثندر ومعاه إنستاباي ساعات بيحوّلوا من غير رسالة، وبيبعتوا إشعار بس. فعّل الوصول للإشعارات عشان ميزان يلقطها. لو الاختيار مقفول: من معلومات التطبيق دوس على النقط التلاتة واختار «السماح بالإعدادات المقيدة».",notifOn:"اسمح بقراية إشعارات ثندر",notifOff:"وقّف قراية الإشعارات",notifGo:"فعّل «ميزان» من الشاشة اللي هتفتح وارجع",notifOk:"تمام، إشعارات ثندر هتتقرا",hGams:x=>`دي أقساط الجمعيات: ${x}`,notThis:"مش دي",svGams:n=>n>1?`اتسجّل ${n} أقساط جمعيات`:"اتسجّل قسط الجمعية",svSaved:(v,n)=>`اتسجّل، ووفرت ${v} من «${n}»`,svLeft:(v,n)=>`اتسجّل. فاضلك ${v} في «${n}»`,smsOldT:"اقرا الرسايل القديمة",smsOldB:"ميزان هيقرا رسايل البنك القديمة اللي لسه على موبايلك. اللي اتقرا قبل كده مش هيتكرر.",smsR30:"آخر شهر",smsR90:"آخر ٣ شهور",smsRAll:"كل الرسايل",smsReading:"بقرا الرسايل…",smsListB:"خلّص الواضح بضغطة، والباقي نعدّي عليه واحدة واحدة.",smsAutoKnown:"سجّل المحلات اللي عارف بندها",smsIgSelf:"تجاهل التحويلات بين حساباتك",smsIgDup:"تجاهل اللي شكلها متسجّلة",smsIgOld:"تجاهل اللي قبل الدورة دي",smsOneByOne:"نعدّي عليهم واحدة واحدة",smsSaved:n=>`اتسجّل ${n}`,smsIgnored:n=>`اتجاهل ${n}`,smsSet:"رسايل البنك والمحافظ",smsPriv:"ميزان بيقرا رسايل البنوك والمحافظ وإنستاباي على موبايلك بس، ويسألك كل حركة دي إيه. نص الرسالة مش بيتحفظ ولا بيترفع: بيتحفظ المبلغ والتاريخ واسم الجهة بس.",smsOn:"شغّل قراية الرسايل",smsOff:"وقّف قراية الرسايل",smsNow:"افحص الرسايل دلوقتي",smsNoPerm:"محتاج إذن قراية الرسايل من إعدادات الموبايل",smsErr:"معرفتش أقرا الرسايل",smsNew:n=>n===1?"لقيت حركة جديدة":`لقيت ${n} ${n<=10?"حركات جديدة":"حركة جديدة"}`,smsNone:"مفيش حركات جديدة",smsQT:n=>n===1?"حركة من البنك مستنياك":`${n} ${n<=10?"حركات":"حركة"} من البنك مستنياك`,smsQB:"قولّي كل واحدة كانت إيه، وتقدر تقسمها على أكتر من بند.",smsGo:"صنّفها",smsOfferT:"خلّي ميزان يقرا رسايل البنك",smsOfferB:"كل تحويل أو شراية بالكارت أو إنستاباي هتظهرلك هنا تقول دي إيه.",smsCard:"بنك",bkAhly:"الأهلي",bkMisr:"بنك مصر",smsCredit:"كريدت كارت",smsSelf:(a,b)=>`شكله تحويل بين حساباتك (${a} ← ${b}). لو كده اختار «تجاهل» ومش هيتحسب مصروف.`,smsCash:"سحب كاش",smsIpn:"إنستاباي",smsWallet:"محفظة",smsDup:"شكلك سجّلتها قبل كده. لو كده اختار «تجاهل».",smsCashB:"لو هتصرف الكاش بعدين، اختار «تجاهل» وسجّل اللي تصرفه منه.",smsLeft:n=>`فاضل ${n}`,smsSkip:"تجاهل",noteShort:"ملاحظة (اختياري)",
 hSalary:"هيتسجّل كقبض، والخطة هتبدأ من النهاردة",
 hGam:(n,v)=>`قسط «${n}» — ${v}`,hFix:n=>`ثابت: ${n}`,hCat:n=>`تصنيف: ${n}`,
 svSal:d=>`اتسجّل. يوم قبضك بقى ${d}`,
@@ -1197,7 +1232,7 @@ payoffPlan:"Debt payoff order",doneBy:m=>`clear by ${m}`,payMore:"Set a monthly 
 boostT:n=>`Add 500 to "${n}"`,
 boostB:(n,v,c)=>`It clears in ${n} months instead, and saves ${v} ${c} of interest.`,boostA:"Change the payment",
 moreIns:n=>`Show ${n} more`,less:"Show less",
-notePh:"What was it… (gameya, rent, fuel)",smsTitle:"Bank message",smsFiltT:"Message filter",smsFiltB:"Choose which kinds and senders Mizan reads. Unticked ones will not show up.",smsFiltK:"Kind",smsFiltS:"Sender",smsKCard:"Card purchases",smsKIpn:"Transfers",smsKIn:"Money in",smsCcPay:"Credit card payment",smsThndr:"Thndr",smsSal:"Looks like your pay. It will be logged as payday and start the new cycle.",smsCcB:"Credit card spending: counted now, and adds to what you owe the card.",thndrIn:"Money from Thndr to your bank: logged as income.",thndrOut:"Money into Thndr: log it under investing.",thndrSrc:"Thndr withdrawal",ccPayT:"Credit card payment",ccPayB:v=>`Not new spending: card purchases were counted when made. Paying lowers what you owe the card (now ${v}).`,ccPaySave:"Log payment",ccPaid:v=>`Payment logged. You owe the card ${v}`,ccOwedT:"Credit card",ccOwedB:"What you owe the card. Tap to log a payment.",notifB:"Thndr and InstaPay sometimes move money with only a notification. Allow notification access so Mizan can catch them. If it is greyed out: App info, three dots, Allow restricted settings.",notifOn:"Allow reading Thndr notifications",notifOff:"Stop reading notifications",notifGo:"Turn on Mizan in the screen that opens, then come back",notifOk:"Thndr notifications will be read",hGams:x=>`Gameya instalments: ${x}`,notThis:"Not this",svGams:n=>n>1?`${n} gameya instalments logged`:"Gameya instalment logged",svSaved:(v,n)=>`Logged. You saved ${v} on ${n}`,svLeft:(v,n)=>`Logged. ${v} left in ${n}`,smsOldT:"Read older messages",smsOldB:"Mizan reads the older bank messages still on your phone. Anything read before is not added twice.",smsR30:"Last month",smsR90:"Last 3 months",smsRAll:"All messages",smsReading:"Reading messages…",smsListB:"Clear the obvious ones in one tap, then go through the rest.",smsAutoKnown:"Log shops with a known category",smsIgSelf:"Skip transfers between your accounts",smsIgDup:"Skip ones that look logged",smsIgOld:"Skip ones before this cycle",smsOneByOne:"Go one by one",smsSaved:n=>`Logged ${n}`,smsIgnored:n=>`Skipped ${n}`,smsSet:"Bank & wallet messages",smsPriv:"Mizan reads messages from banks, wallets and InstaPay on your phone only, and asks what each one was. The text is never saved or uploaded: only the amount, date and sender are kept.",smsOn:"Turn on message reading",smsOff:"Turn off message reading",smsNow:"Check messages now",smsNoPerm:"Allow SMS access in phone settings",smsErr:"Could not read messages",smsNew:n=>`Found ${n} new`,smsNone:"No new transactions",smsQT:n=>n===1?"1 bank transaction waiting":`${n} bank transactions waiting`,smsQB:"Tell me what each was; you can split it too.",smsGo:"Sort",smsOfferT:"Let Mizan read bank messages",smsOfferB:"Card, transfer and InstaPay messages show up here to sort.",smsCard:"Bank",bkAhly:"NBE",bkMisr:"Banque Misr",smsCredit:"Credit card",smsSelf:(a,b)=>`Looks like a transfer between your accounts (${a} → ${b}). If so, choose Skip.`,smsCash:"Cash withdrawal",smsIpn:"InstaPay",smsWallet:"Wallet",smsDup:"Looks already logged. If so, choose Skip.",smsCashB:"If you will spend the cash later, choose Skip and log what you spend.",smsLeft:n=>`${n} left`,smsSkip:"Skip",noteShort:"Note (optional)",
+notePh:"What was it… (gameya, rent, fuel)",smsTitle:"Bank message",accDebit:"Debit card",accCredit:"Credit card",accPrepaid:"Prepaid card",accAccount:"Bank account",accWallet:"Wallet",accCash:"Cash",accEditT:"Edit account",accAddT:"Add account",accFrom:(b,l)=>`Found in ${b} messages, ending ${l}.`,accName:"Account name",accKind:"Type",accBalNow:"Balance now",accLimitNow:"Available limit now",accBankBal:(v,d)=>`Last balance in bank messages: ${v} (${d}). Updated with every message.`,accBalB:"Type today's balance once; Mizan carries it forward.",accIgnore:"Ignore this card",accIgnored:"Ignored; its messages will not show",needsT:"Needs an answer",accNewT:x=>`${x} isn't added yet`,accNewB:(b,k)=>`${k} from ${b}. Add it so its transactions land in the right place.`,accNewBal:v=>`Last balance ${v}.`,accAddIt:"Add it",accsT:"Your accounts",accNoBal:"Set balance",accAvail:"available",netW:"Net worth",netWB:"Accounts, investments and goals, minus debts, gameyas and credit.",wCash:"In accounts",wxInv:"Investments",wxSav:"Goals",wDebts:"Debts",wxGam:"Gameyas left",wCc:"Credit card",accNewTag:"new",accFromBank:"balance from bank",accNone:"No accounts yet. They appear from bank messages, or add one.",rulesT:"Merchant rules",rulesB:"Shops you sorted before go to the same category automatically. Change or remove them here.",rulesNone:"No rules yet. They are made as you sort bank transactions.",ignT:"Ignored cards",ignB:"Messages from these cards are not read.",ignBack:"Restore",ignNone:"No ignored cards.",smsIsTrf:"Transfer between my accounts",accTo:"To:",accFrom2:"From:",hWealth:"My money",mWealth:"Accounts and net worth",gAcc:"Account",gAuto:"Automation",gMoney:"Your money",gPref:"Preferences",gData:"Data",tAsk:"Ask",hAsk:"Ask Mizan",advTitle:"Mizan's tips",askPh:"Ask anything about your money…",askSend:"Send",askPriv:"Answers come from your data on your phone; nothing leaves it.",askSpend:"How much did I spend this cycle?",askTop:"My top categories",askCmp:"Compared with last cycle",askToday:"How much can I spend today?",askGoal:"When will I reach my goal?",askWorth:"What am I worth?",askRoast:"Be harsh",aHi:n=>`Hi${n?" "+n:""}. Ask me about your spending, goals or money.`,aFav:(k,n)=>`By the way, ${n} visits to ${k} this cycle.`,aNoData:"No spending logged this cycle yet.",aRoast:(c,v,up)=>`Honestly? ${c} ate ${v} this cycle, your biggest category.${up}`,aRoastUp:v=>` And ${v} more than last cycle. Slow down.`,aShop:(k,v,n,a,an)=>`${v} at ${k} this cycle (${n} times). Since you started: ${a} in ${an} visits.`,aCat:(c,v,x)=>`${v} on ${c} this cycle.${x}`,aCatLeft:v=>` ${v} left in its budget.`,aCatOver:v=>` Over budget by ${v}.`,aTop:"Top categories this cycle:",aCmp:(a,b,x)=>`This cycle ${a}, last cycle ${b}. ${x}`,aMore:v=>`${v} more.`,aLess:v=>`You saved ${v}.`,aCmpNone:a=>`This cycle ${a}; no earlier cycle to compare.`,aToday:(a,b)=>`You can spend ${a} today; ${b} left this cycle.`,aNoPay:"Log your pay first so I can work it out.",aNoGoal:"No goals yet. Add one from Goals.",aGoal:(n,a,b,e,nd)=>`${n}: ${a} of ${b}. Around ${e}.${nd?` To hit your date you need ${nd} a month.`:""}`,aGoalNoEta:"once you set a monthly amount",aWorth:(n,c,d)=>`Net worth ${n}. In accounts ${c}; you owe ${d}.`,aCc:v=>`You owe the credit card ${v}.`,aNoGam:"No running gameyas.",aGam:(n,a,l,x)=>`${n}: ${a} per instalment, ${l} left. ${x}`,aGamTook:"Payout collected.",aGamTurn:k=>k<=0?"Your turn this month.":`Your turn in ${k} months.`,aSpend:(v,p,n)=>`You spent ${v} ${p} in ${n} transactions.`,aCycle:"this cycle",aMonth:"this month",aDunno:"I don't get that one yet. Ask about a shop or a category, or pick a question below.",smsFiltT:"Message filter",smsFiltB:"Choose which kinds and senders Mizan reads. Unticked ones will not show up.",smsFiltK:"Kind",smsFiltS:"Sender",smsKCard:"Card purchases",smsKIpn:"Transfers",smsKIn:"Money in",smsCcPay:"Credit card payment",smsThndr:"Thndr",smsSal:"Looks like your pay. It will be logged as payday and start the new cycle.",smsCcB:"Credit card spending: counted now, and adds to what you owe the card.",thndrIn:"Money from Thndr to your bank: logged as income.",thndrOut:"Money into Thndr: log it under investing.",thndrSrc:"Thndr withdrawal",ccPayT:"Credit card payment",ccPayB:v=>`Not new spending: card purchases were counted when made. Paying lowers what you owe the card (now ${v}).`,ccPaySave:"Log payment",ccPaid:v=>`Payment logged. You owe the card ${v}`,ccOwedT:"Credit card",ccOwedB:"What you owe the card. Tap to log a payment.",notifB:"Thndr and InstaPay sometimes move money with only a notification. Allow notification access so Mizan can catch them. If it is greyed out: App info, three dots, Allow restricted settings.",notifOn:"Allow reading Thndr notifications",notifOff:"Stop reading notifications",notifGo:"Turn on Mizan in the screen that opens, then come back",notifOk:"Thndr notifications will be read",hGams:x=>`Gameya instalments: ${x}`,notThis:"Not this",svGams:n=>n>1?`${n} gameya instalments logged`:"Gameya instalment logged",svSaved:(v,n)=>`Logged. You saved ${v} on ${n}`,svLeft:(v,n)=>`Logged. ${v} left in ${n}`,smsOldT:"Read older messages",smsOldB:"Mizan reads the older bank messages still on your phone. Anything read before is not added twice.",smsR30:"Last month",smsR90:"Last 3 months",smsRAll:"All messages",smsReading:"Reading messages…",smsListB:"Clear the obvious ones in one tap, then go through the rest.",smsAutoKnown:"Log shops with a known category",smsIgSelf:"Skip transfers between your accounts",smsIgDup:"Skip ones that look logged",smsIgOld:"Skip ones before this cycle",smsOneByOne:"Go one by one",smsSaved:n=>`Logged ${n}`,smsIgnored:n=>`Skipped ${n}`,smsSet:"Bank & wallet messages",smsPriv:"Mizan reads messages from banks, wallets and InstaPay on your phone only, and asks what each one was. The text is never saved or uploaded: only the amount, date and sender are kept.",smsOn:"Turn on message reading",smsOff:"Turn off message reading",smsNow:"Check messages now",smsNoPerm:"Allow SMS access in phone settings",smsErr:"Could not read messages",smsNew:n=>`Found ${n} new`,smsNone:"No new transactions",smsQT:n=>n===1?"1 bank transaction waiting":`${n} bank transactions waiting`,smsQB:"Tell me what each was; you can split it too.",smsGo:"Sort",smsOfferT:"Let Mizan read bank messages",smsOfferB:"Card, transfer and InstaPay messages show up here to sort.",smsCard:"Bank",bkAhly:"NBE",bkMisr:"Banque Misr",smsCredit:"Credit card",smsSelf:(a,b)=>`Looks like a transfer between your accounts (${a} → ${b}). If so, choose Skip.`,smsCash:"Cash withdrawal",smsIpn:"InstaPay",smsWallet:"Wallet",smsDup:"Looks already logged. If so, choose Skip.",smsCashB:"If you will spend the cash later, choose Skip and log what you spend.",smsLeft:n=>`${n} left`,smsSkip:"Skip",noteShort:"Note (optional)",
 hSalary:"Logged as salary — the plan starts today",
 hGam:(n,v)=>`"${n}" instalment — ${v}`,hFix:n=>`Commitment: ${n}`,hCat:n=>`Category: ${n}`,
 svSal:d=>`Logged. Your payday is now the ${d}th`,
@@ -1420,7 +1455,7 @@ function normalize(d){
  d.closed=d.closed||{};d.seen=d.seen||{};d.hid=d.hid||{};d.inbox=d.inbox||[];
  d.nset=d.nset||{on:false,time:"21:00"};
  // 2.2: bank / wallet / InstaPay messages. Only what was parsed is kept: never the text.
- d.sms=d.sms||{on:false,since:0,asked:false};d.smsQ=d.smsQ||[];d.smsSeen=d.smsSeen||{};d.smsMap=d.smsMap||{};d.ccPays=d.ccPays||[];
+ d.sms=d.sms||{on:false,since:0,asked:false};d.smsQ=d.smsQ||[];d.smsSeen=d.smsSeen||{};d.smsMap=d.smsMap||{};d.ccPays=d.ccPays||[];d.accounts=d.accounts||[];d.transfers=d.transfers||[];
  if(!d.sms.f)d.sms.f={kinds:{},srcs:{}};
  const RM={cat_food:"c_food",cat_transport:"c_transport",cat_housing:"c_housing",cat_health:"c_health",
   cat_investment:"c_invest",cat_subscriptions:"c_subs",cat_entertainment:"c_fun",cat_shopping:"c_shop",
@@ -1598,11 +1633,11 @@ function notifParse(n){
 function smsPairs(q){
  q.forEach(o=>{if(o.dir!=="out"||o.self)return;
   const i=q.find(x=>x.dir==="in"&&!x.self&&x.amt===o.amt&&x.src!==o.src&&Math.abs(x.ts-o.ts)<=10*60e3);
-  if(i){o.self=i.src;o.k2=i.k;i.self=o.src;i.gone=true}});
+  if(i){o.self=i.src;o.k2=i.k;o.acct2=i.acct;i.self=o.src;i.gone=true}});
  // Paying the card sends two messages too: the account debit and the card payment.
  q.forEach(c=>{if(c.kind!=="ccpay"||c.gone)return;
   const d=q.find(x=>x!==c&&x.dir==="out"&&x.kind!=="ccpay"&&!x.gone&&x.amt===c.amt&&Math.abs(x.ts-c.ts)<=15*60e3);
-  if(d){d.gone=true;c.k2=d.k}});
+  if(d){d.gone=true;c.k2=d.k;c.acctFrom=d.acct}});
  return q.filter(x=>!x.gone)}
 const SMS_KINDS=["card","credit","cash","ipn","wallet","ccpay","thndr","in"];
 function smsSrcKey(src){const v=smsName(src);return v}
@@ -1621,6 +1656,7 @@ async function smsPull(manual,from){
   ms.forEach(m=>{const ts=Number(m.date)||Date.now();top=Math.max(top,ts);
    const k=m.from+":"+ts;if(st.data.smsSeen[k])return;
    const x=smsParse(m.body,m.from);if(!x)return;
+   Object.assign(x,smsAcct(smsNorm(m.body),m.from));const ac=accSeen(x,ts);x.acct=ac.id;if(ac.st==="ign")return;
    smsKnow(x.src);if(!smsPass(x))return;
    st.data.smsSeen[k]=ts;
    const date=dKey(new Date(ts));
@@ -1717,7 +1753,7 @@ function smsNext(){
  if(x.kind==="ccpay"){closeAdd();ccPayAsk(x);return}
  openAdd(x.dir==="in"?"i":"e");
  if(x.dir==="in"&&x.sal){ad.pay=true;ad.next=addM(x.date,1)}
- ad.amount=String(x.amt);ad.date=x.date;ad.sms=x.k;
+ ad.amount=String(x.amt);ad.date=x.date;ad.sms=x.k;ad.acct=x.acct||null;ad.at=x.ts;
  if(x.kind==="thndr"&&x.dir==="in")ad.source=t("thndrSrc");else if(x.kind==="thndr"){ad.note="Thndr";const c=byId("c_invest")||byId("c_savings");if(c){ad.cat=c.id;ad.touchedCat=true}}
  else if(x.dir==="in")ad.source=x.sal?t("salary"):(x.hint||x.src);else{ad.note=x.hint||"";const c=byId(st.data.smsMap[smsKey(x.hint)]);if(c){ad.cat=c.id;ad.touchedCat=true}}
  sheet()}
@@ -1737,13 +1773,16 @@ function ccPaySave(k){
  const x=k?(st.data.smsQ||[]).find(z=>z.k===k):null,a=x?x.amt:Number((document.getElementById("ccA")||{}).value);
  if(!(a>0)){toast(t("needAmt"),1);return}
  st.data.ccPays.push({id:uid("ccp"),amount:a,date:x?x.date:dKey(),createdAt:Date.now()});
+ if(x&&x.acctFrom&&x.acct)st.data.transfers.push({id:uid("trf"),from:x.acctFrom,to:x.acct,amount:a,date:x.date,at:x.ts});
  ccPaySkip(k,true);toast(t("ccPaid",fmt(ccOwed())))}
 function ccPaySkip(k,quiet){if(k)st.data.smsQ=(st.data.smsQ||[]).filter(z=>z.k!==k);save();closeModal();
  if(k&&(st.data.smsQ||[]).length)setTimeout(smsList,250);else render()}
 function ccLine(){
  const used=st.data.expenses.some(e=>e.card==="credit")||(st.data.ccPays||[]).length;if(!used)return "";
  return `<div class="ccline wide" onclick="ccPayAsk(null)"><span class="ic">${I.debt}</span><span class="tm"><b>${t("ccOwedT")}</b><i>${t("ccOwedB")}</i></span><span class="v">${fmt(ccOwed())}</span></div>`}
-function smsSkip(){st.data.smsQ=(st.data.smsQ||[]).filter(x=>x.k!==ad.sms);ad.sms=null;save();
+function smsSkip(){const x0=(st.data.smsQ||[]).find(z=>z.k===ad.sms);
+ if(x0&&x0.self&&x0.acct&&x0.acct2)st.data.transfers.push({id:uid("trf"),from:x0.acct,to:x0.acct2,amount:x0.amt,date:x0.date,at:x0.ts});
+ st.data.smsQ=(st.data.smsQ||[]).filter(x=>x.k!==ad.sms);ad.sms=null;save();
  if(st.data.smsQ.length)smsNext();else{closeAdd();render()}}
 function smsDone(){if(!ad.sms)return false;
  st.data.smsQ=(st.data.smsQ||[]).filter(x=>x.k!==ad.sms);ad.sms=null;return st.data.smsQ.length>0}
@@ -1751,11 +1790,173 @@ function smsBar(){
  const x=(st.data.smsQ||[]).find(z=>z.k===ad.sms);if(!x)return "";
  return `<div class="smsbar"><div class="sbt"><b>${esc(smsName(x.src))}</b> · ${dLab(x.date)} · ${t(SMS_K[x.kind]||"smsCard")}${x.hint?` · ${esc(x.hint)}`:""}
   ${x.dup?`<div class="sdup">${t("smsDup")}</div>`:""}${x.kind==="cash"?`<div class="sdup">${t("smsCashB")}</div>`:""}${x.self?`<div class="sdup">${t("smsSelf",esc(smsName(x.src)),esc(smsName(x.self)))}</div>`:""}${x.sal?`<div class="sgood">${t("smsSal")}</div>`:""}${x.kind==="credit"?`<div class="sgood">${t("smsCcB")}</div>`:""}${x.kind==="thndr"?`<div class="sgood">${t(x.dir==="in"?"thndrIn":"thndrOut")}</div>`:""}</div>
-  <div class="sbr"><span>${t("smsLeft",st.data.smsQ.length)}</span><button class="linkb" onclick="smsSkip()">${t("smsSkip")}</button></div></div>`}
+  <div class="sbr"><span>${t("smsLeft",st.data.smsQ.length)}</span><button class="linkb" onclick="smsSkip()">${x.self?t("smsIsTrf"):t("smsSkip")}</button></div></div>`}
 
-/* ============ Goals ============
- * A goal grows only by what you log into it. Each deposit or withdrawal is a dated
- * entry, so "saved this cycle" is a fact you recorded, never a guess. */
+/* ============ Accounts ============
+ * Every card or account that shows up in a bank message becomes an account you can
+ * add or ignore. Its balance comes from the bank itself whenever a message carries
+ * «الرصيد المتاح», so it is right from day one with no opening balance to guess.
+ * Without one, you type today's balance once and Mizan carries it forward. */
+const ACC_K=[["debit","accDebit"],["credit","accCredit"],["prepaid","accPrepaid"],["account","accAccount"],["wallet","accWallet"],["cash","accCash"]];
+function smsAcct(b,f){
+ const m=b.match(/(?:المنتهي(?:ة)?\s*(?:بـ|ب)?|ending(?:\s*with)?)\s*[#*\s]*\**\s*(\d{4})/i)||b.match(/#\s*\*{0,}\s*(\d{4})\b/)||b.match(/\*{2,}\s*(\d{4})\b/);
+ const last4=m?m[1]:"";
+ const kind=/credit card|ائتمان/i.test(b)?"credit":/مسبقة الدفع|prepaid|ميزة|meeza/i.test(b)?"prepaid"
+  :/محفظ|wallet|cash/i.test(f+" "+b)&&!/ATM|ماكين/i.test(b)?"wallet":/حساب|account/i.test(b)&&!/بطاق|card/i.test(b)?"account":"debit";
+ const bm=b.match(/(?:الرصيد المتاح|رصيدك الحالي|رصيد محفظتك|available balance(?: is)?|card available limit is)\s*(?:هو)?\s*(?:EGP|جم|جنيه|ج\.م)?\s*([\d,]+(?:\.\d{1,2})?)/i);
+ return{last4,akind:kind,bal:bm?Number(bm[1].replace(/,/g,"")):null}}
+const accKey=(src,l4)=>smsName(src)+":"+(l4||"main");
+function accSeen(x,ts){
+ const L=st.data.accounts,key=accKey(x.src,x.last4);
+ let a=L.find(z=>z.key===key);
+ // A message with no card number belongs to the same bank's account of that kind.
+ if(!a&&!x.last4)a=L.find(z=>z.bank===smsName(x.src)&&z.kind===(x.akind||"debit")&&z.last4);
+ if(!a&&x.last4){const m=L.find(z=>z.key===accKey(x.src,"")&&z.kind===(x.akind||"debit")&&z.st==="new");
+  if(m){m.key=key;m.last4=x.last4;a=m}}
+ if(!a){a={id:uid("acc"),key,bank:smsName(x.src),last4:x.last4||"",kind:x.akind||"debit",name:"",st:"new",bal:null,balAt:0,open:null,openAt:0,firstAt:ts};L.push(a)}
+ if(x.bal!=null&&ts>=(a.balAt||0)){a.bal=x.bal;a.balAt=ts}
+ return a}
+const accName=a=>a.name||(a.bank+" "+t((ACC_K.find(k=>k[0]===a.kind)||ACC_K[0])[1])+(a.last4?" "+a.last4:""));
+const accOn=()=>(st.data.accounts||[]).filter(a=>a.st==="on");
+const recAt=r=>r.at||(r.createdAt||0);
+function accBal(a){
+ // The newer of: what the bank last told us, or what you typed. Then what moved since.
+ const fromBank=a.bal!=null&&(a.balAt||0)>=(a.openAt||0);
+ const base=fromBank?a.bal:(a.open!=null?a.open:null),at=fromBank?a.balAt:a.openAt;
+ if(base==null)return null;
+ if(a.kind==="credit")return base; // the card's available limit, as the bank reports it
+ let v=base;
+ st.data.incomes.forEach(r=>{if(r.acct===a.id&&recAt(r)>at)v+=Number(r.amount)||0});
+ st.data.expenses.forEach(r=>{if(r.acct===a.id&&recAt(r)>at)v-=Number(r.amount)||0});
+ (st.data.transfers||[]).forEach(r=>{if(recAt(r)<=at)return;if(r.to===a.id)v+=r.amount;if(r.from===a.id)v-=r.amount});
+ return v}
+const accCash=()=>accOn().filter(a=>a.kind!=="credit").reduce((s,a)=>s+(accBal(a)||0),0);
+function accNew(){return (st.data.accounts||[]).filter(a=>a.st==="new")}
+function accEdit(id,fresh){
+ const a=id?st.data.accounts.find(z=>z.id===id):null,k=a?a.kind:"cash",b=a?accBal(a):null;
+ modal(`<div class="stitle"><span>${a&&a.st==="on"?t("accEditT"):t("accAddT")}</span><button class="xb" onclick="closeModal()">${I.x}</button></div>
+  ${a&&a.last4?`<p class="note" style="margin-bottom:10px">${t("accFrom",esc(a.bank),a.last4)}</p>`:""}
+  <div class="fld"><label class="fl">${t("accName")}</label><input id="ac_n" value="${a?esc(accName(a)):""}"></div>
+  <label class="fl">${t("accKind")}</label>
+  <div class="chips" id="ac_k" style="margin-bottom:12px">${ACC_K.map(([v,l])=>`<button type="button" data-k="${v}" class="chip${k===v?" on":""}" onclick="document.querySelectorAll('#ac_k .chip').forEach(b=>b.classList.toggle('on',b===this))">${t(l)}</button>`).join("")}</div>
+  <div class="fld"><label class="fl">${k==="credit"?t("accLimitNow"):t("accBalNow")}</label>
+   <input id="ac_b" type="number" inputmode="decimal" value="${b!=null?Math.round(b*100)/100:""}" placeholder="0"></div>
+  ${a&&a.bal!=null?`<p class="note" style="margin:-4px 0 12px">${t("accBankBal",fmt(a.bal),dLab(dKey(new Date(a.balAt))))}</p>`:`<p class="note" style="margin:-4px 0 12px">${t("accBalB")}</p>`}
+  <button class="btn" onclick="accSave('${id||""}')">${I.ok}${t("save")}</button>
+  ${a?`<div style="height:8px"></div><button class="btn ghost" onclick="accIgnore('${a.id}')">${t("accIgnore")}</button>`:""}`)}
+function accSave(id){
+ const n=fStr("ac_n"),on=document.querySelector("#ac_k .chip.on"),k=on?on.dataset.k:"cash",v=document.getElementById("ac_b").value;
+ let a=id?st.data.accounts.find(z=>z.id===id):null;
+ if(!a){a={id:uid("acc"),key:"manual:"+uid("m"),bank:"",last4:"",kind:k,st:"on",bal:null,balAt:0,open:null,openAt:0};st.data.accounts.push(a)}
+ const prev=accBal(a);
+ a.name=n;a.kind=k;a.st="on";
+ // Only a balance you actually changed becomes the new starting point.
+ if(v!==""&&(prev==null||Math.abs(Number(v)-prev)>=0.01)){a.open=Number(v);a.openAt=Date.now()}
+ save();closeModal();render();toast(t("sv"))}
+function accIgnore(id){const a=st.data.accounts.find(z=>z.id===id);if(!a)return;a.st="ign";
+ st.data.smsQ=(st.data.smsQ||[]).filter(x=>x.acct!==id);save();closeModal();render();toast(t("accIgnored"))}
+function accBack(id){const a=st.data.accounts.find(z=>z.id===id);if(a){a.st="new";save();closeModal();render()}}
+/* Home: what needs you, then your accounts. */
+function needsCard(){
+ const nw=accNew(),q=(st.data.smsQ||[]).length;
+ if(!nw.length&&!q)return smsCard();
+ const cards=[];
+ if(q)cards.push(`<div class="ncard"><div class="nh">${I.phone}<b>${t("smsQT",q)}</b></div><p>${t("smsQB")}</p>
+  <button class="btn sm" onclick="smsList()">${t("smsGo")}</button></div>`);
+ nw.forEach(a=>cards.push(`<div class="ncard"><div class="nh">${I.debt}<b>${t("accNewT",a.last4?"•••• "+a.last4:esc(a.bank))}</b>
+  <button class="xb sm" onclick="accIgnore('${a.id}')" aria-label="${t("accIgnore")}">${I.x}</button></div>
+  <p>${t("accNewB",esc(a.bank),t((ACC_K.find(k=>k[0]===a.kind)||ACC_K[0])[1]))}${a.bal!=null?" "+t("accNewBal",fmt(a.bal)):""}</p>
+  <button class="btn sm ghost" onclick="accEdit('${a.id}',1)">${t("accAddIt")}</button></div>`));
+ return `<div class="nsec wide"><div class="nst">${t("needsT")}</div><div class="hscroll">${cards.join("")}</div></div>`}
+function accStrip(){
+ const L=accOn();if(!L.length)return "";
+ return `<div class="nsec wide"><div class="nst">${t("accsT")}<span class="chn" onclick="sub('wealth')">${t("seeAll")}</span></div><div class="hscroll">
+  ${L.map(a=>{const b=accBal(a);return `<button class="acard" onclick="accEdit('${a.id}')"><span class="an">${esc(accName(a))}</span>
+   <span class="av${b!=null&&b<0?" neg":""}">${b==null?t("accNoBal"):fmt(b)}</span><span class="ak">${a.kind==="credit"?t("accAvail"):esc(st.currency)}</span></button>`}).join("")}
+  <button class="acard add" onclick="accEdit()">${I.plus}</button></div></div>`}
+/* ---- Wealth: everything you have, minus everything you owe ---- */
+function wealthOf(){
+ const N=netWorth(),cash=accCash(),cc=ccOwed();
+ return{cash,inv:N.inv,sav:N.sav,debts:N.debts,gam:N.gamOwed,cc,net:cash+N.inv+N.sav-N.debts-N.gamOwed-cc}}
+function vWealth(){
+ const W=wealthOf(),cur=esc(st.currency),L=(st.data.accounts||[]).filter(a=>a.st!=="ign");
+ const line=(l,v,neg)=>v?`<div class="wrow"><span>${l}</span><b class="${neg?"neg":""}">${neg?"−":""}${fmt(Math.abs(v))}</b></div>`:"";
+ return `<div class="sec">${backRow()}
+ <div class="card wide"><div class="wl">${t("netW")}</div><div class="wv${W.net<0?" neg":""}">${W.net<0?"−":""}${fmt(Math.abs(W.net))} <small>${cur}</small></div>
+  <div class="note" style="margin:4px 0 10px">${t("netWB")}</div>
+  ${line(t("wCash"),W.cash)}${line(t("wxInv"),W.inv)}${line(t("wxSav"),W.sav)}${line(t("wDebts"),W.debts,1)}${line(t("wxGam"),W.gam,1)}${line(t("wCc"),W.cc,1)}</div>
+ <div class="card wide"><div class="ch">${I.debt}${t("accsT")}</div>
+  ${L.length?L.map(a=>{const b=accBal(a);return `<div class="row tap" onclick="accEdit('${a.id}')"><div class="rico">${I.debt}</div>
+   <div class="rmain"><div class="rt">${esc(accName(a))}${a.st==="new"?` <span class="tagl">${t("accNewTag")}</span>`:""}</div>
+   <div class="rs">${t((ACC_K.find(k=>k[0]===a.kind)||ACC_K[0])[1])}${a.balAt&&(a.balAt>=(a.openAt||0))?" · "+t("accFromBank"):""}</div></div>
+   <div class="ra">${b==null?"—":fmt(b)}</div></div>`}).join(""):`<p class="note">${t("accNone")}</p>`}
+  <button class="btn ghost" style="margin-top:10px" onclick="accEdit()">${I.plus}${t("accAddT")}</button></div></div>`}
+/* ---- Rules you taught Mizan ---- */
+function rulesView(){
+ const M=st.data.smsMap||{},ks=Object.keys(M);
+ modal(`<div class="stitle"><span>${t("rulesT")}</span><button class="xb" onclick="closeModal()">${I.x}</button></div>
+  <p class="note" style="margin-bottom:10px">${t("rulesB")}</p>
+  ${ks.length?ks.map(k=>`<div class="spr"><span class="rk">${esc(k)}</span><select onchange="st.data.smsMap['${esc(k).replace(/'/g,"")}']=this.value;save()">
+   ${st.data.categories.map(c=>`<option value="${c.id}"${c.id===M[k]?" selected":""}>${esc(cNm(c))}</option>`).join("")}</select>
+   <button class="ib" onclick="delete st.data.smsMap['${esc(k).replace(/'/g,"")}'];save();rulesView()">${I.x}</button></div>`).join(""):`<p class="note">${t("rulesNone")}</p>`}`)}
+function ignView(){
+ const L=(st.data.accounts||[]).filter(a=>a.st==="ign");
+ modal(`<div class="stitle"><span>${t("ignT")}</span><button class="xb" onclick="closeModal()">${I.x}</button></div>
+  <p class="note" style="margin-bottom:10px">${t("ignB")}</p>
+  ${L.length?L.map(a=>`<div class="row"><div class="rmain"><div class="rt">${esc(accName(a))}</div></div><button class="btn ghost sm" style="flex:none" onclick="accBack('${a.id}')">${t("ignBack")}</button></div>`).join(""):`<p class="note">${t("ignNone")}</p>`}`)}
+/* ============ Ask Mizan ============
+ * Answers come from your own data, on your phone. Nothing is sent anywhere. */
+const chat=[];
+const ASKS=["askSpend","askTop","askCmp","askToday","askGoal","askWorth","askRoast"];
+function askPer(o){return perAt((st.pi||0)+(o||0))}
+function askAnswer(q){
+ const s=smsNorm(String(q||"")).toLowerCase().trim(),cur=st.currency,P=askPer(0),E=expOf(P);
+ const tot=sum(E),has=r=>r.test(s);
+ const top=()=>{const m={};E.forEach(e=>{m[e.categoryId]=(m[e.categoryId]||0)+Number(e.amount||0)});
+  return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([id,v])=>({c:byId(id),v}))};
+ // A shop or a category you named
+ const words=s.split(/[\s،,؟?]+/).filter(w=>w.length>=3&&!/صرفت|كام|الدورة|دي|في|على|spend|much|how|did|this|cycle/.test(w));
+ const cat=st.data.categories.find(c=>words.some(w=>cNm(c).toLowerCase().includes(w)));
+ const TR={"كارفور":"carrefour","طلبات":"talabat","اوبر":"uber","أوبر":"uber","كريم":"careem","سبينيس":"spinneys","امازون":"amazon","أمازون":"amazon","نون":"noon","مترو":"metro","فودافون":"vodafone","اورانج":"orange","هايبر":"hyper","سينما":"cinem","جيديا":"geidea","ماكدونالدز":"mcdonald","كنتاكي":"kfc","ستاربكس":"starbucks"};
+ const words2=words.map(w=>TR[w.replace(/^(ال|في|ب|من)/,"")]||TR[w]||w);
+ const shop=words2.find(w=>st.data.expenses.some(e=>(e.note||"").toLowerCase().includes(w)));
+ if(has(/اقسى|roast|حاسبني|بهدل/)){const t3=top();if(!t3.length)return t("aNoData");
+  const P2=askPer(-1),prev=sum(expOf(P2));
+  return t("aRoast",t3[0].c?cNm(t3[0].c):"—",fmt(t3[0].v),tot>prev&&prev>0?t("aRoastUp",fmt(tot-prev)):"")}
+ if(shop&&!has(/هدف|goal/)){const all=st.data.expenses.filter(e=>(e.note||"").toLowerCase().includes(shop)),now=all.filter(e=>inPer(e,P));
+  return t("aShop",shop,fmt(sum(now)),now.length,fmt(sum(all)),all.length)}
+ if(cat&&!has(/هدف|goal/)){const v=sum(E.filter(e=>e.categoryId===cat.id));
+  return t("aCat",cNm(cat),fmt(v),cat.budget>0?(v<=cat.budget?t("aCatLeft",fmt(cat.budget-v)):t("aCatOver",fmt(v-cat.budget))):"")}
+ if(has(/أكتر|اكتر|بنود|top|categor/)){const t3=top();if(!t3.length)return t("aNoData");
+  return t("aTop")+" "+t3.map((x,i)=>`${i+1}) ${x.c?cNm(x.c):"—"} ${fmt(x.v)}`).join("، ")}
+ if(has(/مقارن|اللي فات|الفات|vs|last|before/)){const prev=sum(expOf(askPer(-1)));
+  return prev?t("aCmp",fmt(tot),fmt(prev),tot>=prev?t("aMore",fmt(tot-prev)):t("aLess",fmt(prev-tot))):t("aCmpNone",fmt(tot))}
+ if(has(/النهارد|today|أصرف|اصرف|متاح/)){const D=daily();return D.inc>0?t("aToday",fmt(D.leftToday),fmt(D.pot)):t("aNoPay")}
+ if(has(/هدف|goal|أوصل|اوصل|خطوب/)){const ss=(st.data.savings||[]).filter(x=>!savOf(x).done);if(!ss.length)return t("aNoGoal");
+  return ss.map(x=>{const o=savOf(x);return t("aGoal",x.name,fmt(o.now),fmt(o.target),o.eta?mLab(o.eta):t("aGoalNoEta"),o.need?fmt(o.need):"")}).join("\n")}
+ if(has(/ثرو|فلوسي|رصيد|worth|balance|معايا/)){const W=wealthOf();return t("aWorth",fmt(W.net),fmt(W.cash),fmt(W.cc+W.debts+W.gam))}
+ if(has(/كريدت|credit|الكارت/))return t("aCc",fmt(ccOwed()));
+ if(has(/جمعي|gameya/)){const gs=(st.data.gameyas||[]).filter(g=>!gamOf(g).done);if(!gs.length)return t("aNoGam");
+  return gs.map(g=>{const o=gamOf(g);return t("aGam",g.name,fmt(o.amt),o.leftN,o.took?t("aGamTook"):t("aGamTurn",o.turnIn))}).join("\n")}
+ if(has(/صرفت|كام|spend|spent|how much/))return t("aSpend",fmt(tot),P.pay?t("aCycle"):t("aMonth"),E.length);
+ return t("aDunno")}
+function askOpen(){
+ if(!chat.length){const u=sync.user,nm=u&&u.displayName?u.displayName.split(" ")[0]:"";
+  const E=expOf(askPer(0)),m={};E.forEach(e=>{const k=(e.note||"").trim()||"";if(k)m[k]=(m[k]||0)+1});
+  const fav=Object.entries(m).sort((a,b)=>b[1]-a[1])[0];
+  chat.push({me:false,t:t("aHi",nm)+(fav&&fav[1]>1?" "+t("aFav",fav[0],fav[1]):"")})}}
+function ask(q){q=String(q||"").trim();if(!q)return;chat.push({me:true,t:q},{me:false,t:askAnswer(q)});
+ const box=document.getElementById("chatBox");if(box){box.innerHTML=chatHTML();iconize(box);box.scrollTop=1e6}
+ const inp=document.getElementById("askI");if(inp)inp.value=""}
+const chatHTML=()=>chat.map(m=>`<div class="msg${m.me?" me":""}">${esc(m.t).replace(/\n/g,"<br>")}</div>`).join("");
+function vAsk(){askOpen();
+ return `<div class="sec"><div class="card wide askc">
+  <div id="chatBox" class="chatbox">${chatHTML()}</div>
+  <div class="chips askq">${ASKS.map(k=>`<button class="chip" onclick="ask(t('${k}'))">${t(k)}</button>`).join("")}</div>
+  <form class="askf" onsubmit="event.preventDefault();ask(document.getElementById('askI').value)">
+   <input id="askI" placeholder="${t("askPh")}" autocomplete="off"><button class="ib go" type="submit" aria-label="${t("askSend")}">${st.lang==="ar"?I.cL:I.cR}</button></form>
+  <p class="note" style="margin-top:8px">${t("askPriv")}</p></div></div>
+ <div class="agrp wide" style="margin-top:6px">${t("advTitle")}</div>${vAdv().replace(/^<div class="sec">/,"<div>")}`}
 /* ============ Goals ============
  * A goal grows by what you log into it and by the gameyas you tied to it: every
  * instalment you pay into a linked gameya is money set aside for that goal, and
@@ -2185,8 +2386,8 @@ function bars(d,w=560,h=215){
 
 /* ============ Render ============ */
 function render(){
- const ti={home:"hHome",log:"hLog",goals:"hGoals",adv:"hAdv",more:"hMore"};
- const sti={rep:"hRep",debt:"hDebt",fixed:"fixed",cats:"cats",set:"hSet"};
+ const ti={home:"hHome",log:"hLog",goals:"hGoals",adv:"hAsk",more:"hMore"};
+ const sti={rep:"hRep",debt:"hDebt",fixed:"fixed",cats:"cats",set:"hSet",wealth:"hWealth"};
  const u=sync.user,n=unread();
  const title=st.tab==="more"&&st.sub?t(sti[st.sub]):t(ti[st.tab]);
  document.getElementById("app").innerHTML=`
@@ -2202,7 +2403,7 @@ function render(){
  <main id="main"></main>
  <nav class="tb">${tb("home",I.home,t("tHome"))}${tb("log",I.list,t("tLog"))}
  <button class="tab add" onclick="openAdd()" aria-label="${t("addExp")}"><span class="addc">${I.plus}</span><span class="l">${t("tAdd")}</span></button>
- ${tb("goals",I.target,t("tGoals"))}${tb("adv",I.bell,t("tAdv"),n)}</nav>`;
+ ${tb("goals",I.target,t("tGoals"))}${tb("adv",I.spark,t("tAsk"),n)}</nav>`;
  paint();badge();iconize(document.querySelector("header"));
  document.getElementById("fab").innerHTML=I.plus;
 }
@@ -2211,9 +2412,10 @@ function go(id){st.tab=id;if(id!=="more")st.sub=null;render();const m=document.g
 function sub(s,w){st.tab="more";st.sub=s;if(w)st.wtab=w;render();const m=document.getElementById("main");if(m)m.scrollTop=0;window.scrollTo(0,0)}
 function shiftM(d){const P=per();if(d<0&&!P.canPrev)return;if(d>0&&!P.canNext)return;st.pi=(P.off||0)+d;render()}
 function paint(){
- const v=st.tab==="more"?({rep:vRep,debt:vDebt,fixed:vFixed,cats:vCats,set:vSet})[st.sub]||vMore
-  :({home:vHome,log:vLog,goals:vGoals,adv:vAdv})[st.tab]||vHome;
+ const v=st.tab==="more"?({rep:vRep,debt:vDebt,fixed:vFixed,cats:vCats,set:vSet,wealth:vWealth})[st.sub]||vMore
+  :({home:vHome,log:vLog,goals:vGoals,adv:vAsk})[st.tab]||vHome;
  const mn=document.getElementById("main");mn.innerHTML=v();iconize(mn);
+ const cb=document.getElementById("chatBox");if(cb)cb.scrollTop=1e6;
  if(st.tab==="adv")setTimeout(markSeen,400);
 }
 // The period you are looking at, with arrows to the cycle (or month) before and after.
@@ -2341,8 +2543,9 @@ function vHome(){
  }
  return `<div class="sec">
  ${perBar()}
- ${smsCard()}
+ ${needsCard()}
  ${hero}
+ ${accStrip()}
  ${ccLine()}
  ${tipLine()}
  ${recentCard()}
@@ -2376,7 +2579,7 @@ function txRow(r){
  const c=byId(r.categoryId);
  return `<div class="row tap" style="--tone:${c?c.color:"var(--sub)"}" onclick="editTx('e','${r.id}')">
   <div class="rico">${c?c.emoji:"🏷️"}</div>
-  <div class="rmain"><div class="rt">${c?esc(cNm(c)):"—"}</div><div class="rs">${dLab(txD(r))}${r.note?" · "+esc(r.note):""}</div></div>
+  <div class="rmain"><div class="rt">${r.note?esc(r.note):c?esc(cNm(c)):"—"}</div><div class="rs">${r.note&&c?esc(cNm(c))+" · ":""}${dLab(txD(r))}${r.card==="credit"?" · "+t("smsCredit"):""}</div></div>
   <div class="ra" style="color:var(--red)">−${fmt(r.amount)}</div></div>`}
 function vLog(){
  let rows=[];expOf().forEach(e=>rows.push({...e,kind:"e"}));incOf().forEach(r=>rows.push({...r,kind:"i"}));
@@ -2565,6 +2768,7 @@ function vSet(){
  const on=sync.status==="on",u=sync.user;
  const inst=(()=>{try{return(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true}catch(e){return false}})();
  return `<div class="sec">${backRow()}
+ <div class="sgh wide">${t("gAcc")}</div>
  <div class="card"><div class="ch">${I.user}${t("acct")}</div>
   ${u?`<div class="sl">${u.photoURL?`<img src="${esc(u.photoURL)}" referrerpolicy="no-referrer" alt="">`:I.user}
     <div style="min-width:0"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis">${esc(u.displayName||"")}</div>
@@ -2577,15 +2781,22 @@ function vSet(){
   ?`<div class="card"><div class="ch">${I.phone}${t("version")}</div>
     <div class="sl">${I.ok}<span>${t("brand")} ${APP_VER}</span></div>
     <button class="btn ghost" onclick="checkUpdate(true)">${I.dl}${t("updCheck")}</button></div>
-   ${window.MizanNative&&window.MizanNative.sms?`<div class="card"><div class="ch">${I.phone}${t("smsSet")}</div>
+   ${window.MizanNative&&window.MizanNative.sms?`<div class="sgh wide">${t("gAuto")}</div><div class="card"><div class="ch">${I.phone}${t("smsSet")}</div>
     <p class="note" style="margin-bottom:11px">${t("smsPriv")}</p>
     <button class="btn${st.data.sms.on?" ghost":""}" onclick="smsToggle()">${st.data.sms.on?t("smsOff"):t("smsOn")}</button>
     ${st.data.sms.on?`<div style="height:8px"></div><button class="btn ghost" onclick="smsPull(true)">${t("smsNow")}</button><div style="height:8px"></div><button class="btn ghost" onclick="smsOld()">${t("smsOldT")}</button><div style="height:8px"></div><button class="btn ghost" onclick="smsFilter()">${t("smsFiltT")}</button>`:""}
+    <div style="height:8px"></div><button class="btn ghost" onclick="rulesView()">${t("rulesT")} (${Object.keys(st.data.smsMap||{}).length})</button>
+    <div style="height:8px"></div><button class="btn ghost" onclick="ignView()">${t("ignT")} (${(st.data.accounts||[]).filter(a=>a.st==="ign").length})</button>
     ${window.MizanNative.sms.notifState?`<div style="height:14px"></div><p class="note" style="margin-bottom:10px">${t("notifB")}</p><button class="btn${st.data.sms.notif?" ghost":""}" onclick="notifToggle()">${st.data.sms.notif?t("notifOff"):t("notifOn")}</button>`:""}</div>`:""}`
   :`<div class="card"><div class="ch">${I.phone}${t("install")}</div>
   ${inst?`<div class="sl">${I.ok}<span>${t("installed")} ✓</span></div>`
    :`<p class="note" style="margin-bottom:11px">${t("instHint")}</p>
      <button class="btn" onclick="doInstall()">${I.dl}${t("install")}</button>`}</div>`}
+ <div class="sgh wide">${t("gMoney")}</div>
+ <div class="card"><button class="btn ghost" onclick="sub('wealth')">${t("hWealth")}</button><div style="height:8px"></div>
+  <button class="btn ghost" onclick="sub('cats')">${t("cats")}</button><div style="height:8px"></div>
+  <button class="btn ghost" onclick="sub('fixed')">${t("fixed")}</button></div>
+ <div class="sgh wide">${t("gPref")}</div>
  <div class="card"><div class="ch">${I.pal}${t("theme")}</div>
   <div class="tgrid">${THEMES.map(h=>`<button class="tchip${st.theme===h.id?" on":""}" onclick="setTheme('${h.id}')">
    <span class="sw">${h.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</span>
@@ -2595,6 +2806,7 @@ function vSet(){
   <button class="${st.lang==="en"?"on":""}" onclick="setLang('en')">English</button></div>
   <div class="fld" style="margin-top:12px"><label class="fl">${t("curr")}</label>
   <input value="${esc(st.currency)}" onchange="setCur(this.value)"></div></div>
+ <div class="sgh wide">${t("gData")}</div>
  <div class="card"><div class="ch">${I.cloud}${t("sync")}</div>
   <div class="sl">${on?I.link:I.unlink}<span>${u?t("signedIn"):on?t("syncOn"):sync.status==="connecting"?t("syncWait"):sync.status==="error"?t("syncErr"):t("syncOff")}</span></div>
   ${u?`<p class="note">${t("sLinked")}</p>`
@@ -2758,6 +2970,7 @@ function pushNote(n){st.data.inbox=st.data.inbox||[];if(st.data.inbox.some(x=>x.
 function vMore(){
  const tile=(s,ic,tone,l,d)=>`<button class="mtile" style="--tone:${tone}" onclick="sub('${s}')"><span class="mi">${ic}</span><b>${l}</b><i>${d}</i></button>`;
  return `<div class="sec"><div class="mgrid">
+  ${tile("wealth","💼","#0E9F8E",t("hWealth"),t("mWealth"))}
   ${tile("rep","📊","#4C4DDC",t("hRep"),t("mRep"))}
   ${tile("debt","💳","#E5484D",t("hDebt"),t("mDebt"))}
   ${tile("fixed","📌","#C97C00",t("fixed"),t("mFixed"))}
@@ -2906,7 +3119,8 @@ window.MizanOpen=function(to){
 /* ============ Add / Edit sheet ============ */
 const ad={kind:"e",amount:"",cat:null,note:"",date:null,source:"",editId:null,allCats:false};
 function openAdd(kind,pay){
- ad.kind=kind||"e";ad.amount="";ad.note="";ad.editId=null;ad.sms=null;ad.noGam=false;ad.allCats=false;ad.g={};ad.touchedCat=false;ad.split=[];
+ ad.kind=kind||"e";ad.amount="";ad.note="";ad.editId=null;ad.sms=null;ad.noGam=false;ad.at=null;
+ ad.acct=accOn().some(a=>a.id===st.data.lastAcct)?st.data.lastAcct:null;ad.allCats=false;ad.g={};ad.touchedCat=false;ad.split=[];
  ad.pay=!!pay&&ad.kind==="i";ad.next=ad.pay?addM(dKey(),1):null;ad.source=ad.pay?t("salary"):"";
  ad.date=dKey();const f=freqCats();ad.cat=f[0]?f[0].id:null;sheet()}
 function editTx(kind,id){
@@ -2948,6 +3162,7 @@ function sheetBody(){
    <button class="${ad.kind==="i"?"on":""}" onclick="setKind('i')">${t("income")}</button></div>`}
   <div class="amt"><div class="v" style="color:${ad.kind==="e"?"var(--red)":"var(--grn)"}">${esc(fmtIn(amt))}</div><div class="c">${cur}</div></div>
   ${mid}
+  ${accRow()}
   <div id="ghint" class="ghint">${hintHTML()}</div>
   <div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="key" onclick="kp('${n}')">${n}</button>`).join("")}
    <button class="key" onclick="kp('00')">00</button><button class="key" onclick="kp('0')">0</button>
@@ -2975,6 +3190,9 @@ function splitRest(){const el=document.getElementById("spRest");if(!el)return;
  const tot=Number(ad.amount)||0,used=(ad.split||[]).reduce((a,p)=>a+(Number(p.amt)||0),0),main=byId(ad.cat);
  el.textContent=t("splitRest",main?cNm(main):"—",fmt(Math.max(0,tot-used)));el.className=tot-used<0?"bad":""}
 function moreCats(){ad.allCats=true;sheet()}
+function accRow(){const L=accOn();if(!L.length)return "";
+ return `<div class="accrow"><span class="al">${ad.kind==="i"?t("accTo"):t("accFrom2")}</span>${L.map(a=>`<button class="chip${ad.acct===a.id?" on":""}" data-a="${a.id}" onclick="pickAcc('${a.id}')">${esc(accName(a))}</button>`).join("")}</div>`}
+function pickAcc(id){ad.acct=ad.acct===id?null:id;document.querySelectorAll("#sheet .accrow .chip").forEach(el=>el.classList.toggle("on",el.dataset.a===ad.acct))}
 function setKind(k){if(ad.kind===k)return;ad.kind=k;ad.split=[];sheet()}
 function pickC(id){ad.cat=id;ad.touchedCat=true;
  document.querySelectorAll("#sheet .cg[data-c]").forEach(el=>el.classList.toggle("on",el.dataset.c===id));splitRest()}
@@ -3031,6 +3249,9 @@ function saveTx(){
   }}}
  if(ad.sms&&ad.kind==="e"&&ad.cat){const x=(st.data.smsQ||[]).find(z=>z.k===ad.sms);if(x&&x.hint)st.data.smsMap[smsKey(x.hint)]=ad.cat;
   if(x&&x.kind==="credit")st.data.expenses.filter(e=>e.createdAt>=ad.t0).forEach(e=>{e.card="credit"})}
+ if(!ad.editId){const at=ad.at||Date.now();
+  [st.data.expenses,st.data.incomes].forEach(L=>L.forEach(r=>{if((r.createdAt||0)>=ad.t0){r.at=at;if(ad.acct)r.acct=ad.acct}}));
+  if(ad.acct&&!ad.sms)st.data.lastAcct=ad.acct}
  const more=smsDone();
  save();planNotifs();
  if(more){setTimeout(smsNext,0);render();return}
@@ -3379,7 +3600,7 @@ window.MizanBack=function(){
  if(now-exitArmed<2500)return false;
  exitArmed=now;toast(t("exitAsk"));return true;
 };
-Object.assign(window,{closeModal,updLater,updGo,showNotes,linkGam,saveLinks,addPart,splitRest,smsToggle,smsLater,smsNext,smsSkip,smsPull,smsOld,smsImport,smsList,smsBulk,smsFilter,smsFT,notifToggle,ccPayAsk,ccPaySave,ccPaySkip,gamOff});
+Object.assign(window,{closeModal,updLater,updGo,showNotes,linkGam,saveLinks,addPart,splitRest,smsToggle,smsLater,smsNext,smsSkip,smsPull,smsOld,smsImport,smsList,smsBulk,smsFilter,smsFT,notifToggle,ccPayAsk,ccPaySave,ccPaySkip,gamOff,accEdit,accSave,accIgnore,accBack,rulesView,ignView,ask,pickAcc});
 
 Object.assign(window,{go,shiftM,openAdd,closeAdd,setKind,moreCats,pickC,useC,kp,saveTx,editTx,setF,
  delExp,delInc,delCat,addCat,editB,addDebt,delDebt,setTheme,setLang,setCur,
