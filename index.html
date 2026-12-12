@@ -708,8 +708,15 @@ appId:"1:147347678300:web:b3fd9d3fc8640d11483299"};
 const FB_ON=firebaseConfig.apiKey!=="YOUR_API_KEY";
 const K={data:"mizan_data_v1",lang:"mizan_lang",theme:"mizan_theme",cur:"mizan_currency",sync:"mizan_sync_code"};
 /* Keep APP_VER equal to version.json — the Android workflow fails the build if they drift. */
-const APP_VER="2.3.0";
-const CHANGES={"2.3.0":[
+const APP_VER="2.4.0";
+const CHANGES={"2.4.0":[
+ "فلتر للرسايل: تختار أنواع الحركات والبنوك اللي ميزان يقراها",
+ "رسالة المرتب بتظهر الأول ومتعلّمة «قبض»، والدورة الجديدة بتبدأ منها",
+ "الكريدت كارت: الصرف بيتحسب وقت ما تصرف، والسداد مش بيتحسب مصروف تاني. وفي الرئيسية هتشوف عليك كام للكارت",
+ "ثندر: لو فعّلت الوصول للإشعارات، الفلوس اللي بتنزل من ثندر لحسابك هتظهرلك تسجّلها",
+ "لو حوّلت قسط الجمعيتين مرة واحدة، ميزان بيقسمه عليهم ويعلّم القسطين إنهم اتدفعوا",
+ "لو دفعت أقل من مبلغ ثابت زي الحلاقة، ميزان بيقولك وفرت كام"],
+"2.3.0":[
  "تقدر تقرا رسايل البنك القديمة: آخر شهر، آخر ٣ شهور، أو كل الرسايل اللي على موبايلك",
  "لو الحركات كتير، تخلّص الواضح بضغطة: التحويلات بين حساباتك، اللي متسجّل قبل كده، واللي قبل الدورة دي",
  "ميزان بيفتكر كل محل بتحطه في أنهي بند، والمرة الجاية بيختاره لوحده",
@@ -1542,9 +1549,9 @@ function gamOf(g){
  * logged until you say so, and the message text never leaves the phone. */
 const smsNorm=x=>String(x||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g,".").replace(/٬/g,",").replace(/[‎‏]/g,"");
 // Codes, logins, failed payments, offers and reminders are not movements of money.
-const SMS_SKIP=/\botp\b|one[- ]?time|verification|password|passcode|\bpin\b|كود|رمز|كلمة (السر|المرور)|logged in|تسجيل الدخول|declined|مرفوض|failed|لم تتم|غير ناجح|%|قدّم|قدم على|استفيد|احصل على|عرض|offer|الشروط والأحكام|تذكير|reminder|due date|مستحق|الحد الأدنى/i;
+const SMS_SKIP=/\botp\b|one[- ]?time|verification|password|passcode|\bpin\b|كود|رمز|كلمة (السر|المرور)|logged in|تسجيل الدخول|declined|مرفوض|failed|لم تتم|غير ناجح|%|قدّم|قدم على|استفيد|احصل على|عرض|offer|الشروط والأحكام|تذكير|reminder|limit to use|international limit|الحد المتاح للاستخدام|due date|مستحق|الحد الأدنى/i;
 const SMS_IPN=/insta\s?pay|ان?ستا\s?باي|إنستا\s?باي|تحويل لحظي/i;
-const SMS_IN_STRONG=/(إلى|الى|ل)\s*حسابك|وارد|credited|received|استلمت|استلام|إيداع|ايداع|deposit|refund|استرداد|تمت إضافة|تم إضافة|أضيف/i;
+const SMS_IN_STRONG=/(إلى|الى|ل|على)\s*حساب(ك|كم)|وارد|credited|received|استلمت|استلام|إيداع|ايداع|deposit|refund|استرداد|تمت إضافة|تم إضافة|أضيف/i;
 const SMS_OUT=/خصم|سحب|شراء|مشتريات|دفع|سداد|تحويل|حولت|إرسال|ارسال|debited|debit|purchase|spent|paid|payment|withdraw|sent|transfer|charged/i;
 const SMS_IN=/إضافة|اضافة|credit(?!\s*card)/i;
 const SMS_CUR="(?:EGP|LE|L\\.E\\.?|جنيه|جنية|ج\\.\\s?م\\.?|جم|pounds?)";
@@ -1571,7 +1578,7 @@ function smsParse(body,from){
  const kind=/سحب نقد|سحب مبلغ|ATM|ماكين|cash withdraw/i.test(b)&&dir==="out"?"cash":SMS_IPN.test(b+" "+f)?"ipn"
   :/credit card|ائتمان/i.test(b)?"credit"
   :/cash|wallet|محفظ|vf|vodafone|orange|etisalat|we ?pay|fawry|valu|telda|khazna/i.test(f+" "+b)?"wallet":"card";
- const sal=dir==="in"&&/مرتب|راتب|رواتب|salary|payroll/i.test(b);
+ const sal=dir==="in"&&/مرتب|راتب|رواتب|جهة العمل|salary|payroll/i.test(b);
  return{amt,dir,kind,src:f.slice(0,24),hint:smsHint(b),sal};
 }
 // Thndr / InstaPay app notifications: money moving with no SMS. A Thndr withdrawal
@@ -1592,6 +1599,10 @@ function smsPairs(q){
  q.forEach(o=>{if(o.dir!=="out"||o.self)return;
   const i=q.find(x=>x.dir==="in"&&!x.self&&x.amt===o.amt&&x.src!==o.src&&Math.abs(x.ts-o.ts)<=10*60e3);
   if(i){o.self=i.src;o.k2=i.k;i.self=o.src;i.gone=true}});
+ // Paying the card sends two messages too: the account debit and the card payment.
+ q.forEach(c=>{if(c.kind!=="ccpay"||c.gone)return;
+  const d=q.find(x=>x!==c&&x.dir==="out"&&x.kind!=="ccpay"&&!x.gone&&x.amt===c.amt&&Math.abs(x.ts-c.ts)<=15*60e3);
+  if(d){d.gone=true;c.k2=d.k}});
  return q.filter(x=>!x.gone)}
 const SMS_KINDS=["card","credit","cash","ipn","wallet","ccpay","thndr","in"];
 function smsSrcKey(src){const v=smsName(src);return v}
