@@ -99,6 +99,7 @@ edit(path.join(APP, 'build.gradle'), (s) => {
 const PKG = `${APP}/src/main/java/io/github/technicalteam774/mizan`;
 fs.mkdirSync(PKG, { recursive: true });
 fs.copyFileSync('android-src/MizanSms.java', `${PKG}/MizanSms.java`);
+fs.copyFileSync('android-src/MizanNotifs.java', `${PKG}/MizanNotifs.java`);
 fs.writeFileSync(`${PKG}/MainActivity.java`, `package io.github.technicalteam774.mizan;
 
 import android.os.Bundle;
@@ -115,5 +116,16 @@ public class MainActivity extends BridgeActivity {
 edit(path.join(APP, 'src/main/AndroidManifest.xml'), (s) => (s.includes('READ_SMS')
   ? s
   : s.replace('</manifest>', '    <uses-permission android:name="android.permission.READ_SMS" />\n</manifest>')));
+// إشعارات ثندر وإنستاباي: خدمة بتشتغل بس لو المستخدم فعّل «الوصول للإشعارات» لميزان
+edit(path.join(APP, 'src/main/AndroidManifest.xml'), (s) => (s.includes('MizanNotifs')
+  ? s
+  : s.replace('</application>', `        <service android:name=".MizanNotifs" android:exported="true"
+            android:label="ميزان"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>`)));
 
 console.log('android project patched');

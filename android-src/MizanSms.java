@@ -1,6 +1,10 @@
 package io.github.technicalteam774.mizan;
 
 import android.Manifest;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import androidx.core.app.NotificationManagerCompat;
+import org.json.JSONArray;
 import android.database.Cursor;
 import android.net.Uri;
 import com.getcapacitor.JSArray;
@@ -80,6 +84,39 @@ public class MizanSms extends Plugin {
         }
         JSObject r = new JSObject();
         r.put("messages", out);
+        call.resolve(r);
+    }
+
+    // Notification access (for Thndr / InstaPay app alerts).
+    @PluginMethod
+    public void notifState(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("granted", NotificationManagerCompat.getEnabledListenerPackages(getContext()).contains(getContext().getPackageName()));
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void notifOpen(PluginCall call) {
+        Intent i = new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS");
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        getContext().startActivity(i);
+        call.resolve();
+    }
+
+    // Hands over the kept notifications and forgets them.
+    @PluginMethod
+    public void notifRead(PluginCall call) {
+        JSObject r = new JSObject();
+        try {
+            synchronized (MizanNotifs.class) {
+                SharedPreferences sp = getContext().getSharedPreferences(MizanNotifs.PREFS, android.content.Context.MODE_PRIVATE);
+                JSArray out = new JSArray(sp.getString(MizanNotifs.KEY, "[]"));
+                sp.edit().putString(MizanNotifs.KEY, "[]").apply();
+                r.put("items", out);
+            }
+        } catch (Exception e) {
+            r.put("items", new JSArray());
+        }
         call.resolve(r);
     }
 }

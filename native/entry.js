@@ -30,6 +30,10 @@ window.MizanNative = {
     state: async () => (await MizanSms.state()).granted,
     ask: async () => (await MizanSms.ask()).granted,
     read: async (since, max) => (await MizanSms.read({ since, max: max || 300 })).messages || [],
+    // إشعارات ثندر وإنستاباي (محتاجة «الوصول للإشعارات» من إعدادات الموبايل)
+    notifState: async () => (await MizanSms.notifState()).granted,
+    notifOpen: () => MizanSms.notifOpen(),
+    notifRead: async () => (await MizanSms.notifRead()).items || [],
   },
 
   notif: {
