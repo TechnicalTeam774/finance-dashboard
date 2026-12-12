@@ -29,7 +29,7 @@ window.MizanNative = {
   sms: {
     state: async () => (await MizanSms.state()).granted,
     ask: async () => (await MizanSms.ask()).granted,
-    read: async (since) => (await MizanSms.read({ since, max: 300 })).messages || [],
+    read: async (since, max) => (await MizanSms.read({ since, max: max || 300 })).messages || [],
   },
 
   notif: {

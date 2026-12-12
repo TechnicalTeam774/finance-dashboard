@@ -51,7 +51,7 @@ public class MizanSms extends Plugin {
             return;
         }
         long since = call.getLong("since", 0L);
-        int max = call.getInt("max", 300);
+        int max = Math.min(call.getInt("max", 300), 20000);
         JSArray out = new JSArray();
         Cursor c = null;
         try {
