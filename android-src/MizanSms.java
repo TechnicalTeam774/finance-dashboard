@@ -1,0 +1,85 @@
+package io.github.technicalteam774.mizan;
+
+import android.Manifest;
+import android.database.Cursor;
+import android.net.Uri;
+import com.getcapacitor.JSArray;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.PermissionState;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
+
+/*
+ * Reads the phone's SMS inbox on the device, only when the app asks and only
+ * after the user grants READ_SMS. Nothing here sends anything anywhere: the
+ * page parses the bank / wallet / InstaPay messages and keeps just the amount,
+ * date and a short hint.
+ */
+@CapacitorPlugin(name = "MizanSms", permissions = { @Permission(strings = { Manifest.permission.READ_SMS }, alias = "sms") })
+public class MizanSms extends Plugin {
+
+    @PluginMethod
+    public void state(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("granted", getPermissionState("sms") == PermissionState.GRANTED);
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void ask(PluginCall call) {
+        if (getPermissionState("sms") == PermissionState.GRANTED) {
+            state(call);
+            return;
+        }
+        requestPermissionForAlias("sms", call, "askDone");
+    }
+
+    @PermissionCallback
+    private void askDone(PluginCall call) {
+        state(call);
+    }
+
+    // since: epoch ms; returns messages newer than that, newest first, at most `max`.
+    @PluginMethod
+    public void read(PluginCall call) {
+        if (getPermissionState("sms") != PermissionState.GRANTED) {
+            call.reject("no_permission");
+            return;
+        }
+        long since = call.getLong("since", 0L);
+        int max = call.getInt("max", 300);
+        JSArray out = new JSArray();
+        Cursor c = null;
+        try {
+            c = getContext().getContentResolver().query(
+                Uri.parse("content://sms/inbox"),
+                new String[] { "_id", "address", "body", "date" },
+                "date > ?",
+                new String[] { String.valueOf(since) },
+                "date DESC"
+            );
+            int n = 0;
+            while (c != null && c.moveToNext() && n < max) {
+                JSObject m = new JSObject();
+                m.put("id", c.getString(0));
+                m.put("from", c.getString(1));
+                m.put("body", c.getString(2));
+                m.put("date", c.getLong(3));
+                out.put(m);
+                n++;
+            }
+        } catch (Exception e) {
+            call.reject("read_failed", e);
+            return;
+        } finally {
+            if (c != null) c.close();
+        }
+        JSObject r = new JSObject();
+        r.put("messages", out);
+        call.resolve(r);
+    }
+}

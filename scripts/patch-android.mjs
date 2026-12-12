@@ -95,4 +95,25 @@ edit(path.join(APP, 'build.gradle'), (s) => {
   );
 });
 
+// 8) قراية رسايل البنك على الموبايل نفسه (بإذن المستخدم بس)
+const PKG = `${APP}/src/main/java/io/github/technicalteam774/mizan`;
+fs.mkdirSync(PKG, { recursive: true });
+fs.copyFileSync('android-src/MizanSms.java', `${PKG}/MizanSms.java`);
+fs.writeFileSync(`${PKG}/MainActivity.java`, `package io.github.technicalteam774.mizan;
+
+import android.os.Bundle;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(MizanSms.class);
+        super.onCreate(savedInstanceState);
+    }
+}
+`);
+edit(path.join(APP, 'src/main/AndroidManifest.xml'), (s) => (s.includes('READ_SMS')
+  ? s
+  : s.replace('</manifest>', '    <uses-permission android:name="android.permission.READ_SMS" />\n</manifest>')));
+
 console.log('android project patched');

@@ -117,6 +117,7 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/mizan-${{ steps.ver.outputs.v }}.apk"
 
       - name: Write the release notes
+        if: github.ref == 'refs/heads/main'
         run: |
           cat > RELEASE_NOTES.md <<'EOF'
           **التثبيت على أندرويد:** نزّل الملف من **Assets** تحت، وافتحه من الموبايل.
@@ -125,7 +126,9 @@ jobs:
           - لو كنت مثبّت نسخة قديمة من ميزان كانت بتفتح بشريط عنوان فوق، امسحها الأول — دي كانت نسخة متصفح، مش أبلكيشن.
           EOF
 
+      # Only main publishes; a run on another branch just proves the APK builds.
       - name: Publish the Release
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.ver.outputs.v }}

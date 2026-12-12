@@ -1,9 +1,12 @@
 // جسر الأبلكيشن: دخول جوجل من الموبايل نفسه، وزرار الرجوع.
 // الصفحة نفسها (index.html) بتشوف window.MizanNative موجود ولا لأ وتتصرف على أساسه.
-import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
+import { Capacitor, SystemBars, SystemBarsStyle, registerPlugin } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 import { LocalNotifications } from '@capacitor/local-notifications';
+
+// رسايل البنك: بلجن صغير جوه الأبلكيشن (android-src/MizanSms.java). بيقرا بس، ومش بيبعت حاجة.
+const MizanSms = registerPlugin('MizanSms');
 
 window.MizanNative = {
   isNative: () => Capacitor.isNativePlatform(),
@@ -23,6 +26,12 @@ window.MizanNative = {
   bars: (dark) => SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {}),
 
   // إشعارات الموبايل: كلها بتتجدول على الموبايل نفسه، من غير سيرفر.
+  sms: {
+    state: async () => (await MizanSms.state()).granted,
+    ask: async () => (await MizanSms.ask()).granted,
+    read: async (since) => (await MizanSms.read({ since, max: 300 })).messages || [],
+  },
+
   notif: {
     ask: async () => (await LocalNotifications.requestPermissions()).display,
     // بيمسح المجدول (ما عدا تذكير النصايح رقم 3) ويجدول القايمة من الأول.
@@ -67,3 +76,6 @@ LocalNotifications.addListener('localNotificationActionPerformed', (a) => {
 App.addListener('backButton', () => {
   if (!window.MizanBack || !window.MizanBack()) App.exitApp();
 });
+
+// لما ترجع للأبلكيشن: الصفحة تشوف لو فيه رسايل بنك جديدة.
+App.addListener('resume', () => { if (window.MizanResume) window.MizanResume(); });
