@@ -100,22 +100,46 @@ const PKG = `${APP}/src/main/java/io/github/technicalteam774/mizan`;
 fs.mkdirSync(PKG, { recursive: true });
 fs.copyFileSync('android-src/MizanSms.java', `${PKG}/MizanSms.java`);
 fs.copyFileSync('android-src/MizanNotifs.java', `${PKG}/MizanNotifs.java`);
+fs.copyFileSync('android-src/MizanSmsReceiver.java', `${PKG}/MizanSmsReceiver.java`);
 fs.writeFileSync(`${PKG}/MainActivity.java`, `package io.github.technicalteam774.mizan;
 
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;
+
+import android.content.Intent;
 
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(MizanSms.class);
         super.onCreate(savedInstanceState);
+        take(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        take(intent);
+    }
+
+    private void take(Intent i) {
+        if (i != null && i.getStringExtra("mizan_to") != null) MizanSms.openTo = i.getStringExtra("mizan_to");
     }
 }
 `);
 edit(path.join(APP, 'src/main/AndroidManifest.xml'), (s) => (s.includes('READ_SMS')
   ? s
-  : s.replace('</manifest>', '    <uses-permission android:name="android.permission.READ_SMS" />\n</manifest>')));
+  : s.replace('</manifest>', '    <uses-permission android:name="android.permission.READ_SMS" />\n    <uses-permission android:name="android.permission.RECEIVE_SMS" />\n</manifest>')));
+// إشعار فوري لما رسالة بنك توصل
+edit(path.join(APP, 'src/main/AndroidManifest.xml'), (s) => (s.includes('MizanSmsReceiver')
+  ? s
+  : s.replace('</application>', `        <receiver android:name=".MizanSmsReceiver" android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter android:priority="999">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+    </application>`)));
 // إشعارات ثندر وإنستاباي: خدمة بتشتغل بس لو المستخدم فعّل «الوصول للإشعارات» لميزان
 edit(path.join(APP, 'src/main/AndroidManifest.xml'), (s) => (s.includes('MizanNotifs')
   ? s

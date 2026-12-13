@@ -23,8 +23,11 @@ import com.getcapacitor.annotation.PermissionCallback;
  * page parses the bank / wallet / InstaPay messages and keeps just the amount,
  * date and a short hint.
  */
-@CapacitorPlugin(name = "MizanSms", permissions = { @Permission(strings = { Manifest.permission.READ_SMS }, alias = "sms") })
+@CapacitorPlugin(name = "MizanSms", permissions = { @Permission(strings = { Manifest.permission.READ_SMS }, alias = "sms"), @Permission(strings = { Manifest.permission.RECEIVE_SMS }, alias = "recv") })
 public class MizanSms extends Plugin {
+    // Set by MainActivity when the app is opened from a transaction notification.
+    static volatile String openTo = null;
+
 
     @PluginMethod
     public void state(PluginCall call) {
@@ -117,6 +120,33 @@ public class MizanSms extends Plugin {
         } catch (Exception e) {
             r.put("items", new JSArray());
         }
+        call.resolve(r);
+    }
+
+    // Instant notification for each new bank message (needs RECEIVE_SMS).
+    @PluginMethod
+    public void instant(PluginCall call) {
+        boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        getContext().getSharedPreferences(MizanNotifs.PREFS, android.content.Context.MODE_PRIVATE).edit().putBoolean("instant", on).apply();
+        if (on && getPermissionState("recv") != PermissionState.GRANTED) {
+            requestPermissionForAlias("recv", call, "recvDone");
+            return;
+        }
+        recvDone(call);
+    }
+
+    @PermissionCallback
+    private void recvDone(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("granted", getPermissionState("recv") == PermissionState.GRANTED);
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void takeOpen(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("to", openTo == null ? "" : openTo);
+        openTo = null;
         call.resolve(r);
     }
 }

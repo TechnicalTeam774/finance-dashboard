@@ -13,21 +13,21 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <style>
-:root,[data-theme="light"]{--bg:#F4F5FA;--surf:#F4F5FA;--pa:#FFFFFF;--pb:#FFFFFF;--inset:#F2F3F9;
---line:#E3E6EF;--line2:#ECEEF5;--text:#151A33;--sub:#646B8C;--dim:#9AA0B8;
---acc:#4C4DDC;--acc2:#6C63F2;--ink:#FFFFFF;--grn:#11995A;--red:#E5484D;--amb:#C97C00;
---h1:#4C4DDC;--h2:#7A5CFA;--hT:#FFFFFF;--hS:rgba(255,255,255,.74);--hC:rgba(255,255,255,.15);
---sh:0 1px 2px rgba(20,26,60,.04),0 6px 20px rgba(20,26,60,.06);--bd:transparent;--scr:rgba(15,18,40,.45)}
-[data-theme="night"]{--bg:#0A1120;--surf:#0A1120;--pa:#111B2E;--pb:#111B2E;--inset:#0D1627;
---line:#1F2C46;--line2:#18243B;--text:#E9EEF8;--sub:#8B98B5;--dim:#5E6B88;
---acc:#2EC4D6;--acc2:#24A7CF;--ink:#03131B;--grn:#34C38F;--red:#F0616D;--amb:#F2B33D;
---h1:#0F5C7A;--h2:#1B3D8F;--hT:#FFFFFF;--hS:rgba(255,255,255,.72);--hC:rgba(255,255,255,.12);
---sh:0 1px 2px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.22);--bd:#1A2740;--scr:rgba(2,5,12,.7)}
+:root,[data-theme="light"]{--bg:#F2F4F6;--surf:#F2F4F6;--pa:#FFFFFF;--pb:#FFFFFF;--inset:#EEF2F5;
+--line:#E3E8EC;--line2:#EDF0F3;--text:#0E1A22;--sub:#5D6C77;--dim:#9AA6AF;
+--acc:#1C7493;--acc2:#2A88A8;--ink:#FFFFFF;--grn:#178A57;--red:#D9434B;--amb:#B8740A;
+--h1:#2F6F8E;--h2:#5B93AE;--hT:#FFFFFF;--hS:rgba(255,255,255,.78);--hC:rgba(255,255,255,.17);
+--sh:0 1px 2px rgba(14,26,34,.04);--bd:transparent;--scr:rgba(10,20,28,.45)}
+[data-theme="night"]{--bg:#0B1116;--surf:#0B1116;--pa:#141C23;--pb:#141C23;--inset:#1A242C;
+--line:#24313B;--line2:#1C2730;--text:#E6EDF2;--sub:#8D9BA6;--dim:#5E6C77;
+--acc:#56B4D0;--acc2:#3E9DBB;--ink:#04141B;--grn:#3CC18A;--red:#F06A72;--amb:#E9B04A;
+--h1:#123B4D;--h2:#17495F;--hT:#FFFFFF;--hS:rgba(255,255,255,.72);--hC:rgba(255,255,255,.1);
+--sh:none;--bd:#1E2932;--scr:rgba(0,0,0,.65)}
 [data-theme="sun"]{--bg:#FFF7EA;--surf:#FFF7EA;--pa:#FFFFFF;--pb:#FFFFFF;--inset:#FFF2DC;
 --line:#F0E1C4;--line2:#F6EAD3;--text:#2A2112;--sub:#857557;--dim:#B2A284;
 --acc:#E8930A;--acc2:#F4AE2C;--ink:#FFFFFF;--grn:#23935A;--red:#DD4B3A;--amb:#B86E00;
@@ -37,7 +37,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 body{background:var(--bg);
-color:var(--text);font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+color:var(--text);font-family:'IBM Plex Sans Arabic','Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
 min-height:100vh;line-height:1.6;overflow-x:hidden;overscroll-behavior-y:contain;transition:background .3s}
 #app{max-width:640px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;
 flex-direction:column;position:relative;overflow-x:hidden}
@@ -51,7 +51,7 @@ position:sticky;top:0;background:color-mix(in srgb,var(--surf) 88%,transparent);
 background:linear-gradient(145deg,var(--acc),var(--acc2) 130%);
 box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.22)}
 .mark svg{width:20px;height:20px}
-.bt{font-family:'Readex Pro',sans-serif;font-weight:700;font-size:15.5px;letter-spacing:.3px;line-height:1.2}
+.bt{font-family:inherit;font-weight:700;font-size:15.5px;letter-spacing:.3px;line-height:1.2}
 .bs{font-size:10px;color:var(--sub);display:flex;align-items:center;gap:5px;margin-top:1px}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--sub);flex-shrink:0}
 .dot.ok{background:var(--grn);box-shadow:0 0 6px var(--grn)}
@@ -68,18 +68,18 @@ border-radius:20px;padding:3px 4px;flex-shrink:0;width:fit-content}
 display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .14s}
 .mb:active{background:var(--line2)}
 .mb svg{width:13px;height:13px}
-.ml{font-family:'Readex Pro',sans-serif;font-size:11px;min-width:80px;text-align:center;font-weight:500}
-.ptitle{font-family:'Readex Pro',sans-serif;font-size:22px;font-weight:700;padding:13px 0 15px;letter-spacing:.2px}
+.ml{font-family:inherit;font-size:11px;min-width:80px;text-align:center;font-weight:500}
+.ptitle{font-family:inherit;font-size:22px;font-weight:700;padding:13px 0 15px;letter-spacing:.2px}
 
 main{flex:1;overflow-y:auto;overflow-x:hidden;padding:15px 15px 118px}
 .sec{display:flex;flex-direction:column;gap:13px;animation:rise .26s cubic-bezier(.2,.7,.3,1)}
 @keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 
 .card{background:var(--pa);border:1px solid var(--bd);border-radius:20px;padding:16px;box-shadow:var(--sh)}
-.ch{font-family:'Readex Pro',sans-serif;font-weight:700;font-size:14px;margin-bottom:13px;
+.ch{font-family:inherit;font-weight:700;font-size:14px;margin-bottom:13px;
 display:flex;align-items:center;gap:8px;letter-spacing:.2px}
 .ch svg{width:15px;height:15px;color:var(--acc);flex-shrink:0}
-.ch .sp{margin-inline-start:auto;font-family:'Readex Pro',sans-serif;font-size:11.5px;font-weight:600;color:var(--sub)}
+.ch .sp{margin-inline-start:auto;font-family:inherit;font-size:11.5px;font-weight:600;color:var(--sub)}
 
 /* hero */
 .hero{background:linear-gradient(135deg,var(--h1),var(--h2));color:var(--hT);border:none;
@@ -87,18 +87,18 @@ border-radius:24px;padding:18px;box-shadow:0 10px 28px color-mix(in srgb,var(--h
 display:flex;align-items:center;gap:16px}
 .hmeta{flex:1;min-width:0}
 .hlab{font-size:11px;color:var(--sub);font-weight:500}
-.hval{font-family:'Readex Pro',sans-serif;font-size:29px;font-weight:700;letter-spacing:-.8px;line-height:1.2;margin:2px 0 11px}
+.hval{font-family:inherit;font-size:29px;font-weight:700;letter-spacing:-.8px;line-height:1.2;margin:2px 0 11px}
 .hval small{font-size:12px;font-weight:400;color:var(--sub);letter-spacing:0}
 .hrow{display:flex;gap:8px}
 .hcell{flex:1;background:var(--inset);border:1px solid var(--line2);border-radius:11px;padding:8px 10px;min-width:0}
 .hcell .l{font-size:9.5px;color:var(--sub);display:flex;align-items:center;gap:4px}
 .hcell .l svg{width:11px;height:11px}
-.hcell .v{font-family:'Readex Pro',sans-serif;font-size:14px;font-weight:700;margin-top:2px;
+.hcell .v{font-family:inherit;font-size:14px;font-weight:700;margin-top:2px;
 overflow:hidden;text-overflow:ellipsis}
 .ring{width:84px;height:84px;flex-shrink:0;position:relative}
 .ring svg{transform:rotate(-90deg)}
 .ringtx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ringtx b{font-family:'Readex Pro',sans-serif;font-size:16px;line-height:1}
+.ringtx b{font-family:inherit;font-size:16px;line-height:1}
 .ringtx i{font-size:8.5px;color:var(--sub);font-style:normal;margin-top:2px}
 
 /* insights */
@@ -117,7 +117,7 @@ background:var(--inset);border:1px solid var(--line2);border-inline-start:3px so
 .brow{margin-bottom:13px}.brow:last-child{margin-bottom:0}
 .btop{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:6px;font-size:12.5px}
 .bnm{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bamt{font-family:'Readex Pro',sans-serif;font-size:11px;color:var(--sub);white-space:nowrap}
+.bamt{font-family:inherit;font-size:11px;color:var(--sub);white-space:nowrap}
 .track{height:6px;border-radius:4px;background:var(--inset);overflow:hidden}
 .fill{height:100%;border-radius:4px;transition:width .5s cubic-bezier(.3,.8,.3,1)}
 
@@ -135,13 +135,13 @@ font-size:15px;flex-shrink:0;background:color-mix(in srgb,var(--tone,var(--acc))
 .rmain{flex:1;min-width:0}
 .rt{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rs{font-size:11px;color:var(--sub);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ra{font-family:'Readex Pro',sans-serif;font-size:13.5px;font-weight:700;white-space:nowrap}
+.ra{font-family:inherit;font-size:13.5px;font-weight:700;white-space:nowrap}
 .ib{width:33px;height:33px;border-radius:10px;border:1px solid var(--line);background:var(--inset);
 color:var(--sub);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .ib svg{width:14px;height:14px}
 .ib:active{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
 .dsep{font-size:11px;color:var(--sub);font-weight:600;padding:13px 0 3px;display:flex;justify-content:space-between}
-.dsep b{font-family:'Readex Pro',sans-serif;color:var(--red);font-weight:600}
+.dsep b{font-family:inherit;color:var(--red);font-weight:600}
 
 /* form */
 input,select{width:100%;background:var(--inset);border:1px solid var(--line);border-radius:11px;
@@ -162,7 +162,7 @@ transition:transform .13s,box-shadow .13s}
 .btn.danger{background:transparent;color:var(--red);border:1px solid color-mix(in srgb,var(--red) 38%,transparent);box-shadow:none}
 .btn.google{background:#fff;color:#1f1f1f;border:1px solid #dadce0;box-shadow:0 2px 8px rgba(0,0,0,.14)}
 .btn.google svg{width:18px;height:18px}
-.pill{font-family:'Readex Pro',sans-serif;font-size:11.5px;padding:5px 11px;border-radius:20px;font-weight:600;
+.pill{font-family:inherit;font-size:11.5px;padding:5px 11px;border-radius:20px;font-weight:600;
 white-space:nowrap;background:color-mix(in srgb,var(--grn) 13%,transparent);color:var(--grn);
 border:1px solid color-mix(in srgb,var(--grn) 24%,transparent)}
 .pill.exp{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red);
@@ -186,7 +186,7 @@ padding:9px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(1
 transition:transform .27s cubic-bezier(.2,.8,.3,1)}
 .sheet.on{transform:translateY(0)}
 .grab{width:38px;height:4px;border-radius:3px;background:var(--line);margin:3px auto 11px}
-.stitle{font-family:'Readex Pro',sans-serif;font-weight:700;font-size:15.5px;margin-bottom:12px;
+.stitle{font-family:inherit;font-weight:700;font-size:15.5px;margin-bottom:12px;
 display:flex;justify-content:space-between;align-items:center}
 .xb{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--inset);
 color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -207,13 +207,13 @@ font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all
  padding:10px 0;cursor:pointer}
 .chk input{width:17px;height:17px;accent-color:var(--acc);flex-shrink:0}
 .nwtop{margin-bottom:12px}
-.nwbig{font-family:'Readex Pro',sans-serif;font-size:27px;font-weight:700;letter-spacing:-.8px;line-height:1.2}
+.nwbig{font-family:inherit;font-size:27px;font-weight:700;letter-spacing:-.8px;line-height:1.2}
 .nwbig small{font-size:12px;font-weight:400;color:var(--sub);letter-spacing:0}
 .nwsub{font-size:11px;color:var(--sub);margin-top:2px}
 .nwgrid{display:flex;gap:8px;margin-bottom:4px}
 .nwcell{flex:1;background:var(--inset);border:1px solid var(--line2);border-radius:11px;padding:8px 10px;min-width:0}
 .nwcell .l{font-size:9.5px;color:var(--sub)}
-.nwcell .v{font-family:'Readex Pro',sans-serif;font-size:14px;font-weight:700;margin-top:2px;white-space:nowrap}
+.nwcell .v{font-family:inherit;font-size:14px;font-weight:700;margin-top:2px;white-space:nowrap}
 .nwlist{margin-top:4px}
 .nwr{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--line2)}
 .nwr:last-child{border-bottom:none;padding-bottom:0}
@@ -230,7 +230,7 @@ font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all
 .fixr.done .rt{text-decoration:line-through}
 .fixr .rmain{flex:1;min-width:0}
 .fixr .rt{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fixr .ra{font-family:'Readex Pro',sans-serif;font-size:12.5px;font-weight:600}
+.fixr .ra{font-family:inherit;font-size:12.5px;font-weight:600}
 .fixr .okm{color:var(--grn);display:flex;width:30px;justify-content:center}
 .fixr .okm svg{width:16px;height:16px}
 .ib.go{color:var(--acc)}
@@ -284,12 +284,12 @@ font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all
 .pmain{flex:1;min-width:0}
 .pmain b{display:block;font-size:13px;font-weight:600}
 .pmain i{display:block;font-style:normal;font-size:10.5px;color:var(--sub);margin-top:1px}
-.pv{font-family:'Readex Pro',sans-serif;font-size:13.5px;font-weight:700}
+.pv{font-family:inherit;font-size:13.5px;font-weight:700}
 .pres{background:var(--inset);border:1px solid color-mix(in srgb,var(--acc) 24%,var(--line2));
  border-radius:14px;padding:14px;text-align:center}
 .pres.bad{border-color:color-mix(in srgb,var(--red) 34%,var(--line2))}
 .pres .pl{font-size:11px;color:var(--sub)}
-.pres .pb{font-family:'Readex Pro',sans-serif;font-size:26px;font-weight:700;
+.pres .pb{font-family:inherit;font-size:26px;font-weight:700;
  letter-spacing:-.8px;margin:2px 0 3px;color:var(--acc)}
 .pres.bad .pb{color:var(--red)}
 .pres .pb small{font-size:11px;font-weight:400;color:var(--sub)}
@@ -298,12 +298,12 @@ font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all
 .pcell{flex:1;min-width:0;background:var(--inset);border:1px solid var(--line2);
  border-radius:12px;padding:10px 11px}
 .pcell .l{font-size:11px;color:var(--sub)}
-.pcell .v{font-family:'Readex Pro',sans-serif;font-size:14px;font-weight:700;margin:3px 0 7px}
+.pcell .v{font-family:inherit;font-size:14px;font-weight:700;margin:3px 0 7px}
 .pcell .v i{font-style:normal;font-size:10.5px;font-weight:400;color:var(--sub)}
 .rr{margin-bottom:12px}
 .rr:last-child{margin-bottom:0}
 .rtop{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;margin-bottom:5px}
-.rp{font-family:'Readex Pro',sans-serif;font-weight:700}
+.rp{font-family:inherit;font-weight:700}
 .rp i{font-style:normal;font-weight:400;color:var(--sub);font-size:10.5px}
 .rmark{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--txt);opacity:.5;border-radius:2px}
 .rnote{font-size:10.5px;color:var(--sub);margin-top:4px}
@@ -326,11 +326,11 @@ font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all
 .seg.in button.on{background:linear-gradient(145deg,var(--grn),color-mix(in srgb,var(--grn) 72%,#000));color:#fff}
 
 .amt{text-align:center;padding:4px 0 11px}
-.amt .v{font-family:'Readex Pro',sans-serif;font-size:40px;font-weight:700;letter-spacing:-1px;line-height:1.1;direction:ltr}
+.amt .v{font-family:inherit;font-size:40px;font-weight:700;letter-spacing:-1px;line-height:1.1;direction:ltr}
 .amt .c{font-size:11.5px;color:var(--sub);margin-top:1px}
 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:3px 0 11px}
 .key{border:1px solid var(--line);background:var(--inset);color:var(--text);border-radius:13px;height:50px;
-font-family:'Readex Pro',sans-serif;font-size:19px;font-weight:600;cursor:pointer;
+font-family:inherit;font-size:19px;font-weight:600;cursor:pointer;
 display:flex;align-items:center;justify-content:center;transition:transform .1s,background .1s}
 .key:active{background:var(--line2);transform:scale(.95)}
 .key svg{width:19px;height:19px}
@@ -717,6 +717,76 @@ i.ei svg{width:100%;height:100%}
 .askq{margin-bottom:10px}.askq .chip{font-size:12.5px;padding:7px 11px}
 .askf{display:flex;gap:8px}.askf input{flex:1}.askf .ib{width:44px;height:44px;flex:none;background:var(--acc);color:#fff;border:none}
 .spr .rk{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ===== 2.6: one calm look. A blue band on Home, flat white cards, big plain numbers. ===== */
+body{font-family:'IBM Plex Sans Arabic','Segoe UI',Roboto,sans-serif;letter-spacing:0}
+.card{border-radius:22px;box-shadow:var(--sh);border:1px solid var(--bd);padding:16px}
+.ch{font-size:15px}
+.btn{border-radius:14px;box-shadow:none!important;background:var(--acc);font-weight:600}
+.btn.ghost{background:var(--inset);color:var(--text);border:none}
+.chip{border-radius:999px}
+.sheet{border-radius:26px 26px 0 0}
+/* header on inner pages: one line, big title */
+header{background:var(--bg);backdrop-filter:none;padding:calc(10px + env(safe-area-inset-top)) 18px 6px}
+.brand{display:none}
+.htop{align-items:center}
+.ptitle{font-size:27px;font-weight:700;padding:6px 0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bell,.avbtn{width:40px;height:40px;border-radius:50%;background:var(--pa);border:1px solid var(--line2);color:var(--text)}
+.pg-home header{display:none}
+.pg-home main{padding-top:0}
+/* the band */
+.band{margin:0 -15px 4px;padding:calc(12px + env(safe-area-inset-top)) 18px 34px;color:var(--hT);text-align:center;
+ background:linear-gradient(180deg,var(--h1) 0%,var(--h1) 45%,var(--h2) 78%,var(--bg) 100%)}
+.btop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}
+.rb{position:relative;width:44px;height:44px;border-radius:50%;border:none;background:var(--hC);color:var(--hT);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rb svg{width:20px;height:20px}
+.rb b{position:absolute;top:2px;inset-inline-end:2px;min-width:16px;height:16px;border-radius:8px;background:#F05252;color:#fff;font-size:10px;line-height:16px;padding:0 4px}
+.pp{display:flex;align-items:center;gap:2px;background:var(--hC);border-radius:999px;padding:4px;min-width:0}
+.pp span{font-size:14px;font-weight:600;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp button{width:32px;height:32px;border-radius:50%;border:none;background:transparent;color:var(--hT);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.pp button:disabled{opacity:.35}.pp svg{width:16px;height:16px}
+.bl{font-size:15px;color:var(--hS);font-weight:500}
+.bv{font-size:46px;font-weight:700;line-height:1.15;letter-spacing:-.5px;margin:2px 0}
+.bv small{font-size:16px;font-weight:500;color:var(--hS)}
+.bt2{font-size:14px;color:var(--hS);font-weight:500}
+.bfree{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:var(--hC);border-radius:999px;padding:6px 14px;font-size:13px}
+.bfree span{color:var(--hS)}.bfree b{font-size:15px}.bfree b.neg{color:#FFD2D4}
+.bbal{margin-top:10px;font-size:14px;color:var(--hS)}.bbal b{color:var(--hT);font-size:17px;margin-inline-start:4px}
+.bacts{display:flex;justify-content:space-around;margin-top:22px}
+.bacts button{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;color:var(--hT);font:inherit;font-size:13px;font-weight:500;cursor:pointer;min-width:64px}
+.bacts button span{width:56px;height:56px;border-radius:50%;background:var(--hC);display:flex;align-items:center;justify-content:center}
+.bacts button span svg{width:22px;height:22px}
+.bacts button.done span{background:rgba(255,255,255,.92);color:var(--grn)}
+.bacts button:active span{transform:scale(.93)}
+/* sections */
+.nst{font-size:20px;font-weight:700;margin:6px 2px 10px}
+.nst .chn{font-size:14px}
+.card.lst{padding:4px 16px}
+.row{padding:13px 0;gap:13px;border-bottom:1px solid var(--line2)}
+.card.lst .row:last-child,.card .row:last-child{border-bottom:none}
+.rico{width:46px;height:46px;border-radius:15px;background:color-mix(in srgb,var(--tone,var(--acc)) 13%,var(--pa))}
+.rico svg,.rico i.ei{width:21px;height:21px}
+.rt{font-size:15px;font-weight:600}
+.rs{font-size:12.5px;color:var(--sub)}
+.ra{font-size:15.5px;font-weight:700;color:var(--text)}
+.ncard,.acard,.ccline,.smsq,.tipline{border-radius:22px;border:1px solid var(--bd);box-shadow:var(--sh)}
+.ncard{padding:15px 16px}.ncard .nh b{font-size:15px}
+.acard{padding:14px;gap:6px}.acard .av{font-size:20px}
+.acard.add{border:2px dashed color-mix(in srgb,var(--acc) 45%,transparent);box-shadow:none;background:transparent}
+.startc .btn{width:100%}
+/* bottom bar: flat, four tabs */
+nav.tb{background:var(--pa);border-top:1px solid var(--line2);box-shadow:none;padding-top:6px}
+.tab{gap:4px}.tab svg{width:24px;height:24px}.tab .l{font-size:12px;font-weight:500}
+.tab.on::before{display:none}
+.tab.on .l{font-weight:700}
+.tab.add{display:none}
+.fab{display:none!important}
+/* wealth */
+.wv{font-size:36px}
+@media (min-width:900px){
+ .pg-home header{display:flex}
+ .band{margin:0 0 6px;border-radius:26px;padding:16px 18px 26px}
+ .ptitle{display:none}
+}
 </style>
 </head>
 <body>
@@ -734,8 +804,13 @@ appId:"1:147347678300:web:b3fd9d3fc8640d11483299"};
 const FB_ON=firebaseConfig.apiKey!=="YOUR_API_KEY";
 const K={data:"mizan_data_v1",lang:"mizan_lang",theme:"mizan_theme",cur:"mizan_currency",sync:"mizan_sync_code"};
 /* Keep APP_VER equal to version.json — the Android workflow fails the build if they drift. */
-const APP_VER="2.5.0";
-const CHANGES={"2.5.0":[
+const APP_VER="2.6.0";
+const CHANGES={"2.6.0":["أول ما رسالة البنك توصل، ميزان يبعتلك إشعار: «صرفت ١٩٥ جنيه، دي كانت إيه؟». تدوس عليه وتصنّفها على طول",
+"شكل جديد: شريط أزرق فوق فيه صرفك كبير في النص، وأزرار دايرية للتسجيل والدخل والسجل",
+"كروت بيضا أهدى، وأيقونات بخلفية فاتحة، وخط أوضح",
+"وضع غامق حقيقي، واختيار «زي الموبايل» بيقلب لوحده",
+"التبويبات بقت: الرئيسية، فلوسي، الأهداف، اسأل"],
+"2.5.0":[
  "حساباتك وكروتك بتظهر لوحدها من رسايل البنك، وميزان بيقولك «الكارت ده لسه مش متضاف»",
  "الرصيد بييجي من آخر رسالة بنك فيها «الرصيد المتاح»، ولو مفيش، بتكتبه مرة واحدة وميزان يكمّل عليه",
  "قسم «محتاج رد منك» في الرئيسية، وتحته حساباتك وأرصدتها",
@@ -965,8 +1040,8 @@ const DEF=[
 {id:"c_family",name:{ar:"عائلة ومناسبات",en:"Family"},budget:1000,color:"#4F46E5",emoji:"👨‍👩‍👧"},
 {id:"c_debt",name:{ar:"سداد ديون",en:"Debt Payments"},budget:0,color:"#E5484D",emoji:"💳"},
 {id:"c_other",name:{ar:"أخرى",en:"Other"},budget:1000,color:"#8A8FA8",emoji:"🏷️"}];
-const THEMES=[{id:"light",ar:"فاتح",en:"Light",sw:["#F4F5FA","#4C4DDC","#7A5CFA"]},
-{id:"night",ar:"ليلي",en:"Night",sw:["#0A1120","#2EC4D6","#1B3D8F"]},
+const THEMES=[{id:"auto",ar:"زي الموبايل",en:"Match phone",sw:["#F2F4F6","#2F6F8E","#0B1116"]},{id:"light",ar:"فاتح",en:"Light",sw:["#F2F4F6","#2F6F8E","#5B93AE"]},
+{id:"night",ar:"غامق",en:"Dark",sw:["#0B1116","#56B4D0","#17495F"]},
 {id:"sun",ar:"دافي",en:"Warm",sw:["#FFF7EA","#F7B32B","#F08A0C"]}];
 
 /* ============ Strings ============ */
@@ -1009,7 +1084,7 @@ payoffPlan:"ترتيب سداد الديون",doneBy:m=>`يخلص ${m}`,payMore:
 boostT:n=>`زوّد قسط «${n}» بـ ٥٠٠`,
 boostB:(n,v,c)=>`يخلص في ${n} شهر بدل ما هو، وتوفّر ${v} ${c} فوايد.`,boostA:"عدّل القسط",
 moreIns:n=>`شوف ${n} كمان`,less:"اعرض أقل",
-notePh:"اكتب الحاجة… (جمعية، إيجار، بنزين)",smsTitle:"حركة من البنك",accDebit:"كارت ديبت",accCredit:"كريدت كارت",accPrepaid:"كارت مسبق الدفع",accAccount:"حساب بنكي",accWallet:"محفظة",accCash:"كاش",accEditT:"تعديل الحساب",accAddT:"ضيف حساب",accFrom:(b,l)=>`لقيته في رسايل ${b} بالرقم اللي آخره ${l}.`,accName:"اسم الحساب",accKind:"النوع",accBalNow:"الرصيد دلوقتي",accLimitNow:"الحد المتاح دلوقتي",accBankBal:(v,d)=>`آخر رصيد في رسايل البنك: ${v} (${d}). ميزان بيحدّثه لوحده مع كل رسالة.`,accBalB:"اكتب رصيدك دلوقتي مرة واحدة، وميزان يكمّل عليه من الحركات.",accIgnore:"تجاهل الكارت ده",accIgnored:"اتجاهل، ورسايله مش هتظهر",needsT:"محتاج رد منك",accNewT:x=>`${x} لسه مش متضاف`,accNewB:(b,k)=>`${k} من ${b}. ضيفه عشان حركاته تتحسب على حسابه.`,accNewBal:v=>`رصيده في آخر رسالة ${v}.`,accAddIt:"ضيفه",accsT:"حساباتك",accNoBal:"اكتب رصيده",accAvail:"متاح",netW:"صافي فلوسك",netWB:"حساباتك واستثمارك وأهدافك، ناقص الديون والجمعيات والكريدت.",wCash:"في الحسابات",wxInv:"الاستثمار",wxSav:"الأهداف",wDebts:"الديون",wxGam:"باقي الجمعيات",wCc:"الكريدت كارت",accNewTag:"جديد",accFromBank:"الرصيد من البنك",accNone:"لسه مفيش حسابات. هتظهر لوحدها من رسايل البنك، أو ضيفها بنفسك.",rulesT:"قواعد المحلات",rulesB:"كل محل صنّفته قبل كده، ميزان بيحطه في نفس البند لوحده. غيّر البند أو امسح القاعدة من هنا.",rulesNone:"لسه مفيش قواعد. هتتعمل لوحدها لما تصنّف حركات من البنك.",ignT:"الكروت المتجاهلة",ignB:"رسايل الكروت دي مش بتتقرا.",ignBack:"رجّعه",ignNone:"مفيش كروت متجاهلة.",smsIsTrf:"ده تحويل بين حساباتي",accTo:"على:",accFrom2:"من:",hWealth:"فلوسي",mWealth:"حساباتك وصافي فلوسك",gAcc:"الحساب",gAuto:"التلقائي",gMoney:"فلوسك",gPref:"التفضيلات",gData:"البيانات",tAsk:"اسأل",hAsk:"اسأل ميزان",advTitle:"نصايح ميزان",askPh:"اسأل أي حاجة عن فلوسك…",askSend:"ابعت",askPriv:"الردود من بياناتك على موبايلك، ومفيش حاجة بتطلع برّه.",askSpend:"صرفت كام الدورة دي؟",askTop:"أكتر بنود صرفت فيها",askCmp:"مقارنة باللي فاتت",askToday:"متاح أصرف كام النهاردة؟",askGoal:"هوصل لهدفي إمتى؟",askWorth:"فلوسي كام؟",askRoast:"اقسى عليّا",aHi:n=>`أهلًا${n?" يا "+n:""}. اسألني عن صرفك أو أهدافك أو فلوسك.`,aFav:(k,n)=>`على فكرة، روحت «${k}» ${n} مرات الدورة دي.`,aNoData:"لسه مفيش صرف متسجّل في الدورة دي.",aRoast:(c,v,up)=>`بصراحة؟ «${c}» واكل ${v} الدورة دي، وده أكتر بند عندك.${up}`,aRoastUp:v=>` وصارف ${v} زيادة عن الدورة اللي فاتت. هدّي شوية.`,aShop:(k,v,n,a,an)=>`صرفت ${v} في «${k}» الدورة دي (${n} مرة). ومن أول ما بدأت تسجّل: ${a} في ${an} مرة.`,aCat:(c,v,x)=>`صرفت ${v} في «${c}» الدورة دي.${x}`,aCatLeft:v=>` فاضلك ${v} من ميزانيته.`,aCatOver:v=>` عدّيت ميزانيته بـ ${v}.`,aTop:"أكتر بنود الدورة دي:",aCmp:(a,b,x)=>`الدورة دي صرفت ${a}، واللي فاتت ${b}. ${x}`,aMore:v=>`يعني ${v} زيادة.`,aLess:v=>`يعني وفرت ${v}.`,aCmpNone:a=>`الدورة دي صرفت ${a}، ومفيش دورة قبلها متسجّلة أقارن بيها.`,aToday:(a,b)=>`متاح تصرف ${a} النهاردة، وفاضل للدورة ${b}.`,aNoPay:"سجّل قبضك الأول عشان أقدر أحسب.",aNoGoal:"مفيش أهداف لسه. ضيف هدف من تبويب الأهداف.",aGoal:(n,a,b,e,nd)=>`«${n}»: معاك ${a} من ${b}. هتوصل حوالي ${e}.${nd?` عشان توصل في ميعادك محتاج ${nd} في الشهر.`:""}`,aGoalNoEta:"لما تحدد مبلغ شهري",aWorth:(n,c,d)=>`صافي فلوسك ${n}. في حساباتك ${c}، وعليك ${d}.`,aCc:v=>`عليك للكريدت كارت ${v}.`,aNoGam:"مفيش جمعيات شغالة.",aGam:(n,a,l,x)=>`«${n}»: قسطها ${a}، فاضل ${l} أقساط. ${x}`,aGamTook:"قبضتها خلاص.",aGamTurn:k=>k<=0?"دورك الشهر ده.":`دورك بعد ${k} شهر.`,aSpend:(v,p,n)=>`صرفت ${v} ${p} في ${n} حركة.`,aCycle:"الدورة دي",aMonth:"الشهر ده",aDunno:"لسه مش فاهم السؤال ده. جرّب تسأل عن محل أو بند، أو اختار سؤال من تحت.",smsFiltT:"فلتر الرسايل",smsFiltB:"اختار أنواع الحركات والجهات اللي ميزان يقراها. اللي تشيله مش هيظهرلك.",smsFiltK:"نوع الحركة",smsFiltS:"الجهة",smsKCard:"مشتريات بالكارت",smsKIpn:"تحويلات",smsKIn:"فلوس داخلة",smsCcPay:"سداد الكريدت",smsThndr:"ثندر",smsSal:"شكله القبض. هيتسجّل «قبض» والدورة الجديدة هتبدأ منه.",smsCcB:"صرف بالكريدت كارت: هيتحسب مصروف دلوقتي، ويزوّد اللي عليك للكارت.",thndrIn:"فلوس طالعة من ثندر لحسابك: هتتسجّل دخل.",thndrOut:"فلوس داخلة ثندر: سجّلها في بند الاستثمار.",thndrSrc:"سحب من ثندر",ccPayT:"سداد الكريدت كارت",ccPayB:v=>`ده مش مصروف جديد، لأن اللي صرفته بالكارت اتحسب وقت ما صرفته. السداد بيقلّل اللي عليك للكارت (عليك دلوقتي ${v}).`,ccPaySave:"سجّل السداد",ccPaid:v=>`اتسجّل السداد. فاضل عليك للكارت ${v}`,ccOwedT:"الكريدت كارت",ccOwedB:"اللي عليك للكارت. دوس عشان تسجّل سداد.",notifB:"ثندر ومعاه إنستاباي ساعات بيحوّلوا من غير رسالة، وبيبعتوا إشعار بس. فعّل الوصول للإشعارات عشان ميزان يلقطها. لو الاختيار مقفول: من معلومات التطبيق دوس على النقط التلاتة واختار «السماح بالإعدادات المقيدة».",notifOn:"اسمح بقراية إشعارات ثندر",notifOff:"وقّف قراية الإشعارات",notifGo:"فعّل «ميزان» من الشاشة اللي هتفتح وارجع",notifOk:"تمام، إشعارات ثندر هتتقرا",hGams:x=>`دي أقساط الجمعيات: ${x}`,notThis:"مش دي",svGams:n=>n>1?`اتسجّل ${n} أقساط جمعيات`:"اتسجّل قسط الجمعية",svSaved:(v,n)=>`اتسجّل، ووفرت ${v} من «${n}»`,svLeft:(v,n)=>`اتسجّل. فاضلك ${v} في «${n}»`,smsOldT:"اقرا الرسايل القديمة",smsOldB:"ميزان هيقرا رسايل البنك القديمة اللي لسه على موبايلك. اللي اتقرا قبل كده مش هيتكرر.",smsR30:"آخر شهر",smsR90:"آخر ٣ شهور",smsRAll:"كل الرسايل",smsReading:"بقرا الرسايل…",smsListB:"خلّص الواضح بضغطة، والباقي نعدّي عليه واحدة واحدة.",smsAutoKnown:"سجّل المحلات اللي عارف بندها",smsIgSelf:"تجاهل التحويلات بين حساباتك",smsIgDup:"تجاهل اللي شكلها متسجّلة",smsIgOld:"تجاهل اللي قبل الدورة دي",smsOneByOne:"نعدّي عليهم واحدة واحدة",smsSaved:n=>`اتسجّل ${n}`,smsIgnored:n=>`اتجاهل ${n}`,smsSet:"رسايل البنك والمحافظ",smsPriv:"ميزان بيقرا رسايل البنوك والمحافظ وإنستاباي على موبايلك بس، ويسألك كل حركة دي إيه. نص الرسالة مش بيتحفظ ولا بيترفع: بيتحفظ المبلغ والتاريخ واسم الجهة بس.",smsOn:"شغّل قراية الرسايل",smsOff:"وقّف قراية الرسايل",smsNow:"افحص الرسايل دلوقتي",smsNoPerm:"محتاج إذن قراية الرسايل من إعدادات الموبايل",smsErr:"معرفتش أقرا الرسايل",smsNew:n=>n===1?"لقيت حركة جديدة":`لقيت ${n} ${n<=10?"حركات جديدة":"حركة جديدة"}`,smsNone:"مفيش حركات جديدة",smsQT:n=>n===1?"حركة من البنك مستنياك":`${n} ${n<=10?"حركات":"حركة"} من البنك مستنياك`,smsQB:"قولّي كل واحدة كانت إيه، وتقدر تقسمها على أكتر من بند.",smsGo:"صنّفها",smsOfferT:"خلّي ميزان يقرا رسايل البنك",smsOfferB:"كل تحويل أو شراية بالكارت أو إنستاباي هتظهرلك هنا تقول دي إيه.",smsCard:"بنك",bkAhly:"الأهلي",bkMisr:"بنك مصر",smsCredit:"كريدت كارت",smsSelf:(a,b)=>`شكله تحويل بين حساباتك (${a} ← ${b}). لو كده اختار «تجاهل» ومش هيتحسب مصروف.`,smsCash:"سحب كاش",smsIpn:"إنستاباي",smsWallet:"محفظة",smsDup:"شكلك سجّلتها قبل كده. لو كده اختار «تجاهل».",smsCashB:"لو هتصرف الكاش بعدين، اختار «تجاهل» وسجّل اللي تصرفه منه.",smsLeft:n=>`فاضل ${n}`,smsSkip:"تجاهل",noteShort:"ملاحظة (اختياري)",
+notePh:"اكتب الحاجة… (جمعية، إيجار، بنزين)",smsTitle:"حركة من البنك",bToday:v=>`↲ ${v} النهاردة`,bBal:"رصيدك",closeDayS:"قفّل يومي",dayClosedS:"اليوم مقفول",mLog:"كل حركاتك بالتفصيل",instB:"أول ما رسالة بنك توصل، ميزان يبعتلك إشعار: «صرفت ١٩٥ جنيه، دي كانت إيه؟». تدوس عليه وتصنّفها على طول.",instOn:"شغّل الإشعار الفوري",instOff2:"وقّف الإشعار الفوري",instOk:"تمام، هيجيلك إشعار مع كل حركة",instOff:"الإشعار الفوري اتوقف",accDebit:"كارت ديبت",accCredit:"كريدت كارت",accPrepaid:"كارت مسبق الدفع",accAccount:"حساب بنكي",accWallet:"محفظة",accCash:"كاش",accEditT:"تعديل الحساب",accAddT:"ضيف حساب",accFrom:(b,l)=>`لقيته في رسايل ${b} بالرقم اللي آخره ${l}.`,accName:"اسم الحساب",accKind:"النوع",accBalNow:"الرصيد دلوقتي",accLimitNow:"الحد المتاح دلوقتي",accBankBal:(v,d)=>`آخر رصيد في رسايل البنك: ${v} (${d}). ميزان بيحدّثه لوحده مع كل رسالة.`,accBalB:"اكتب رصيدك دلوقتي مرة واحدة، وميزان يكمّل عليه من الحركات.",accIgnore:"تجاهل الكارت ده",accIgnored:"اتجاهل، ورسايله مش هتظهر",needsT:"محتاج رد منك",accNewT:x=>`${x} لسه مش متضاف`,accNewB:(b,k)=>`${k} من ${b}. ضيفه عشان حركاته تتحسب على حسابه.`,accNewBal:v=>`رصيده في آخر رسالة ${v}.`,accAddIt:"ضيفه",accsT:"حساباتك",accNoBal:"اكتب رصيده",accAvail:"متاح",netW:"صافي فلوسك",netWB:"حساباتك واستثمارك وأهدافك، ناقص الديون والجمعيات والكريدت.",wCash:"في الحسابات",wxInv:"الاستثمار",wxSav:"الأهداف",wDebts:"الديون",wxGam:"باقي الجمعيات",wCc:"الكريدت كارت",accNewTag:"جديد",accFromBank:"الرصيد من البنك",accNone:"لسه مفيش حسابات. هتظهر لوحدها من رسايل البنك، أو ضيفها بنفسك.",rulesT:"قواعد المحلات",rulesB:"كل محل صنّفته قبل كده، ميزان بيحطه في نفس البند لوحده. غيّر البند أو امسح القاعدة من هنا.",rulesNone:"لسه مفيش قواعد. هتتعمل لوحدها لما تصنّف حركات من البنك.",ignT:"الكروت المتجاهلة",ignB:"رسايل الكروت دي مش بتتقرا.",ignBack:"رجّعه",ignNone:"مفيش كروت متجاهلة.",smsIsTrf:"ده تحويل بين حساباتي",accTo:"على:",accFrom2:"من:",hWealth:"فلوسي",mWealth:"حساباتك وصافي فلوسك",gAcc:"الحساب",gAuto:"التلقائي",gMoney:"فلوسك",gPref:"التفضيلات",gData:"البيانات",tAsk:"اسأل",hAsk:"اسأل ميزان",advTitle:"نصايح ميزان",askPh:"اسأل أي حاجة عن فلوسك…",askSend:"ابعت",askPriv:"الردود من بياناتك على موبايلك، ومفيش حاجة بتطلع برّه.",askSpend:"صرفت كام الدورة دي؟",askTop:"أكتر بنود صرفت فيها",askCmp:"مقارنة باللي فاتت",askToday:"متاح أصرف كام النهاردة؟",askGoal:"هوصل لهدفي إمتى؟",askWorth:"فلوسي كام؟",askRoast:"اقسى عليّا",aHi:n=>`أهلًا${n?" يا "+n:""}. اسألني عن صرفك أو أهدافك أو فلوسك.`,aFav:(k,n)=>`على فكرة، روحت «${k}» ${n} مرات الدورة دي.`,aNoData:"لسه مفيش صرف متسجّل في الدورة دي.",aRoast:(c,v,up)=>`بصراحة؟ «${c}» واكل ${v} الدورة دي، وده أكتر بند عندك.${up}`,aRoastUp:v=>` وصارف ${v} زيادة عن الدورة اللي فاتت. هدّي شوية.`,aShop:(k,v,n,a,an)=>`صرفت ${v} في «${k}» الدورة دي (${n} مرة). ومن أول ما بدأت تسجّل: ${a} في ${an} مرة.`,aCat:(c,v,x)=>`صرفت ${v} في «${c}» الدورة دي.${x}`,aCatLeft:v=>` فاضلك ${v} من ميزانيته.`,aCatOver:v=>` عدّيت ميزانيته بـ ${v}.`,aTop:"أكتر بنود الدورة دي:",aCmp:(a,b,x)=>`الدورة دي صرفت ${a}، واللي فاتت ${b}. ${x}`,aMore:v=>`يعني ${v} زيادة.`,aLess:v=>`يعني وفرت ${v}.`,aCmpNone:a=>`الدورة دي صرفت ${a}، ومفيش دورة قبلها متسجّلة أقارن بيها.`,aToday:(a,b)=>`متاح تصرف ${a} النهاردة، وفاضل للدورة ${b}.`,aNoPay:"سجّل قبضك الأول عشان أقدر أحسب.",aNoGoal:"مفيش أهداف لسه. ضيف هدف من تبويب الأهداف.",aGoal:(n,a,b,e,nd)=>`«${n}»: معاك ${a} من ${b}. هتوصل حوالي ${e}.${nd?` عشان توصل في ميعادك محتاج ${nd} في الشهر.`:""}`,aGoalNoEta:"لما تحدد مبلغ شهري",aWorth:(n,c,d)=>`صافي فلوسك ${n}. في حساباتك ${c}، وعليك ${d}.`,aCc:v=>`عليك للكريدت كارت ${v}.`,aNoGam:"مفيش جمعيات شغالة.",aGam:(n,a,l,x)=>`«${n}»: قسطها ${a}، فاضل ${l} أقساط. ${x}`,aGamTook:"قبضتها خلاص.",aGamTurn:k=>k<=0?"دورك الشهر ده.":`دورك بعد ${k} شهر.`,aSpend:(v,p,n)=>`صرفت ${v} ${p} في ${n} حركة.`,aCycle:"الدورة دي",aMonth:"الشهر ده",aDunno:"لسه مش فاهم السؤال ده. جرّب تسأل عن محل أو بند، أو اختار سؤال من تحت.",smsFiltT:"فلتر الرسايل",smsFiltB:"اختار أنواع الحركات والجهات اللي ميزان يقراها. اللي تشيله مش هيظهرلك.",smsFiltK:"نوع الحركة",smsFiltS:"الجهة",smsKCard:"مشتريات بالكارت",smsKIpn:"تحويلات",smsKIn:"فلوس داخلة",smsCcPay:"سداد الكريدت",smsThndr:"ثندر",smsSal:"شكله القبض. هيتسجّل «قبض» والدورة الجديدة هتبدأ منه.",smsCcB:"صرف بالكريدت كارت: هيتحسب مصروف دلوقتي، ويزوّد اللي عليك للكارت.",thndrIn:"فلوس طالعة من ثندر لحسابك: هتتسجّل دخل.",thndrOut:"فلوس داخلة ثندر: سجّلها في بند الاستثمار.",thndrSrc:"سحب من ثندر",ccPayT:"سداد الكريدت كارت",ccPayB:v=>`ده مش مصروف جديد، لأن اللي صرفته بالكارت اتحسب وقت ما صرفته. السداد بيقلّل اللي عليك للكارت (عليك دلوقتي ${v}).`,ccPaySave:"سجّل السداد",ccPaid:v=>`اتسجّل السداد. فاضل عليك للكارت ${v}`,ccOwedT:"الكريدت كارت",ccOwedB:"اللي عليك للكارت. دوس عشان تسجّل سداد.",notifB:"ثندر ومعاه إنستاباي ساعات بيحوّلوا من غير رسالة، وبيبعتوا إشعار بس. فعّل الوصول للإشعارات عشان ميزان يلقطها. لو الاختيار مقفول: من معلومات التطبيق دوس على النقط التلاتة واختار «السماح بالإعدادات المقيدة».",notifOn:"اسمح بقراية إشعارات ثندر",notifOff:"وقّف قراية الإشعارات",notifGo:"فعّل «ميزان» من الشاشة اللي هتفتح وارجع",notifOk:"تمام، إشعارات ثندر هتتقرا",hGams:x=>`دي أقساط الجمعيات: ${x}`,notThis:"مش دي",svGams:n=>n>1?`اتسجّل ${n} أقساط جمعيات`:"اتسجّل قسط الجمعية",svSaved:(v,n)=>`اتسجّل، ووفرت ${v} من «${n}»`,svLeft:(v,n)=>`اتسجّل. فاضلك ${v} في «${n}»`,smsOldT:"اقرا الرسايل القديمة",smsOldB:"ميزان هيقرا رسايل البنك القديمة اللي لسه على موبايلك. اللي اتقرا قبل كده مش هيتكرر.",smsR30:"آخر شهر",smsR90:"آخر ٣ شهور",smsRAll:"كل الرسايل",smsReading:"بقرا الرسايل…",smsListB:"خلّص الواضح بضغطة، والباقي نعدّي عليه واحدة واحدة.",smsAutoKnown:"سجّل المحلات اللي عارف بندها",smsIgSelf:"تجاهل التحويلات بين حساباتك",smsIgDup:"تجاهل اللي شكلها متسجّلة",smsIgOld:"تجاهل اللي قبل الدورة دي",smsOneByOne:"نعدّي عليهم واحدة واحدة",smsSaved:n=>`اتسجّل ${n}`,smsIgnored:n=>`اتجاهل ${n}`,smsSet:"رسايل البنك والمحافظ",smsPriv:"ميزان بيقرا رسايل البنوك والمحافظ وإنستاباي على موبايلك بس، ويسألك كل حركة دي إيه. نص الرسالة مش بيتحفظ ولا بيترفع: بيتحفظ المبلغ والتاريخ واسم الجهة بس.",smsOn:"شغّل قراية الرسايل",smsOff:"وقّف قراية الرسايل",smsNow:"افحص الرسايل دلوقتي",smsNoPerm:"محتاج إذن قراية الرسايل من إعدادات الموبايل",smsErr:"معرفتش أقرا الرسايل",smsNew:n=>n===1?"لقيت حركة جديدة":`لقيت ${n} ${n<=10?"حركات جديدة":"حركة جديدة"}`,smsNone:"مفيش حركات جديدة",smsQT:n=>n===1?"حركة من البنك مستنياك":`${n} ${n<=10?"حركات":"حركة"} من البنك مستنياك`,smsQB:"قولّي كل واحدة كانت إيه، وتقدر تقسمها على أكتر من بند.",smsGo:"صنّفها",smsOfferT:"خلّي ميزان يقرا رسايل البنك",smsOfferB:"كل تحويل أو شراية بالكارت أو إنستاباي هتظهرلك هنا تقول دي إيه.",smsCard:"بنك",bkAhly:"الأهلي",bkMisr:"بنك مصر",smsCredit:"كريدت كارت",smsSelf:(a,b)=>`شكله تحويل بين حساباتك (${a} ← ${b}). لو كده اختار «تجاهل» ومش هيتحسب مصروف.`,smsCash:"سحب كاش",smsIpn:"إنستاباي",smsWallet:"محفظة",smsDup:"شكلك سجّلتها قبل كده. لو كده اختار «تجاهل».",smsCashB:"لو هتصرف الكاش بعدين، اختار «تجاهل» وسجّل اللي تصرفه منه.",smsLeft:n=>`فاضل ${n}`,smsSkip:"تجاهل",noteShort:"ملاحظة (اختياري)",
 hSalary:"هيتسجّل كقبض، والخطة هتبدأ من النهاردة",
 hGam:(n,v)=>`قسط «${n}» — ${v}`,hFix:n=>`ثابت: ${n}`,hCat:n=>`تصنيف: ${n}`,
 svSal:d=>`اتسجّل. يوم قبضك بقى ${d}`,
@@ -1232,7 +1307,7 @@ payoffPlan:"Debt payoff order",doneBy:m=>`clear by ${m}`,payMore:"Set a monthly 
 boostT:n=>`Add 500 to "${n}"`,
 boostB:(n,v,c)=>`It clears in ${n} months instead, and saves ${v} ${c} of interest.`,boostA:"Change the payment",
 moreIns:n=>`Show ${n} more`,less:"Show less",
-notePh:"What was it… (gameya, rent, fuel)",smsTitle:"Bank message",accDebit:"Debit card",accCredit:"Credit card",accPrepaid:"Prepaid card",accAccount:"Bank account",accWallet:"Wallet",accCash:"Cash",accEditT:"Edit account",accAddT:"Add account",accFrom:(b,l)=>`Found in ${b} messages, ending ${l}.`,accName:"Account name",accKind:"Type",accBalNow:"Balance now",accLimitNow:"Available limit now",accBankBal:(v,d)=>`Last balance in bank messages: ${v} (${d}). Updated with every message.`,accBalB:"Type today's balance once; Mizan carries it forward.",accIgnore:"Ignore this card",accIgnored:"Ignored; its messages will not show",needsT:"Needs an answer",accNewT:x=>`${x} isn't added yet`,accNewB:(b,k)=>`${k} from ${b}. Add it so its transactions land in the right place.`,accNewBal:v=>`Last balance ${v}.`,accAddIt:"Add it",accsT:"Your accounts",accNoBal:"Set balance",accAvail:"available",netW:"Net worth",netWB:"Accounts, investments and goals, minus debts, gameyas and credit.",wCash:"In accounts",wxInv:"Investments",wxSav:"Goals",wDebts:"Debts",wxGam:"Gameyas left",wCc:"Credit card",accNewTag:"new",accFromBank:"balance from bank",accNone:"No accounts yet. They appear from bank messages, or add one.",rulesT:"Merchant rules",rulesB:"Shops you sorted before go to the same category automatically. Change or remove them here.",rulesNone:"No rules yet. They are made as you sort bank transactions.",ignT:"Ignored cards",ignB:"Messages from these cards are not read.",ignBack:"Restore",ignNone:"No ignored cards.",smsIsTrf:"Transfer between my accounts",accTo:"To:",accFrom2:"From:",hWealth:"My money",mWealth:"Accounts and net worth",gAcc:"Account",gAuto:"Automation",gMoney:"Your money",gPref:"Preferences",gData:"Data",tAsk:"Ask",hAsk:"Ask Mizan",advTitle:"Mizan's tips",askPh:"Ask anything about your money…",askSend:"Send",askPriv:"Answers come from your data on your phone; nothing leaves it.",askSpend:"How much did I spend this cycle?",askTop:"My top categories",askCmp:"Compared with last cycle",askToday:"How much can I spend today?",askGoal:"When will I reach my goal?",askWorth:"What am I worth?",askRoast:"Be harsh",aHi:n=>`Hi${n?" "+n:""}. Ask me about your spending, goals or money.`,aFav:(k,n)=>`By the way, ${n} visits to ${k} this cycle.`,aNoData:"No spending logged this cycle yet.",aRoast:(c,v,up)=>`Honestly? ${c} ate ${v} this cycle, your biggest category.${up}`,aRoastUp:v=>` And ${v} more than last cycle. Slow down.`,aShop:(k,v,n,a,an)=>`${v} at ${k} this cycle (${n} times). Since you started: ${a} in ${an} visits.`,aCat:(c,v,x)=>`${v} on ${c} this cycle.${x}`,aCatLeft:v=>` ${v} left in its budget.`,aCatOver:v=>` Over budget by ${v}.`,aTop:"Top categories this cycle:",aCmp:(a,b,x)=>`This cycle ${a}, last cycle ${b}. ${x}`,aMore:v=>`${v} more.`,aLess:v=>`You saved ${v}.`,aCmpNone:a=>`This cycle ${a}; no earlier cycle to compare.`,aToday:(a,b)=>`You can spend ${a} today; ${b} left this cycle.`,aNoPay:"Log your pay first so I can work it out.",aNoGoal:"No goals yet. Add one from Goals.",aGoal:(n,a,b,e,nd)=>`${n}: ${a} of ${b}. Around ${e}.${nd?` To hit your date you need ${nd} a month.`:""}`,aGoalNoEta:"once you set a monthly amount",aWorth:(n,c,d)=>`Net worth ${n}. In accounts ${c}; you owe ${d}.`,aCc:v=>`You owe the credit card ${v}.`,aNoGam:"No running gameyas.",aGam:(n,a,l,x)=>`${n}: ${a} per instalment, ${l} left. ${x}`,aGamTook:"Payout collected.",aGamTurn:k=>k<=0?"Your turn this month.":`Your turn in ${k} months.`,aSpend:(v,p,n)=>`You spent ${v} ${p} in ${n} transactions.`,aCycle:"this cycle",aMonth:"this month",aDunno:"I don't get that one yet. Ask about a shop or a category, or pick a question below.",smsFiltT:"Message filter",smsFiltB:"Choose which kinds and senders Mizan reads. Unticked ones will not show up.",smsFiltK:"Kind",smsFiltS:"Sender",smsKCard:"Card purchases",smsKIpn:"Transfers",smsKIn:"Money in",smsCcPay:"Credit card payment",smsThndr:"Thndr",smsSal:"Looks like your pay. It will be logged as payday and start the new cycle.",smsCcB:"Credit card spending: counted now, and adds to what you owe the card.",thndrIn:"Money from Thndr to your bank: logged as income.",thndrOut:"Money into Thndr: log it under investing.",thndrSrc:"Thndr withdrawal",ccPayT:"Credit card payment",ccPayB:v=>`Not new spending: card purchases were counted when made. Paying lowers what you owe the card (now ${v}).`,ccPaySave:"Log payment",ccPaid:v=>`Payment logged. You owe the card ${v}`,ccOwedT:"Credit card",ccOwedB:"What you owe the card. Tap to log a payment.",notifB:"Thndr and InstaPay sometimes move money with only a notification. Allow notification access so Mizan can catch them. If it is greyed out: App info, three dots, Allow restricted settings.",notifOn:"Allow reading Thndr notifications",notifOff:"Stop reading notifications",notifGo:"Turn on Mizan in the screen that opens, then come back",notifOk:"Thndr notifications will be read",hGams:x=>`Gameya instalments: ${x}`,notThis:"Not this",svGams:n=>n>1?`${n} gameya instalments logged`:"Gameya instalment logged",svSaved:(v,n)=>`Logged. You saved ${v} on ${n}`,svLeft:(v,n)=>`Logged. ${v} left in ${n}`,smsOldT:"Read older messages",smsOldB:"Mizan reads the older bank messages still on your phone. Anything read before is not added twice.",smsR30:"Last month",smsR90:"Last 3 months",smsRAll:"All messages",smsReading:"Reading messages…",smsListB:"Clear the obvious ones in one tap, then go through the rest.",smsAutoKnown:"Log shops with a known category",smsIgSelf:"Skip transfers between your accounts",smsIgDup:"Skip ones that look logged",smsIgOld:"Skip ones before this cycle",smsOneByOne:"Go one by one",smsSaved:n=>`Logged ${n}`,smsIgnored:n=>`Skipped ${n}`,smsSet:"Bank & wallet messages",smsPriv:"Mizan reads messages from banks, wallets and InstaPay on your phone only, and asks what each one was. The text is never saved or uploaded: only the amount, date and sender are kept.",smsOn:"Turn on message reading",smsOff:"Turn off message reading",smsNow:"Check messages now",smsNoPerm:"Allow SMS access in phone settings",smsErr:"Could not read messages",smsNew:n=>`Found ${n} new`,smsNone:"No new transactions",smsQT:n=>n===1?"1 bank transaction waiting":`${n} bank transactions waiting`,smsQB:"Tell me what each was; you can split it too.",smsGo:"Sort",smsOfferT:"Let Mizan read bank messages",smsOfferB:"Card, transfer and InstaPay messages show up here to sort.",smsCard:"Bank",bkAhly:"NBE",bkMisr:"Banque Misr",smsCredit:"Credit card",smsSelf:(a,b)=>`Looks like a transfer between your accounts (${a} → ${b}). If so, choose Skip.`,smsCash:"Cash withdrawal",smsIpn:"InstaPay",smsWallet:"Wallet",smsDup:"Looks already logged. If so, choose Skip.",smsCashB:"If you will spend the cash later, choose Skip and log what you spend.",smsLeft:n=>`${n} left`,smsSkip:"Skip",noteShort:"Note (optional)",
+notePh:"What was it… (gameya, rent, fuel)",smsTitle:"Bank message",bToday:v=>`↳ ${v} today`,bBal:"Balance",closeDayS:"Close day",dayClosedS:"Day closed",mLog:"Every transaction in detail",instB:"The moment a bank message arrives, Mizan notifies you: \"You spent 195, what was it?\" Tap to sort it.",instOn:"Turn on instant alerts",instOff2:"Turn off instant alerts",instOk:"You will get an alert with every transaction",instOff:"Instant alerts off",accDebit:"Debit card",accCredit:"Credit card",accPrepaid:"Prepaid card",accAccount:"Bank account",accWallet:"Wallet",accCash:"Cash",accEditT:"Edit account",accAddT:"Add account",accFrom:(b,l)=>`Found in ${b} messages, ending ${l}.`,accName:"Account name",accKind:"Type",accBalNow:"Balance now",accLimitNow:"Available limit now",accBankBal:(v,d)=>`Last balance in bank messages: ${v} (${d}). Updated with every message.`,accBalB:"Type today's balance once; Mizan carries it forward.",accIgnore:"Ignore this card",accIgnored:"Ignored; its messages will not show",needsT:"Needs an answer",accNewT:x=>`${x} isn't added yet`,accNewB:(b,k)=>`${k} from ${b}. Add it so its transactions land in the right place.`,accNewBal:v=>`Last balance ${v}.`,accAddIt:"Add it",accsT:"Your accounts",accNoBal:"Set balance",accAvail:"available",netW:"Net worth",netWB:"Accounts, investments and goals, minus debts, gameyas and credit.",wCash:"In accounts",wxInv:"Investments",wxSav:"Goals",wDebts:"Debts",wxGam:"Gameyas left",wCc:"Credit card",accNewTag:"new",accFromBank:"balance from bank",accNone:"No accounts yet. They appear from bank messages, or add one.",rulesT:"Merchant rules",rulesB:"Shops you sorted before go to the same category automatically. Change or remove them here.",rulesNone:"No rules yet. They are made as you sort bank transactions.",ignT:"Ignored cards",ignB:"Messages from these cards are not read.",ignBack:"Restore",ignNone:"No ignored cards.",smsIsTrf:"Transfer between my accounts",accTo:"To:",accFrom2:"From:",hWealth:"My money",mWealth:"Accounts and net worth",gAcc:"Account",gAuto:"Automation",gMoney:"Your money",gPref:"Preferences",gData:"Data",tAsk:"Ask",hAsk:"Ask Mizan",advTitle:"Mizan's tips",askPh:"Ask anything about your money…",askSend:"Send",askPriv:"Answers come from your data on your phone; nothing leaves it.",askSpend:"How much did I spend this cycle?",askTop:"My top categories",askCmp:"Compared with last cycle",askToday:"How much can I spend today?",askGoal:"When will I reach my goal?",askWorth:"What am I worth?",askRoast:"Be harsh",aHi:n=>`Hi${n?" "+n:""}. Ask me about your spending, goals or money.`,aFav:(k,n)=>`By the way, ${n} visits to ${k} this cycle.`,aNoData:"No spending logged this cycle yet.",aRoast:(c,v,up)=>`Honestly? ${c} ate ${v} this cycle, your biggest category.${up}`,aRoastUp:v=>` And ${v} more than last cycle. Slow down.`,aShop:(k,v,n,a,an)=>`${v} at ${k} this cycle (${n} times). Since you started: ${a} in ${an} visits.`,aCat:(c,v,x)=>`${v} on ${c} this cycle.${x}`,aCatLeft:v=>` ${v} left in its budget.`,aCatOver:v=>` Over budget by ${v}.`,aTop:"Top categories this cycle:",aCmp:(a,b,x)=>`This cycle ${a}, last cycle ${b}. ${x}`,aMore:v=>`${v} more.`,aLess:v=>`You saved ${v}.`,aCmpNone:a=>`This cycle ${a}; no earlier cycle to compare.`,aToday:(a,b)=>`You can spend ${a} today; ${b} left this cycle.`,aNoPay:"Log your pay first so I can work it out.",aNoGoal:"No goals yet. Add one from Goals.",aGoal:(n,a,b,e,nd)=>`${n}: ${a} of ${b}. Around ${e}.${nd?` To hit your date you need ${nd} a month.`:""}`,aGoalNoEta:"once you set a monthly amount",aWorth:(n,c,d)=>`Net worth ${n}. In accounts ${c}; you owe ${d}.`,aCc:v=>`You owe the credit card ${v}.`,aNoGam:"No running gameyas.",aGam:(n,a,l,x)=>`${n}: ${a} per instalment, ${l} left. ${x}`,aGamTook:"Payout collected.",aGamTurn:k=>k<=0?"Your turn this month.":`Your turn in ${k} months.`,aSpend:(v,p,n)=>`You spent ${v} ${p} in ${n} transactions.`,aCycle:"this cycle",aMonth:"this month",aDunno:"I don't get that one yet. Ask about a shop or a category, or pick a question below.",smsFiltT:"Message filter",smsFiltB:"Choose which kinds and senders Mizan reads. Unticked ones will not show up.",smsFiltK:"Kind",smsFiltS:"Sender",smsKCard:"Card purchases",smsKIpn:"Transfers",smsKIn:"Money in",smsCcPay:"Credit card payment",smsThndr:"Thndr",smsSal:"Looks like your pay. It will be logged as payday and start the new cycle.",smsCcB:"Credit card spending: counted now, and adds to what you owe the card.",thndrIn:"Money from Thndr to your bank: logged as income.",thndrOut:"Money into Thndr: log it under investing.",thndrSrc:"Thndr withdrawal",ccPayT:"Credit card payment",ccPayB:v=>`Not new spending: card purchases were counted when made. Paying lowers what you owe the card (now ${v}).`,ccPaySave:"Log payment",ccPaid:v=>`Payment logged. You owe the card ${v}`,ccOwedT:"Credit card",ccOwedB:"What you owe the card. Tap to log a payment.",notifB:"Thndr and InstaPay sometimes move money with only a notification. Allow notification access so Mizan can catch them. If it is greyed out: App info, three dots, Allow restricted settings.",notifOn:"Allow reading Thndr notifications",notifOff:"Stop reading notifications",notifGo:"Turn on Mizan in the screen that opens, then come back",notifOk:"Thndr notifications will be read",hGams:x=>`Gameya instalments: ${x}`,notThis:"Not this",svGams:n=>n>1?`${n} gameya instalments logged`:"Gameya instalment logged",svSaved:(v,n)=>`Logged. You saved ${v} on ${n}`,svLeft:(v,n)=>`Logged. ${v} left in ${n}`,smsOldT:"Read older messages",smsOldB:"Mizan reads the older bank messages still on your phone. Anything read before is not added twice.",smsR30:"Last month",smsR90:"Last 3 months",smsRAll:"All messages",smsReading:"Reading messages…",smsListB:"Clear the obvious ones in one tap, then go through the rest.",smsAutoKnown:"Log shops with a known category",smsIgSelf:"Skip transfers between your accounts",smsIgDup:"Skip ones that look logged",smsIgOld:"Skip ones before this cycle",smsOneByOne:"Go one by one",smsSaved:n=>`Logged ${n}`,smsIgnored:n=>`Skipped ${n}`,smsSet:"Bank & wallet messages",smsPriv:"Mizan reads messages from banks, wallets and InstaPay on your phone only, and asks what each one was. The text is never saved or uploaded: only the amount, date and sender are kept.",smsOn:"Turn on message reading",smsOff:"Turn off message reading",smsNow:"Check messages now",smsNoPerm:"Allow SMS access in phone settings",smsErr:"Could not read messages",smsNew:n=>`Found ${n} new`,smsNone:"No new transactions",smsQT:n=>n===1?"1 bank transaction waiting":`${n} bank transactions waiting`,smsQB:"Tell me what each was; you can split it too.",smsGo:"Sort",smsOfferT:"Let Mizan read bank messages",smsOfferB:"Card, transfer and InstaPay messages show up here to sort.",smsCard:"Bank",bkAhly:"NBE",bkMisr:"Banque Misr",smsCredit:"Credit card",smsSelf:(a,b)=>`Looks like a transfer between your accounts (${a} → ${b}). If so, choose Skip.`,smsCash:"Cash withdrawal",smsIpn:"InstaPay",smsWallet:"Wallet",smsDup:"Looks already logged. If so, choose Skip.",smsCashB:"If you will spend the cash later, choose Skip and log what you spend.",smsLeft:n=>`${n} left`,smsSkip:"Skip",noteShort:"Note (optional)",
 hSalary:"Logged as salary — the plan starts today",
 hGam:(n,v)=>`"${n}" instalment — ${v}`,hFix:n=>`Commitment: ${n}`,hCat:n=>`Category: ${n}`,
 svSal:d=>`Logged. Your payday is now the ${d}th`,
@@ -1479,7 +1554,7 @@ function loadData(){
 
 /* ============ State ============ */
 const st={data:loadData(),month:mKey(),tab:"home",
- lang:lsG(K.lang,"ar")==="en"?"en":"ar",theme:(t=>["light","night","sun"].includes(t)?t:"light")(lsG(K.theme,"light")),currency:lsG(K.cur,""),
+ lang:lsG(K.lang,"ar")==="en"?"en":"ar",theme:(t=>["auto","light","night","sun"].includes(t)?t:"auto")(lsG(K.theme,"auto")),currency:lsG(K.cur,""),
  filter:"all",cf:null,wtab:"debt",allIns:false,booted:false,pi:0,sub:null,q:""};
 if(!st.currency)st.currency=st.lang==="ar"?"ج.م":"EGP";
 
@@ -1688,6 +1763,17 @@ function smsFilter(){
 function smsFT(w,k){const f=st.data.sms.f,o=w==="k"?f.kinds:f.srcs;o[k]=o[k]===false;
  // Turning a filter off drops the waiting ones that no longer pass.
  st.data.smsQ=(st.data.smsQ||[]).filter(smsPass);save();smsFilter()}
+async function instToggle(){const N=window.MizanNative,S=st.data.sms;
+ const on=!S.instant;if(on&&N.notif&&N.notif.ask)await N.notif.ask().catch(()=>{});
+ const ok=await N.sms.instant(on).catch(()=>false);S.instant=on&&ok;save();render();
+ toast(S.instant?t("instOk"):on?t("smsNoPerm"):t("instOff"))}
+async function openFromNotif(){const N=window.MizanNative;if(!N||!N.sms||!N.sms.takeOpen)return;
+ const to=await N.sms.takeOpen().catch(()=>"");if(to==="sms"&&(st.data.smsQ||[]).length){closeModal();smsNext()}}
+// Turned on by default once message reading is on: the phone asks once.
+async function instFirst(){const N=window.MizanNative,S=st.data.sms;
+ if(!S||!S.on||S.instAsked||!N||!N.sms||!N.sms.instant)return;S.instAsked=true;save();
+ if(N.notif&&N.notif.ask)await N.notif.ask().catch(()=>{});
+ S.instant=await N.sms.instant(true).catch(()=>false);save()}
 async function notifToggle(){const N=window.MizanNative,S=st.data.sms;
  if(S.notif){S.notif=false;save();render();return}
  const ok=await N.sms.notifState().catch(()=>false);
@@ -1727,7 +1813,7 @@ function smsBulk(kind){
  st.data.smsQ=g.q.filter(x=>!ks.has(x.k));save();
  toast(kind==="known"?t("smsSaved",list.length):t("smsIgnored",list.length));
  if(st.data.smsQ.length>5)smsList();else{closeModal();render()}}
-window.MizanResume=()=>{notifCheck().then(()=>smsPull(false))};
+window.MizanResume=()=>{notifCheck().then(()=>smsPull(false)).then(openFromNotif)};
 async function smsToggle(){
  const N=window.MizanNative,S=st.data.sms;
  if(S.on){S.on=false;save();render();return}
@@ -1870,7 +1956,7 @@ function needsCard(){
  return `<div class="nsec wide"><div class="nst">${t("needsT")}</div><div class="hscroll">${cards.join("")}</div></div>`}
 function accStrip(){
  const L=accOn();if(!L.length)return "";
- return `<div class="nsec wide"><div class="nst">${t("accsT")}<span class="chn" onclick="sub('wealth')">${t("seeAll")}</span></div><div class="hscroll">
+ return `<div class="nsec wide"><div class="nst">${t("accsT")}<span class="chn" onclick="go('wealth')">${t("seeAll")}</span></div><div class="hscroll">
   ${L.map(a=>{const b=accBal(a);return `<button class="acard" onclick="accEdit('${a.id}')"><span class="an">${esc(accName(a))}</span>
    <span class="av${b!=null&&b<0?" neg":""}">${b==null?t("accNoBal"):fmt(b)}</span><span class="ak">${a.kind==="credit"?t("accAvail"):esc(st.currency)}</span></button>`}).join("")}
   <button class="acard add" onclick="accEdit()">${I.plus}</button></div></div>`}
@@ -1881,7 +1967,7 @@ function wealthOf(){
 function vWealth(){
  const W=wealthOf(),cur=esc(st.currency),L=(st.data.accounts||[]).filter(a=>a.st!=="ign");
  const line=(l,v,neg)=>v?`<div class="wrow"><span>${l}</span><b class="${neg?"neg":""}">${neg?"−":""}${fmt(Math.abs(v))}</b></div>`:"";
- return `<div class="sec">${backRow()}
+ return `<div class="sec">${st.tab==="more"?backRow():""}
  <div class="card wide"><div class="wl">${t("netW")}</div><div class="wv${W.net<0?" neg":""}">${W.net<0?"−":""}${fmt(Math.abs(W.net))} <small>${cur}</small></div>
   <div class="note" style="margin:4px 0 10px">${t("netWB")}</div>
   ${line(t("wCash"),W.cash)}${line(t("wxInv"),W.inv)}${line(t("wxSav"),W.sav)}${line(t("wDebts"),W.debts,1)}${line(t("wxGam"),W.gam,1)}${line(t("wCc"),W.cc,1)}</div>
@@ -2386,23 +2472,23 @@ function bars(d,w=560,h=215){
 
 /* ============ Render ============ */
 function render(){
- const ti={home:"hHome",log:"hLog",goals:"hGoals",adv:"hAsk",more:"hMore"};
+ const ti={home:"hHome",log:"hLog",goals:"hGoals",adv:"hAsk",more:"hMore",wealth:"hWealth"};
  const sti={rep:"hRep",debt:"hDebt",fixed:"fixed",cats:"cats",set:"hSet",wealth:"hWealth"};
  const u=sync.user,n=unread();
  const title=st.tab==="more"&&st.sub?t(sti[st.sub]):t(ti[st.tab]);
- document.getElementById("app").innerHTML=`
+ const app=document.getElementById("app");app.className="pg-"+st.tab;
+ app.innerHTML=`
  <header><div class="htop">
    <div class="brand"><div class="mark">${I.scale}</div>
     <div style="min-width:0"><div class="bt">${t("brand")}</div>
     <div class="bs" id="badge"><span class="dot"></span>${t("local")}</div></div></div>
+   <div class="ptitle">${title}</div>
    <div class="hdr-r">
     <button class="bell" onclick="go('adv')" aria-label="${t("tAdv")}">${I.bell}${n?`<b>${n>9?"9+":n}</b>`:""}</button>
     <button class="avbtn${st.tab==="more"?" on":""}" onclick="go('more')" aria-label="${t("tMore")}">${I.grid}</button></div>
-  </div>
-  <div class="ptitle">${title}</div></header>
+  </div></header>
  <main id="main"></main>
- <nav class="tb">${tb("home",I.home,t("tHome"))}${tb("log",I.list,t("tLog"))}
- <button class="tab add" onclick="openAdd()" aria-label="${t("addExp")}"><span class="addc">${I.plus}</span><span class="l">${t("tAdd")}</span></button>
+ <nav class="tb">${tb("home",I.home,t("tHome"))}${tb("wealth",I.chart,t("hWealth"))}
  ${tb("goals",I.target,t("tGoals"))}${tb("adv",I.spark,t("tAsk"),n)}</nav>`;
  paint();badge();iconize(document.querySelector("header"));
  document.getElementById("fab").innerHTML=I.plus;
@@ -2413,9 +2499,10 @@ function sub(s,w){st.tab="more";st.sub=s;if(w)st.wtab=w;render();const m=documen
 function shiftM(d){const P=per();if(d<0&&!P.canPrev)return;if(d>0&&!P.canNext)return;st.pi=(P.off||0)+d;render()}
 function paint(){
  const v=st.tab==="more"?({rep:vRep,debt:vDebt,fixed:vFixed,cats:vCats,set:vSet,wealth:vWealth})[st.sub]||vMore
-  :({home:vHome,log:vLog,goals:vGoals,adv:vAsk})[st.tab]||vHome;
+  :({home:vHome,log:vLog,goals:vGoals,adv:vAsk,wealth:vWealth})[st.tab]||vHome;
  const mn=document.getElementById("main");mn.innerHTML=v();iconize(mn);
  const cb=document.getElementById("chatBox");if(cb)cb.scrollTop=1e6;
+ applyBars();
  if(st.tab==="adv")setTimeout(markSeen,400);
 }
 // The period you are looking at, with arrows to the cycle (or month) before and after.
@@ -2510,41 +2597,34 @@ function debtCard(){
  </div>`}
 
 function vHome(){
- const cur=esc(st.currency),D=daily(),P=D.P;
- const inc=D.inc,ex=D.exAll;
- const closed=!!(st.data.closed||{})[dKey()];
- let hero;
- if(P.isCur&&inc>0){
-  const okDay=D.leftToday>=0;
-  hero=`<div class="hero wide"><div class="hmeta">
-   <div class="hlab">${t("freeToday")}</div>
-   <div class="hval">${okDay?"":"−"}${fmt(Math.abs(D.leftToday))} <small>${cur}</small></div>
-   <div class="hsub">${P.pay?(P.late?t("payLate"):t("tillPay",P.daysLeft)):esc(P.label)}</div>
-   <div class="hrow">
-    <div class="hcell"><div class="l">${t("spent")}</div><div class="v">${fmt(ex)}</div></div>
-    <div class="hcell"><div class="l">${P.pay?t("leftCycle"):t("leftMonth")}</div><div class="v">${D.pot<0?"−":""}${fmt(Math.abs(D.pot))}</div></div>
-   </div>
-   <button class="hday${closed?" done":""}" onclick="closeDay('${dKey()}')">${I.ok}${closed?t("dayClosed"):t("closeDay")}</button>
-  </div></div>`;
- }else if(P.isCur){
-  hero=`<div class="hero wide"><div class="hmeta">
-   <div class="hlab">${t("startT")}</div>
-   <div class="hsub" style="font-size:13.5px;line-height:1.7;margin:6px 0 14px">${t("startB")}</div>
-   <button class="hday" onclick="openAdd('i',true)">${I.plus}${t("logPay")}</button></div></div>`;
- }else{
-  const bal=inc-ex;
-  hero=`<div class="hero wide"><div class="hmeta">
-   <div class="hlab">${t("net")}</div>
-   <div class="hval">${bal<0?"−":""}${fmt(Math.abs(bal))} <small>${cur}</small></div>
-   <div class="hrow">
-    <div class="hcell"><div class="l">${t("income")}</div><div class="v">${fmt(inc)}</div></div>
-    <div class="hcell"><div class="l">${t("spent")}</div><div class="v">${fmt(ex)}</div></div>
-   </div></div></div>`;
- }
+ const cur=esc(st.currency),D=daily(),P=D.P,inc=D.inc,ex=D.exAll;
+ const closed=!!(st.data.closed||{})[dKey()],hasAcc=accOn().length;
+ const nUnread=unread();
+ const band=`<div class="band wide">
+  <div class="btop">
+   <button class="rb" onclick="go('more')" aria-label="${t("tMore")}">${I.grid}</button>
+   <div class="pp"><button onclick="shiftM(-1)" ${P.canPrev?"":"disabled"} aria-label="${t("prev")}">${st.lang==="ar"?I.cR:I.cL}</button>
+    <span>${esc(P.label)}</span>
+    <button onclick="shiftM(1)" ${P.canNext?"":"disabled"} aria-label="${t("next")}">${st.lang==="ar"?I.cL:I.cR}</button></div>
+   <button class="rb" onclick="go('adv')" aria-label="${t("tAdv")}">${I.bell}${nUnread?`<b>${nUnread>9?"9+":nUnread}</b>`:""}</button></div>
+  <div class="bl">${t("spent")}</div>
+  <div class="bv">${fmt(ex)}<small> ${cur}</small></div>
+  ${P.isCur?`<div class="bt2">${t("bToday",fmt(D.today))}</div>`:`<div class="bt2">${t("income")} ${fmt(inc)}</div>`}
+  ${P.isCur&&inc>0?`<div class="bfree"><span>${t("freeToday")}</span><b class="${D.leftToday<0?"neg":""}">${D.leftToday<0?"−":""}${fmt(Math.abs(D.leftToday))}</b></div>`:""}
+  ${hasAcc?`<div class="bbal">${t("bBal")} <b>${fmt(accCash())}</b></div>`:""}
+  <div class="bacts">
+   <button onclick="openAdd('e')"><span>${I.plus}</span>${t("tAdd")}</button>
+   <button onclick="openAdd('i',!paydays().length)"><span>${I.dn}</span>${t("income")}</button>
+   <button onclick="go('log')"><span>${I.list}</span>${t("tLog")}</button>
+   ${P.isCur&&inc>0?`<button onclick="closeDay('${dKey()}')" class="${closed?"done":""}"><span>${I.ok}</span>${closed?t("dayClosedS"):t("closeDayS")}</button>`
+    :`<button onclick="go('more')"><span>${I.grid}</span>${t("tMore")}</button>`}</div>
+ </div>`;
+ const start=P.isCur&&!inc?`<div class="card wide startc"><div class="nst" style="margin:0 0 4px">${t("startT")}</div>
+  <p class="note" style="margin-bottom:12px">${t("startB")}</p><button class="btn" onclick="openAdd('i',true)">${I.plus}${t("logPay")}</button></div>`:"";
  return `<div class="sec">
- ${perBar()}
+ ${band}
  ${needsCard()}
- ${hero}
+ ${start}
  ${accStrip()}
  ${ccLine()}
  ${tipLine()}
@@ -2561,16 +2641,16 @@ function tipLine(){
 function goalsMini(){
  const ss=(st.data.savings||[]).filter(s=>!savOf(s).done).slice(0,3),cur=esc(st.currency);
  if(!ss.length)return "";
- return `<div class="card"><div class="ch">${I.target}${t("tGoals")}<span class="chn" style="cursor:pointer;color:var(--acc)" onclick="go('goals')">${t("seeAll")}</span></div>
+ return `<div class="nsec wide"><div class="nst">${t("tGoals")}<span class="chn" onclick="go('goals')">${t("seeAll")}</span></div><div class="card">
  ${ss.map(s=>{const o=savOf(s);return `<div class="brow" style="cursor:pointer" onclick="go('goals')"><div class="btop">
    <span class="bnm">${esc(s.name)}</span><span class="bamt">${fmt(o.now)} ${t("of")} ${fmt(o.target)}</span></div>
-   <div class="track"><div class="fill" style="width:${o.pct}%;background:var(--acc)"></div></div></div>`}).join("")}</div>`}
+   <div class="track"><div class="fill" style="width:${o.pct}%;background:var(--acc)"></div></div></div>`}).join("")}</div></div>`}
 function recentCard(){
  const rows=[...expOf().map(e=>({...e,kind:"e"})),...incOf().map(r=>({...r,kind:"i"}))]
   .sort((a,b)=>txD(b).localeCompare(txD(a))||(b.createdAt||0)-(a.createdAt||0)).slice(0,5);
  if(!rows.length)return "";
- return `<div class="card"><div class="ch">${I.list}${t("recent")}<span class="chn" style="cursor:pointer;color:var(--acc)" onclick="st.cf=null;go('log')">${t("seeAll")}</span></div>
- ${rows.map(txRow).join("")}</div>`}
+ return `<div class="nsec wide"><div class="nst">${t("recent")}<span class="chn" onclick="st.cf=null;go('log')">${t("seeAll")}</span></div>
+ <div class="card lst">${rows.map(txRow).join("")}</div></div>`}
 function txRow(r){
  if(r.kind==="i")return `<div class="row tap" style="--tone:var(--grn)" onclick="editTx('i','${r.id}')">
   <div class="rico">💰</div>
@@ -2580,7 +2660,7 @@ function txRow(r){
  return `<div class="row tap" style="--tone:${c?c.color:"var(--sub)"}" onclick="editTx('e','${r.id}')">
   <div class="rico">${c?c.emoji:"🏷️"}</div>
   <div class="rmain"><div class="rt">${r.note?esc(r.note):c?esc(cNm(c)):"—"}</div><div class="rs">${r.note&&c?esc(cNm(c))+" · ":""}${dLab(txD(r))}${r.card==="credit"?" · "+t("smsCredit"):""}</div></div>
-  <div class="ra" style="color:var(--red)">−${fmt(r.amount)}</div></div>`}
+  <div class="ra">${fmt(r.amount)}</div></div>`}
 function vLog(){
  let rows=[];expOf().forEach(e=>rows.push({...e,kind:"e"}));incOf().forEach(r=>rows.push({...r,kind:"i"}));
  if(st.filter==="e")rows=rows.filter(r=>r.kind==="e");
@@ -2787,13 +2867,14 @@ function vSet(){
     ${st.data.sms.on?`<div style="height:8px"></div><button class="btn ghost" onclick="smsPull(true)">${t("smsNow")}</button><div style="height:8px"></div><button class="btn ghost" onclick="smsOld()">${t("smsOldT")}</button><div style="height:8px"></div><button class="btn ghost" onclick="smsFilter()">${t("smsFiltT")}</button>`:""}
     <div style="height:8px"></div><button class="btn ghost" onclick="rulesView()">${t("rulesT")} (${Object.keys(st.data.smsMap||{}).length})</button>
     <div style="height:8px"></div><button class="btn ghost" onclick="ignView()">${t("ignT")} (${(st.data.accounts||[]).filter(a=>a.st==="ign").length})</button>
+    ${window.MizanNative.sms.instant?`<div style="height:14px"></div><p class="note" style="margin-bottom:10px">${t("instB")}</p><button class="btn${st.data.sms.instant?" ghost":""}" onclick="instToggle()">${st.data.sms.instant?t("instOff2"):t("instOn")}</button>`:""}
     ${window.MizanNative.sms.notifState?`<div style="height:14px"></div><p class="note" style="margin-bottom:10px">${t("notifB")}</p><button class="btn${st.data.sms.notif?" ghost":""}" onclick="notifToggle()">${st.data.sms.notif?t("notifOff"):t("notifOn")}</button>`:""}</div>`:""}`
   :`<div class="card"><div class="ch">${I.phone}${t("install")}</div>
   ${inst?`<div class="sl">${I.ok}<span>${t("installed")} ✓</span></div>`
    :`<p class="note" style="margin-bottom:11px">${t("instHint")}</p>
      <button class="btn" onclick="doInstall()">${I.dl}${t("install")}</button>`}</div>`}
  <div class="sgh wide">${t("gMoney")}</div>
- <div class="card"><button class="btn ghost" onclick="sub('wealth')">${t("hWealth")}</button><div style="height:8px"></div>
+ <div class="card"><button class="btn ghost" onclick="go('wealth')">${t("hWealth")}</button><div style="height:8px"></div>
   <button class="btn ghost" onclick="sub('cats')">${t("cats")}</button><div style="height:8px"></div>
   <button class="btn ghost" onclick="sub('fixed')">${t("fixed")}</button></div>
  <div class="sgh wide">${t("gPref")}</div>
@@ -2968,9 +3049,9 @@ function pushNote(n){st.data.inbox=st.data.inbox||[];if(st.data.inbox.some(x=>x.
 
 /* ============ More ============ */
 function vMore(){
- const tile=(s,ic,tone,l,d)=>`<button class="mtile" style="--tone:${tone}" onclick="sub('${s}')"><span class="mi">${ic}</span><b>${l}</b><i>${d}</i></button>`;
+ const tile=(s,ic,tone,l,d)=>`<button class="mtile" style="--tone:${tone}" onclick="${s==="log"?"go('log')":`sub('${s}')`}"><span class="mi">${ic}</span><b>${l}</b><i>${d}</i></button>`;
  return `<div class="sec"><div class="mgrid">
-  ${tile("wealth","💼","#0E9F8E",t("hWealth"),t("mWealth"))}
+  ${tile("log","📋","#1C7493",t("hLog"),t("mLog"))}
   ${tile("rep","📊","#4C4DDC",t("hRep"),t("mRep"))}
   ${tile("debt","💳","#E5484D",t("hDebt"),t("mDebt"))}
   ${tile("fixed","📌","#C97C00",t("fixed"),t("mFixed"))}
@@ -3422,10 +3503,12 @@ function logFixed(id){
  st.data.expenses.push({id:uid("exp"),month:date.slice(0,7),date,categoryId:f.categoryId,
   amount:f.amount,note:f.name,fixedId:f.id,createdAt:Date.now()});
  save();paint();toast(t("fixDone",esc(f.name)))}
-function setTheme(id){st.theme=id;lsS(K.theme,id);document.getElementById("root").setAttribute("data-theme",id);
+const themeNow=()=>st.theme==="auto"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"light"):st.theme;
+function applyBars(){if(isNative()&&window.MizanNative.bars)window.MizanNative.bars(themeNow()==="night"||st.tab==="home")}
+function setTheme(id){st.theme=id;lsS(K.theme,id);document.getElementById("root").setAttribute("data-theme",themeNow());
  const m=document.querySelector('meta[name="theme-color"]');
  if(m)m.setAttribute("content",getComputedStyle(document.body).backgroundColor);
- if(isNative()&&window.MizanNative.bars)window.MizanNative.bars(id==="night");paint()}
+ applyBars();paint()}
 function setLang(l){const def=st.currency==="ج.م"||st.currency==="EGP";
  st.lang=l;lsS(K.lang,l);
  if(def){st.currency=l==="ar"?"ج.م":"EGP";lsS(K.cur,st.currency)}
@@ -3600,7 +3683,7 @@ window.MizanBack=function(){
  if(now-exitArmed<2500)return false;
  exitArmed=now;toast(t("exitAsk"));return true;
 };
-Object.assign(window,{closeModal,updLater,updGo,showNotes,linkGam,saveLinks,addPart,splitRest,smsToggle,smsLater,smsNext,smsSkip,smsPull,smsOld,smsImport,smsList,smsBulk,smsFilter,smsFT,notifToggle,ccPayAsk,ccPaySave,ccPaySkip,gamOff,accEdit,accSave,accIgnore,accBack,rulesView,ignView,ask,pickAcc});
+Object.assign(window,{closeModal,updLater,updGo,showNotes,linkGam,saveLinks,addPart,splitRest,smsToggle,smsLater,smsNext,smsSkip,smsPull,smsOld,smsImport,smsList,smsBulk,smsFilter,smsFT,notifToggle,ccPayAsk,ccPaySave,ccPaySkip,gamOff,accEdit,accSave,accIgnore,accBack,rulesView,ignView,ask,pickAcc,instToggle});
 
 Object.assign(window,{go,shiftM,openAdd,closeAdd,setKind,moreCats,pickC,useC,kp,saveTx,editTx,setF,
  delExp,delInc,delCat,addCat,editB,addDebt,delDebt,setTheme,setLang,setCur,
@@ -3612,9 +3695,10 @@ Object.assign(window,{go,shiftM,openAdd,closeAdd,setKind,moreCats,pickC,useC,kp,
 (function boot(){
  const r=document.getElementById("root");
  r.setAttribute("lang",st.lang);r.setAttribute("dir",st.lang==="ar"?"rtl":"ltr");
- r.setAttribute("data-theme",st.theme);
+ r.setAttribute("data-theme",themeNow());
+ try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(st.theme==="auto"){r.setAttribute("data-theme",themeNow());applyBars()}})}catch(e){}
  render();
- if(isNative()&&window.MizanNative.bars)window.MizanNative.bars(st.theme==="night");
+ applyBars();
  const m=document.querySelector('meta[name="theme-color"]');
  if(m)m.setAttribute("content",getComputedStyle(document.body).backgroundColor);
 
@@ -3640,7 +3724,7 @@ Object.assign(window,{go,shiftM,openAdd,closeAdd,setKind,moreCats,pickC,useC,kp,
  // What's new first; the update check waits so the two dialogs can't collide.
  setTimeout(whatsNew,600);
  setTimeout(planNotifs,1500);
- setTimeout(()=>notifCheck().then(()=>smsPull(false)),2200);
+ setTimeout(()=>notifCheck().then(()=>smsPull(false)).then(openFromNotif).then(instFirst),2200);
  setTimeout(()=>checkUpdate(false),3000);
 
  try{const q=new URLSearchParams(location.search);

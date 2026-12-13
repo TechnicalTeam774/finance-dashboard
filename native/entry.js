@@ -34,6 +34,9 @@ window.MizanNative = {
     notifState: async () => (await MizanSms.notifState()).granted,
     notifOpen: () => MizanSms.notifOpen(),
     notifRead: async () => (await MizanSms.notifRead()).items || [],
+    // إشعار فوري مع كل رسالة بنك جديدة
+    instant: async (on) => (await MizanSms.instant({ on })).granted,
+    takeOpen: async () => (await MizanSms.takeOpen()).to || '',
   },
 
   notif: {
