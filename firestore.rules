@@ -1,0 +1,25 @@
+// قواعد أمان Firestore لميزان. الملف ده مرجع بس: لازم يتنسخ ويتنشر من
+// Firebase Console > Firestore Database > Rules > Publish
+// (الريبو مش بينشره لوحده).
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // بيانات كل مستخدم داخل بحساب جوجل: هو بس اللي يقرا ويكتب ويمسح، ومفيش قراية لقايمة المستخدمين.
+    match /mizan_users/{uid} {
+      allow get, create, update, delete: if request.auth != null && request.auth.uid == uid;
+      allow list: if false;
+    }
+
+    // المزامنة القديمة بالكود: مقفولة بالكامل.
+    // (لو قررت تسيبها شغالة مؤقتًا، بدّل السطر ده بـ: allow get, create, update: if true; allow list, delete: if false;)
+    match /finance_dashboards/{code} {
+      allow read, write: if false;
+    }
+
+    // أي حاجة تانية مقفولة.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

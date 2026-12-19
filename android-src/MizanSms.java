@@ -27,6 +27,10 @@ import com.getcapacitor.annotation.PermissionCallback;
 public class MizanSms extends Plugin {
     // Set by MainActivity when the app is opened from a transaction notification.
     static volatile String openTo = null;
+    // Same words the page skips (SMS_SKIP in index.html): one-time codes and passwords.
+    static final java.util.regex.Pattern SECRET = java.util.regex.Pattern.compile(
+        "\\botp\\b|one[- ]?time|verification|password|passcode|\\bpin\\b|كود|رمز|كلمة (السر|المرور)",
+        java.util.regex.Pattern.CASE_INSENSITIVE | java.util.regex.Pattern.UNICODE_CASE);
 
 
     @PluginMethod
@@ -71,6 +75,10 @@ public class MizanSms extends Plugin {
             );
             int n = 0;
             while (c != null && c.moveToNext() && n < max) {
+                // Login codes never reach the page: the page drops them anyway, so
+                // nothing changes for the user, and a bug in the page can't read them.
+                String body = c.getString(2);
+                if (body != null && SECRET.matcher(body).find()) continue;
                 JSObject m = new JSObject();
                 m.put("id", c.getString(0));
                 m.put("from", c.getString(1));
