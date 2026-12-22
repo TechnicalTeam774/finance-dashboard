@@ -804,8 +804,9 @@ appId:"1:147347678300:web:b3fd9d3fc8640d11483299"};
 const FB_ON=firebaseConfig.apiKey!=="YOUR_API_KEY";
 const K={data:"mizan_data_v1",lang:"mizan_lang",theme:"mizan_theme",cur:"mizan_currency",sync:"mizan_sync_code"};
 /* Keep APP_VER equal to version.json — the Android workflow fails the build if they drift. */
-const APP_VER="2.6.0";
-const CHANGES={"2.6.0":["أول ما رسالة البنك توصل، ميزان يبعتلك إشعار: «صرفت ١٩٥ جنيه، دي كانت إيه؟». تدوس عليه وتصنّفها على طول",
+const APP_VER="2.6.1";
+const CHANGES={"2.6.1":["تحديث أمان: حماية أقوى لبياناتك ضد أي محتوى ملغّم جاي من رسالة أو نسخة احتياطية", "رسايل أكواد الدخول (OTP) مبقتش بتوصل للتطبيق خالص", "المزامنة القديمة بالكود اتقفلت. المزامنة دلوقتي بحساب جوجل بس"],
+"2.6.0":["أول ما رسالة البنك توصل، ميزان يبعتلك إشعار: «صرفت ١٩٥ جنيه، دي كانت إيه؟». تدوس عليه وتصنّفها على طول",
 "شكل جديد: شريط أزرق فوق فيه صرفك كبير في النص، وأزرار دايرية للتسجيل والدخل والسجل",
 "كروت بيضا أهدى، وأيقونات بخلفية فاتحة، وخط أوضح",
 "وضع غامق حقيقي، واختيار «زي الموبايل» بيقلب لوحده",
@@ -1505,7 +1506,7 @@ const dLab=iso=>{const[y,m,d]=iso.split("-").map(Number);return d+" "+MON[st.lan
 const mSft=(k,d)=>{const[y,m]=k.split("-").map(Number);return mKey(new Date(y,m-1+d,1))};
 const dIn=k=>{const[y,m]=k.split("-").map(Number);return new Date(y,m,0).getDate()};
 const fmt=n=>Math.round(Number(n)||0).toLocaleString("en-US");
-const esc=s=>{const d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML};
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const cNm=c=>typeof c.name==="string"?c.name:(c.name[st.lang]||c.name.ar||c.name.en);
 const lsG=(k,f)=>{try{const v=localStorage.getItem(k);return v===null?f:v}catch(e){return f}};
 const lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -1520,6 +1521,26 @@ function migrate(){try{
 }catch(e){}}
 migrate();
 
+/* ============ Untrusted data guard ============
+ * Data reaches the screen from this phone, the cloud, a restored backup file and
+ * bank SMS (whose sender and text anyone can write). Ids and keys go inside
+ * onclick handlers, colours inside style, icons as raw markup, so each is held to
+ * the shape the app itself writes. Same input, same output: links between ids stay. */
+const ID_KEYS=new Set(["id","k","k2","key","categoryId","goalId","fixedId","group","acct","acct2","acctFrom","from","to","src","self","last4","payId"]);
+const safeId=v=>typeof v==="string"?v.replace(/['"<>`\\\r\n]/g,""):v;
+const safeIc=v=>typeof v==="string"?v.replace(/[<>"'`&\\]/g,"").slice(0,24):v;
+const safeCol=v=>typeof v==="string"&&/^(#[0-9a-f]{3,8}|var\(--[\w-]+\))$/i.test(v.trim())?v.trim():"#8A8FA8";
+const ACT_OK=/^(?:st\.(?:cf=null|filter='[a-z]+');)?(?:addFixedFrom|bankGam|checkUpdate|closeDay|depGoal|editEnt|editPayday|go|linkGam|openAdd|seeCat|showNotes|sub)\((?:(?:'[\w:.\- ]*'|-?\d+(?:\.\d+)?|true|false|null)(?:,(?:'[\w:.\- ]*'|-?\d+(?:\.\d+)?|true|false|null))*)?\)$/;
+function cleanData(o,depth){
+ if(!o||typeof o!=="object"||(depth|0)>8)return o;
+ if(Array.isArray(o)){o.forEach(x=>cleanData(x,(depth|0)+1));return o}
+ for(const k of Object.keys(o)){const v=o[k];
+  if(ID_KEYS.has(k))o[k]=safeId(v);
+  else if(k==="color")o[k]=safeCol(v);
+  else if(k==="emoji"||k==="ic")o[k]=safeIc(v);
+  else if(k==="a"&&v&&typeof v==="object"&&"f" in v){if(typeof v.f!=="string"||!ACT_OK.test(v.f))delete o[k];}
+  else if(v&&typeof v==="object")cleanData(v,(depth|0)+1);}
+ return o}
 function normalize(d){
  d.categories=d.categories||[];d.incomes=d.incomes||[];d.expenses=d.expenses||[];d.debts=d.debts||[];
  // Added in 1.1.0 — an older backup or an older device's cloud copy has none of these.
@@ -1545,6 +1566,9 @@ function normalize(d){
  const RC={"#D6B262":"#F59E0B","#6FA37B":"#22A06B","#8A6FBF":"#7C5CFA","#C4635A":"#E5484D","#5CA5A5":"#14B8A6",
   "#4E8FB5":"#3B82F6","#B2618F":"#DB2777","#C98A4B":"#EA580C","#B0724E":"#C2410C","#8A9B4E":"#65A30D","#5A7BA8":"#4F46E5","#8D8778":"#8A8FA8"};
  d.categories.forEach(c=>{if(RC[c.color])c.color=RC[c.color]});
+ cleanData(d);
+ if(d.sms&&Array.isArray(d.sms.srcs))d.sms.srcs=d.sms.srcs.map(safeId);
+ if(d.sms&&d.sms.f&&d.sms.f.srcs){const o={};for(const k in d.sms.f.srcs)o[safeId(k)]=d.sms.f.srcs[k];d.sms.f.srcs=o}
  return d;
 }
 function loadData(){
@@ -1726,7 +1750,7 @@ async function smsPull(manual,from){
   if(!(await N.sms.state())){if(manual)toast(t("smsNoPerm"),1);return}
   const imp=from!=null,since=imp?from:(S.since||Date.now()-7*864e5);
   if(imp)toast(t("smsReading"));
-  const ms=await N.sms.read(since,imp?20000:300);
+  const ms=(await N.sms.read(since,imp?20000:300)).map(m=>({...m,from:safeId(String(m.from||"")).slice(0,40)}));
   const n0=st.data.smsQ.length;let top=S.since||0;
   ms.forEach(m=>{const ts=Number(m.date)||Date.now();top=Math.max(top,ts);
    const k=m.from+":"+ts;if(st.data.smsSeen[k])return;
@@ -1739,10 +1763,11 @@ async function smsPull(manual,from){
    const pool=x.dir==="out"?st.data.expenses:st.data.incomes;
    x.dup=pool.some(e=>Number(e.amount)===x.amt&&Math.abs(new Date(txD(e))-new Date(date))<=864e5);
    st.data.smsQ.push({k,...x,date,ts})});
-  if(N.sms.notifRead&&S.notif)try{(await N.sms.notifRead()).forEach(m=>{const ts=Number(m.date)||Date.now(),k="n:"+m.pkg+":"+ts;
+  if(N.sms.notifRead&&S.notif)try{(await N.sms.notifRead()).map(m=>({...m,pkg:safeId(String(m.pkg||"")).slice(0,80)})).forEach(m=>{const ts=Number(m.date)||Date.now(),k="n:"+m.pkg+":"+ts;
    if(st.data.smsSeen[k])return;const x=notifParse(m);if(!x)return;smsKnow(x.src);if(!smsPass(x))return;st.data.smsSeen[k]=ts;
    st.data.smsQ.push({k,...x,date:dKey(new Date(ts)),ts})})}catch(e){}
   // The payday comes first: logging it starts the new cycle.
+  cleanData(st.data.smsQ);cleanData(st.data.accounts);if(Array.isArray(S.srcs))S.srcs=S.srcs.map(safeId);
   st.data.smsQ=smsPairs(st.data.smsQ.sort((a,b)=>(b.sal?1:0)-(a.sal?1:0)||a.ts-b.ts));const n=Math.max(0,st.data.smsQ.length-n0);
   S.since=Math.max(top,S.since||0);if(imp)S.floor=Math.min(S.floor==null?Date.now():S.floor,since);
   // Keys are kept back to the oldest import, so reading old messages again adds nothing twice.
@@ -2891,11 +2916,7 @@ function vSet(){
  <div class="card"><div class="ch">${I.cloud}${t("sync")}</div>
   <div class="sl">${on?I.link:I.unlink}<span>${u?t("signedIn"):on?t("syncOn"):sync.status==="connecting"?t("syncWait"):sync.status==="error"?t("syncErr"):t("syncOff")}</span></div>
   ${u?`<p class="note">${t("sLinked")}</p>`
-   :`<p class="note" style="margin-bottom:10px">${t("codeDesc")}</p>
-     <input id="syncF" placeholder="${t("codePh")}" value="${esc(sync.code||lsG(K.sync,""))}"><div style="height:8px"></div>
-     <div class="frow"><button class="btn" onclick="mkCode()">${t("mkCode")}</button>
-     <button class="btn ghost" onclick="joinCode()">${t("join")}</button></div>
-     ${sync.code?`<div style="height:8px"></div><button class="btn danger" onclick="offCode()">${t("off")}</button>`:""}`}</div>
+   :""}</div>
  <div class="card"><div class="ch">${I.dl}${t("data")}</div>
   <button class="btn ghost" onclick="expCSV()">${I.dl}${t("csv")}</button><div style="height:8px"></div>
   <button class="btn ghost" onclick="expJSON()">${I.dl}${t("backup")}</button><div style="height:8px"></div>
@@ -3545,7 +3566,7 @@ function resetAll(){if(!confirm(t("resetAsk")))return;
  persist();render();toast(t("del"))}
 
 /* ============ Sync / Auth ============ */
-const mkC=()=>Math.random().toString(36).slice(2,6).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+const mkC=()=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint32Array(8));let o="";r.forEach((n,i)=>{o+=(i===4?"-":"")+A[n%A.length]});return o};
 function mkCode(){const c=mkC();const f=document.getElementById("syncF");if(f)f.value=c;startCode(c);paint();toast(t("tCode"))}
 function joinCode(){const f=document.getElementById("syncF");const c=f?f.value.trim():"";if(!c)return;startCode(c);paint();toast(t("syncWait"))}
 function offCode(){stopCode();paint()}
@@ -3644,7 +3665,7 @@ function showUpdate(j){
   ${nat?`<p class="note" style="margin-top:10px">${t("updApkHint")}</p>`:""}`)}
 function updLater(v){st.data.updLater=v;st.data.updLaterAt=Date.now();save();closeModal()}
 function updGo(url){closeModal();
- if(isNative())window.open(url,"_system");else location.reload(true)}
+ if(isNative())window.open(/^https:\/\/github\.com\/TechnicalTeam774\/finance-dashboard\//i.test(String(url||""))?url:APK_PAGE,"_system");else location.reload(true)}
 // Once per new version: what changed. Someone upgrading from a build older than
 // this flag has no seenVer either, so an existing ledger counts as an upgrade.
 function showNotes(){const n=CHANGES[APP_VER]||[];
@@ -3708,12 +3729,11 @@ Object.assign(window,{go,shiftM,openAdd,closeAdd,setKind,moreCats,pickC,useC,kp,
    sync.user=u?{uid:u.uid,email:u.email,displayName:u.displayName,photoURL:u.photoURL}:null;
    if(unsub){unsub();unsub=null}
    if(u){attach()}
-   else{const c=lsG(K.sync,"");if(c){sync.code=c;attach()}else{sync.status="off"}}
+   // 2.6.1: the old sync-by-code is closed on the server, so a saved code is dropped.
+   else{if(lsG(K.sync,""))lsS(K.sync,"");sync.code=null;sync.status="off"}
    if(was!==(u&&u.uid))render();else{badge();if(st.tab==="set")paint()}
   });
   try{auth.getRedirectResult().catch(e=>{if(e&&e.code)console.error("redirect",e.code)})}catch(e){}
- }else if(FB_ON){
-  const c=lsG(K.sync,"");if(c)startCode(c);
  }
 
  // The Android build has no service worker: its files are already local, and the

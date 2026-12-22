@@ -1,3 +1,10 @@
 node_modules/
 www/
 android/
+# أسرار: ما تترفعش أبدًا
+.env
+.env.*
+*.p12
+*.jks
+*.keystore
+google-services.json
