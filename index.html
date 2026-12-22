@@ -804,8 +804,9 @@ appId:"1:147347678300:web:b3fd9d3fc8640d11483299"};
 const FB_ON=firebaseConfig.apiKey!=="YOUR_API_KEY";
 const K={data:"mizan_data_v1",lang:"mizan_lang",theme:"mizan_theme",cur:"mizan_currency",sync:"mizan_sync_code"};
 /* Keep APP_VER equal to version.json — the Android workflow fails the build if they drift. */
-const APP_VER="2.6.0";
-const CHANGES={"2.6.0":["أول ما رسالة البنك توصل، ميزان يبعتلك إشعار: «صرفت ١٩٥ جنيه، دي كانت إيه؟». تدوس عليه وتصنّفها على طول",
+const APP_VER="2.6.1";
+const CHANGES={"2.6.1":["تحديث أمان: حماية أقوى لبياناتك ضد أي محتوى ملغّم جاي من رسالة أو نسخة احتياطية", "رسايل أكواد الدخول (OTP) مبقتش بتوصل للتطبيق خالص", "المزامنة القديمة بالكود اتقفلت. المزامنة دلوقتي بحساب جوجل بس"],
+"2.6.0":["أول ما رسالة البنك توصل، ميزان يبعتلك إشعار: «صرفت ١٩٥ جنيه، دي كانت إيه؟». تدوس عليه وتصنّفها على طول",
 "شكل جديد: شريط أزرق فوق فيه صرفك كبير في النص، وأزرار دايرية للتسجيل والدخل والسجل",
 "كروت بيضا أهدى، وأيقونات بخلفية فاتحة، وخط أوضح",
 "وضع غامق حقيقي، واختيار «زي الموبايل» بيقلب لوحده",
@@ -2915,11 +2916,7 @@ function vSet(){
  <div class="card"><div class="ch">${I.cloud}${t("sync")}</div>
   <div class="sl">${on?I.link:I.unlink}<span>${u?t("signedIn"):on?t("syncOn"):sync.status==="connecting"?t("syncWait"):sync.status==="error"?t("syncErr"):t("syncOff")}</span></div>
   ${u?`<p class="note">${t("sLinked")}</p>`
-   :`<p class="note" style="margin-bottom:10px">${t("codeDesc")}</p>
-     <input id="syncF" placeholder="${t("codePh")}" value="${esc(sync.code||lsG(K.sync,""))}"><div style="height:8px"></div>
-     <div class="frow"><button class="btn" onclick="mkCode()">${t("mkCode")}</button>
-     <button class="btn ghost" onclick="joinCode()">${t("join")}</button></div>
-     ${sync.code?`<div style="height:8px"></div><button class="btn danger" onclick="offCode()">${t("off")}</button>`:""}`}</div>
+   :""}</div>
  <div class="card"><div class="ch">${I.dl}${t("data")}</div>
   <button class="btn ghost" onclick="expCSV()">${I.dl}${t("csv")}</button><div style="height:8px"></div>
   <button class="btn ghost" onclick="expJSON()">${I.dl}${t("backup")}</button><div style="height:8px"></div>
@@ -3732,12 +3729,11 @@ Object.assign(window,{go,shiftM,openAdd,closeAdd,setKind,moreCats,pickC,useC,kp,
    sync.user=u?{uid:u.uid,email:u.email,displayName:u.displayName,photoURL:u.photoURL}:null;
    if(unsub){unsub();unsub=null}
    if(u){attach()}
-   else{const c=lsG(K.sync,"");if(c){sync.code=c;attach()}else{sync.status="off"}}
+   // 2.6.1: the old sync-by-code is closed on the server, so a saved code is dropped.
+   else{if(lsG(K.sync,""))lsS(K.sync,"");sync.code=null;sync.status="off"}
    if(was!==(u&&u.uid))render();else{badge();if(st.tab==="set")paint()}
   });
   try{auth.getRedirectResult().catch(e=>{if(e&&e.code)console.error("redirect",e.code)})}catch(e){}
- }else if(FB_ON){
-  const c=lsG(K.sync,"");if(c)startCode(c);
  }
 
  // The Android build has no service worker: its files are already local, and the
