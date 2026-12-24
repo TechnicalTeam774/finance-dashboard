@@ -101,6 +101,7 @@ fs.mkdirSync(PKG, { recursive: true });
 fs.copyFileSync('android-src/MizanSms.java', `${PKG}/MizanSms.java`);
 fs.copyFileSync('android-src/MizanNotifs.java', `${PKG}/MizanNotifs.java`);
 fs.copyFileSync('android-src/MizanSmsReceiver.java', `${PKG}/MizanSmsReceiver.java`);
+fs.copyFileSync('android-src/MizanTools.java', `${PKG}/MizanTools.java`);
 fs.writeFileSync(`${PKG}/MainActivity.java`, `package io.github.technicalteam774.mizan;
 
 import android.os.Bundle;
@@ -112,6 +113,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(MizanSms.class);
+        registerPlugin(MizanTools.class);
         super.onCreate(savedInstanceState);
         take(getIntent());
     }
