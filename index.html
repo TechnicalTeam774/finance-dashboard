@@ -791,6 +791,10 @@ nav.tb{background:var(--pa);border-top:1px solid var(--line2);box-shadow:none;pa
  #sheet .linkb{margin-bottom:0}#sheet .accrow{margin:2px 0}
  #sheet .kp{gap:5px;margin-bottom:6px}#sheet .kp .key{height:38px}#sheet .fld{margin-bottom:4px}
 }
+#lock{position:fixed;inset:0;z-index:200;background:linear-gradient(180deg,var(--h1),var(--h2));color:var(--hT);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#lock[hidden]{display:none}
+#lock .lm svg{width:54px;height:54px}#lock b{font-size:24px}
+#lock button{background:var(--hC);color:var(--hT);border:none;border-radius:999px;padding:13px 34px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;margin-top:10px}
 #toast.un{pointer-events:auto}
 #toast button{background:none;border:none;color:var(--acc);font:inherit;font-weight:700;padding:6px 8px;margin:-6px 0;cursor:pointer;white-space:nowrap}
 .syncbad{display:flex;align-items:center;gap:12px;background:var(--pa);border:1px solid var(--red);border-radius:18px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.7}
@@ -814,6 +818,7 @@ nav.tb{background:var(--pa);border-top:1px solid var(--line2);box-shadow:none;pa
 <div id="toast"></div>
 <div id="sheetHost"></div>
 <div id="modalHost"></div>
+<div id="lock" hidden></div>
 
 <script>
 /* ============ Firebase ============ */
@@ -821,10 +826,14 @@ const firebaseConfig={apiKey:"AIzaSyAPXVmu8Icq-ZI5GJ_eLA8_1DF7u2z3TPQ",authDomai
 projectId:"the-root-8558e",storageBucket:"the-root-8558e.firebasestorage.app",messagingSenderId:"147347678300",
 appId:"1:147347678300:web:b3fd9d3fc8640d11483299"};
 const FB_ON=firebaseConfig.apiKey!=="YOUR_API_KEY";
-const K={data:"mizan_data_v1",lang:"mizan_lang",theme:"mizan_theme",cur:"mizan_currency",sync:"mizan_sync_code",base:"mizan_sync_base_v1"};
+const K={data:"mizan_data_v1",lang:"mizan_lang",theme:"mizan_theme",cur:"mizan_currency",sync:"mizan_sync_code",base:"mizan_sync_base_v1",lock:"mizan_lock",whide:"mizan_widget_hide"};
 /* Keep APP_VER equal to version.json — the Android workflow fails the build if they drift. */
-const APP_VER="2.7.0";
-const CHANGES={"2.7.0":[
+const APP_VER="2.8.0";
+const CHANGES={"2.8.0":[
+ "قفل للتطبيق بالبصمة أو برقم قفل الموبايل. فعّله من الإعدادات",
+ "ويدجت على شاشة الموبايل: «متاح تصرفه النهاردة» وزرار بيفتح التسجيل على طول",
+ "الرقم في الويدجت بيتجدد كل يوم لوحده، وتقدر تخفيه"],
+"2.7.0":[
  "المزامنة بقت أأمن: لو دخلت من موبايل أو متصفح جديد، بياناتك بتنزل عليه ومفيش حاجة بتتمسح",
  "لو سجّلت من جهازين، ميزان بيجمع الحركات من الاتنين بدل ما واحد يغطي على التاني",
  "«محفوظ بحسابك» بتظهر بس لما الحفظ ينجح. ولو فشل، ميزان بيقولك وتقدر تجرّب تاني",
@@ -1178,7 +1187,7 @@ gHint:"ادخل بحسابك في جوجل، وبياناتك هتتحفظ وت�
 gWait:"بيفتح جوجل…",gFail:"الدخول مانجحش — جرب تاني",
 gBlocked:"المتصفح منع نافذة جوجل. اسمح بالنوافذ المنبثقة للموقع ده وجرب تاني.",
 gDomain:"الدومين ده مش مسموح في إعدادات Firebase.",
-syncOn:"متصل ومتزامن",syncOff:"مش متصل — البيانات على الجهاز ده بس",syncWait:"بيتحفظ في حسابك…",syncErr:"الحفظ في حسابك فشل. بياناتك لسه على الجهاز ده",syncOffl:"مفيش نت. هيتحفظ في حسابك أول ما يرجع",syncBadB:"آخر تعديلاتك محفوظة على الجهاز ده بس، ولسه ما وصلتش لحسابك.",syncNow:"زامن دلوقتي",retry:"جرّب تاني",undo:"تراجع",undone:"رجع زي ما كان ✓",expErr:"الملف ما اتحفظش. جرّب تاني",lsFull:"مساحة التخزين على الجهاز مليانة، وآخر تعديل ما اتحفظش",
+syncOn:"متصل ومتزامن",syncOff:"مش متصل — البيانات على الجهاز ده بس",syncWait:"بيتحفظ في حسابك…",syncErr:"الحفظ في حسابك فشل. بياناتك لسه على الجهاز ده",syncOffl:"مفيش نت. هيتحفظ في حسابك أول ما يرجع",lockT:"قفل التطبيق",lockT2:"افتح ميزان بالبصمة",lockB:"أو برقم قفل الموبايل. بيقفل لو سبت التطبيق أكتر من دقيقة",lockOpen:"افتح",lockAsk:"افتح ميزان",lockAskOn:"أكّد إنه إنت عشان تفعّل القفل",lockAskOff:"أكّد إنه إنت عشان توقف القفل",lockOnT:"القفل اتفعّل ✓",lockOffT:"القفل اتوقف",lockNone:"فعّل قفل شاشة على الموبايل الأول",lockGone:"القفل اتوقف لأن الموبايل مبقاش عليه قفل شاشة",lockErr:"القفل ما اشتغلش. جرّب تاني",wT:"ويدجت على شاشة الموبايل",wB:"بيعرض «متاح تصرفه النهاردة»، وفيه زرار بيفتح تسجيل مصروف على طول.",wPin:"حطّه على الشاشة",wManual:"دوس مطوّل على شاشة الموبايل، واختار الأدوات، وبعدها ميزان",wHide:"اخفي الرقم في الويدجت",wOpen:"سجّل قبضك",syncBadB:"آخر تعديلاتك محفوظة على الجهاز ده بس، ولسه ما وصلتش لحسابك.",syncNow:"زامن دلوقتي",retry:"جرّب تاني",undo:"تراجع",undone:"رجع زي ما كان ✓",expErr:"الملف ما اتحفظش. جرّب تاني",lsFull:"مساحة التخزين على الجهاز مليانة، وآخر تعديل ما اتحفظش",
 codeDesc:"بديل للدخول بجوجل: اعمل كود واكتبه على أجهزتك التانية.",
 mkCode:"إنشاء كود",join:"اتصال بالكود",off:"قطع الاتصال",codePh:"AB12-CD34",
 resetAsk:"هتمسح كل بياناتك من الجهاز ده ومن حسابك. متأكد؟",impAsk:"الاستيراد هيستبدل كل بياناتك. تمام؟",
@@ -1401,7 +1410,7 @@ gHint:"Sign in and your data is saved and synced to every device you use.",
 gWait:"Opening Google…",gFail:"Sign-in failed — try again",
 gBlocked:"Your browser blocked the Google window. Allow pop-ups for this site and try again.",
 gDomain:"This domain is not authorised in your Firebase settings.",
-syncOn:"Connected & syncing",syncOff:"Not connected — this device only",syncWait:"Saving to your account…",syncErr:"Could not save to your account. Your data is still on this device",syncOffl:"Offline. It will save to your account once you reconnect",syncBadB:"Your latest changes are on this device only and have not reached your account yet.",syncNow:"Sync now",retry:"Try again",undo:"Undo",undone:"Restored ✓",expErr:"The file was not saved. Try again",lsFull:"This device is out of storage, so the last change was not saved",
+syncOn:"Connected & syncing",syncOff:"Not connected — this device only",syncWait:"Saving to your account…",syncErr:"Could not save to your account. Your data is still on this device",syncOffl:"Offline. It will save to your account once you reconnect",lockT:"App lock",lockT2:"Open Mizan with your fingerprint",lockB:"Or your phone's screen lock. Locks after a minute away",lockOpen:"Open",lockAsk:"Open Mizan",lockAskOn:"Confirm it's you to turn the lock on",lockAskOff:"Confirm it's you to turn the lock off",lockOnT:"Lock is on ✓",lockOffT:"Lock is off",lockNone:"Set a screen lock on your phone first",lockGone:"Lock turned off: the phone has no screen lock any more",lockErr:"The lock did not work. Try again",wT:"Home screen widget",wB:"Shows what is free to spend today, with a button that opens a new expense.",wPin:"Add to home screen",wManual:"Long-press your home screen, choose Widgets, then Mizan",wHide:"Hide the number in the widget",wOpen:"Log your payday",syncBadB:"Your latest changes are on this device only and have not reached your account yet.",syncNow:"Sync now",retry:"Try again",undo:"Undo",undone:"Restored ✓",expErr:"The file was not saved. Try again",lsFull:"This device is out of storage, so the last change was not saved",
 codeDesc:"Alternative to Google: create a code and enter it on your other devices.",
 mkCode:"Generate code",join:"Connect",off:"Disconnect",codePh:"AB12-CD34",
 resetAsk:"This erases all your data from this device and your account. Sure?",impAsk:"Importing replaces all current data. Continue?",
@@ -1645,12 +1654,58 @@ function merge3(base,l,r,pref){
 const RECS=["expenses","incomes","debts","gameyas","savings","invests","fixed","accounts","transfers","ccPays"];
 const recCount=d=>d?RECS.reduce((n,k)=>n+(Array.isArray(d[k])?d[k].length:0),0):0;
 
+/* ============ Home screen widget ============
+ * One number per day until the next payday, worked out as if nothing more is spent,
+ * so tomorrow's widget is right even if the app stays closed. */
+let wT=null;
+function widgetData(){
+ const pi=st.pi;st.pi=0;let D;try{D=daily()}finally{st.pi=pi}
+ const o={label:t("freeToday"),none:t("wOpen"),days:{}};
+ if(!(D.inc>0))return o;
+ const hide=lockOn()&&lsG(K.whide,"")==="1",show=v=>hide?"••••":(v<0?"−":"")+fmt(Math.abs(v))+" "+st.currency;
+ o.days[dKey()]=show(D.leftToday);
+ for(let j=1;j<D.daysLeft;j++)o.days[addD(dKey(),j)]=show(D.pot/(D.daysLeft-j));
+ return o}
+function widgetPush(){if(!isNative()||!window.MizanNative.widget)return;
+ clearTimeout(wT);wT=setTimeout(()=>{try{window.MizanNative.widget.set(widgetData())}catch(e){console.error("widget",e)}},200)}
+async function widgetPin(){let ok=false;try{ok=await window.MizanNative.widget.pin()}catch(e){}
+ if(!ok)toast(t("wManual"),1)}
+
+/* ============ App lock ============
+ * Kept on this phone only. The cover goes up as soon as the app leaves the screen;
+ * coming back within a minute lifts it without asking again. */
+const LOCK_MS=60000;
+let locked=false,lockAt=0,lockBusy=false;
+const lockApi=()=>isNative()&&window.MizanNative.lock;
+const lockOn=()=>!!lockApi()&&lsG(K.lock,"")==="1";
+function cover(on){const el=document.getElementById("lock");if(!el)return;
+ if(on){const a=document.activeElement;if(a&&a.blur)a.blur();
+  el.innerHTML=`<span class="lm">${I.scale}</span><b>${t("brand")}</b><button onclick="unlock()">${t("lockOpen")}</button>`}
+ el.hidden=!on;["app","sheetHost","modalHost"].forEach(i=>{document.getElementById(i).inert=on})}
+async function unlock(){
+ if(lockBusy)return;lockBusy=true;
+ try{
+  // No screen lock on the phone any more: nothing is left to ask for.
+  if(!(await lockApi().can())){lsS(K.lock,"");lockApi().recents(false);locked=false;cover(false);toast(t("lockGone"),1);return}
+  if(await lockApi().ask(t("lockAsk"))){locked=false;lockAt=Date.now();cover(false)}
+ }catch(e){console.error("lock",e)}finally{lockBusy=false}}
+function lockHide(){if(!lockOn())return;if(!locked)lockAt=Date.now();cover(true)}
+function lockShow(){if(!lockOn())return;
+ if(!locked&&Date.now()-lockAt<LOCK_MS)cover(false);else{locked=true;unlock()}}
+async function lockToggle(on){
+ const A=lockApi();if(!A)return;
+ try{
+  if(on&&!(await A.can())){toast(t("lockNone"),1);paint();return}
+  if(await A.ask(t(on?"lockAskOn":"lockAskOff"))){lsS(K.lock,on?"1":"");A.recents(on);lockAt=Date.now();toast(t(on?"lockOnT":"lockOffT"));widgetPush()}
+ }catch(e){toast(t("lockErr"),1)}
+ paint()}
+
 /* ============ Persist + cloud ============
  * The cloud copy is never replaced blindly. This phone remembers the last copy it
  * shared with the cloud (the base), and every save reads the cloud copy, merges
  * and writes in one transaction. A new phone has no base, so it can only add. */
 let lsBad=false;
-function store(){try{localStorage.setItem(K.data,JSON.stringify(st.data));lsBad=false}
+function store(){try{localStorage.setItem(K.data,JSON.stringify(st.data));lsBad=false;widgetPush()}
  catch(e){console.error("store",e);if(!lsBad){lsBad=true;setTimeout(()=>toast(t("lsFull"),1),0)}}}
 function persist(){clearTimeout(timer);timer=null;st.data.updatedAt=Date.now();store();
  if(sync.user){sync.dirty=true;if(sync.status==="on")sync.status="saving";badge();flush()}}
@@ -1909,8 +1964,14 @@ async function instToggle(){const N=window.MizanNative,S=st.data.sms;
  const on=!S.instant;if(on&&N.notif&&N.notif.ask)await N.notif.ask().catch(()=>{});
  const ok=await N.sms.instant(on).catch(()=>false);S.instant=on&&ok;save();render();
  toast(S.instant?t("instOk"):on?t("smsNoPerm"):t("instOff"))}
-async function openFromNotif(){const N=window.MizanNative;if(!N||!N.sms||!N.sms.takeOpen)return;
- const to=await N.sms.takeOpen().catch(()=>"");if(to==="sms"&&(st.data.smsQ||[]).length){closeModal();smsNext()}}
+// What opened the app: the widget's button acts at once; a bank message waits
+// until messages have been read.
+let openTo="";
+async function grabOpen(){const N=window.MizanNative;if(!N||!N.sms||!N.sms.takeOpen)return;
+ openTo=(await N.sms.takeOpen().catch(()=>""))||openTo;
+ if(openTo==="add"){openTo="";if(!document.getElementById("sheet"))openAdd("e")}}
+async function openFromNotif(){await grabOpen();
+ const to=openTo;openTo="";if(to==="sms"&&(st.data.smsQ||[]).length){closeModal();smsNext()}}
 // Turned on by default once message reading is on: the phone asks once.
 async function instFirst(){const N=window.MizanNative,S=st.data.sms;
  if(!S||!S.on||S.instAsked||!N||!N.sms||!N.sms.instant)return;S.instAsked=true;save();
@@ -1955,7 +2016,7 @@ function smsBulk(kind){
  st.data.smsQ=g.q.filter(x=>!ks.has(x.k));save();
  toast(kind==="known"?t("smsSaved",list.length):t("smsIgnored",list.length));
  if(st.data.smsQ.length>5)smsList();else{closeModal();render()}}
-window.MizanResume=()=>{notifCheck().then(()=>smsPull(false)).then(openFromNotif)};
+window.MizanResume=()=>{grabOpen();notifCheck().then(()=>smsPull(false)).then(openFromNotif)};
 async function smsToggle(){
  const N=window.MizanNative,S=st.data.sms;
  if(S.on){S.on=false;save();render();return}
@@ -3030,6 +3091,12 @@ function vSet(){
   <button class="${st.lang==="en"?"on":""}" onclick="setLang('en')">English</button></div>
   <div class="fld" style="margin-top:12px"><label class="fl">${t("curr")}</label>
   <input value="${esc(st.currency)}" onchange="setCur(this.value)"></div></div>
+ ${lockApi()?`<div class="card"><div class="ch">${svgI("shield")}${t("lockT")}</div>
+  <label class="swr"><span>${t("lockT2")}<i>${t("lockB")}</i></span><input type="checkbox" ${lockOn()?"checked":""} onchange="lockToggle(this.checked)"></label></div>
+ <div class="card"><div class="ch">${I.phone}${t("wT")}</div>
+  <p class="note" style="margin-bottom:11px">${t("wB")}</p>
+  <button class="btn ghost" onclick="widgetPin()">${I.plus}${t("wPin")}</button>
+  ${lockOn()?`<label class="swr" style="margin-top:8px"><span>${t("wHide")}</span><input type="checkbox" ${lsG(K.whide,"")==="1"?"checked":""} onchange="lsS(K.whide,this.checked?'1':'');widgetPush()"></label>`:""}</div>`:""}
  <div class="sgh wide">${t("gData")}</div>
  <div class="card"><div class="ch">${I.cloud}${t("sync")}</div>
   <div class="sl">${u&&sync.status!=="error"?I.link:I.unlink}<span id="syncL">${syncTxt()}</span></div>
@@ -3658,8 +3725,8 @@ function setTheme(id){st.theme=id;lsS(K.theme,id);document.getElementById("root"
 function setLang(l){const def=st.currency==="ج.م"||st.currency==="EGP";
  st.lang=l;lsS(K.lang,l);
  if(def){st.currency=l==="ar"?"ج.م":"EGP";lsS(K.cur,st.currency)}
- const r=document.getElementById("root");r.setAttribute("lang",l);r.setAttribute("dir",l==="ar"?"rtl":"ltr");render()}
-function setCur(v){st.currency=(v||"").trim()||(st.lang==="ar"?"ج.م":"EGP");lsS(K.cur,st.currency);paint()}
+ const r=document.getElementById("root");r.setAttribute("lang",l);r.setAttribute("dir",l==="ar"?"rtl":"ltr");render();widgetPush()}
+function setCur(v){st.currency=(v||"").trim()||(st.lang==="ar"?"ج.م":"EGP");lsS(K.cur,st.currency);paint();widgetPush()}
 function toast(msg,warn,undo){const el=document.getElementById("toast");
  el.innerHTML=(warn?I.warn:I.ok)+`<span>${esc(msg)}</span>`+(undo?`<button onclick="undoLast()">${t("undo")}</button>`:"");
  iconize(el);el.className="on"+(warn?" warn":"")+(undo?" un":"");clearTimeout(el._t);el._t=setTimeout(()=>{el.className=""},undo?7000:3000)}
@@ -3814,16 +3881,18 @@ function whatsNew(){
   <button class="btn" onclick="closeModal()">${t("letsGo")}</button>`)}
 document.addEventListener("visibilitychange",()=>{
  if(document.visibilityState==="visible"){
+  lockShow();widgetPush();
   try{if(NN())window.MizanNative.notif.cancel([3])}catch(e){}
   planNotifs();render();
   if(sync.user&&sync.status!=="on")syncRetry();
   if(Date.now()-updLast>6*3600000)checkUpdate(false)}
- else{if(timer)persist();nudgeLater()}});
+ else{lockHide();if(timer)persist();nudgeLater()}});
 
 /* ============ Android back button ============
  * native/entry.js calls this; returning false lets the app close. */
 let exitArmed=0;
 window.MizanBack=function(){
+ if(!document.getElementById("lock").hidden)return false;
  if(document.querySelector("#modalHost .sheet")){closeModal();return true}
  if(document.getElementById("sheet")){closeAdd();return true}
  if(st.tab==="more"&&st.sub){st.sub=null;render();return true}
@@ -3837,7 +3906,7 @@ Object.assign(window,{closeModal,updLater,updGo,showNotes,linkGam,saveLinks,addP
 
 Object.assign(window,{go,shiftM,openAdd,closeAdd,setKind,moreCats,pickC,useC,kp,saveTx,editTx,setF,
  delExp,delInc,delCat,addCat,editB,addDebt,delDebt,setTheme,setLang,setCur,
- expCSV,expJSON,impJSON,resetAll,gIn,gOut,doInstall,ad,syncRetry,undoLast,
+ expCSV,expJSON,impJSON,resetAll,gIn,gOut,doInstall,ad,syncRetry,undoLast,unlock,lockToggle,widgetPin,widgetPush,
  sub,closeDay,depGoal,saveDep,delDep,newGoal,newGam,editPayday,savePayday,setNotif,planNotifs,hideTip,readNote,editCat,saveCat,markSeen,
  setW,seeCat,addGam,delGam,addSav,delSav,addToSav,addInv,delInv,updInv,checkUpdate,editEnt,saveEnt,bankGam,newFixed,addFixed,addFixedFrom,delFixed,logFixed});
 
@@ -3847,7 +3916,9 @@ Object.assign(window,{go,shiftM,openAdd,closeAdd,setKind,moreCats,pickC,useC,kp,
  r.setAttribute("lang",st.lang);r.setAttribute("dir",st.lang==="ar"?"rtl":"ltr");
  r.setAttribute("data-theme",themeNow());
  try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(st.theme==="auto"){r.setAttribute("data-theme",themeNow());applyBars()}})}catch(e){}
+ if(lockOn()){locked=true;cover(true);lockApi().recents(true);setTimeout(unlock,150)}
  render();
+ widgetPush();grabOpen();
  applyBars();
  const m=document.querySelector('meta[name="theme-color"]');
  if(m)m.setAttribute("content",getComputedStyle(document.body).backgroundColor);

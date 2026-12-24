@@ -1,9 +1,17 @@
 package io.github.technicalteam774.mizan;
 
 import android.app.Activity;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import androidx.activity.result.ActivityResult;
+import androidx.annotation.NonNull;
+import androidx.biometric.BiometricManager;
+import androidx.biometric.BiometricPrompt;
+import androidx.core.content.ContextCompat;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -16,6 +24,79 @@ import java.nio.charset.StandardCharsets;
 /* Phone features the page can't reach by itself. */
 @CapacitorPlugin(name = "MizanTools")
 public class MizanTools extends Plugin {
+    // Fingerprint or face, with the phone's own PIN / pattern as the way in when they fail.
+    private static final int LOCK = BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL;
+
+    // ok: the phone has a screen lock we can ask for.
+    @PluginMethod
+    public void lockState(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("ok", BiometricManager.from(getContext()).canAuthenticate(LOCK) == BiometricManager.BIOMETRIC_SUCCESS);
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void unlock(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            try {
+                BiometricPrompt p = new BiometricPrompt(getActivity(), ContextCompat.getMainExecutor(getContext()),
+                    new BiometricPrompt.AuthenticationCallback() {
+                        @Override
+                        public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                            done(call, true);
+                        }
+
+                        @Override
+                        public void onAuthenticationError(int code, @NonNull CharSequence msg) {
+                            done(call, false);
+                        }
+                    });
+                p.authenticate(new BiometricPrompt.PromptInfo.Builder()
+                    .setTitle(call.getString("title", "ميزان"))
+                    .setAllowedAuthenticators(LOCK)
+                    .build());
+            } catch (Exception e) {
+                call.reject("unlock_failed", e);
+            }
+        });
+    }
+
+    private void done(PluginCall call, boolean ok) {
+        JSObject r = new JSObject();
+        r.put("ok", ok);
+        call.resolve(r);
+    }
+
+    // With the lock on, the app's picture in the recent-apps list is blank (Android 13+).
+    @PluginMethod
+    public void hideRecents(PluginCall call) {
+        boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        getActivity().runOnUiThread(() -> {
+            if (Build.VERSION.SDK_INT >= 33) getActivity().setRecentsScreenshotEnabled(!on);
+            call.resolve();
+        });
+    }
+
+    @PluginMethod
+    public void widgetSet(PluginCall call) {
+        getContext().getSharedPreferences(MizanWidget.PREFS, Context.MODE_PRIVATE).edit()
+            .putString(MizanWidget.KEY, call.getString("data", "{}")).commit();
+        MizanWidget.refresh(getContext());
+        call.resolve();
+    }
+
+    // Asks the launcher to place the widget; some launchers don't support being asked.
+    @PluginMethod
+    public void widgetPin(PluginCall call) {
+        boolean ok = false;
+        if (Build.VERSION.SDK_INT >= 26) {
+            AppWidgetManager m = AppWidgetManager.getInstance(getContext());
+            if (m.isRequestPinAppWidgetSupported()) ok = m.requestPinAppWidget(new ComponentName(getContext(), MizanWidget.class), null, null);
+        }
+        JSObject r = new JSObject();
+        r.put("ok", ok);
+        call.resolve(r);
+    }
 
     // Opens Android's "save as" screen; the user picks the place and the name.
     @PluginMethod

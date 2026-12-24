@@ -101,6 +101,7 @@ fs.mkdirSync(PKG, { recursive: true });
 fs.copyFileSync('android-src/MizanSms.java', `${PKG}/MizanSms.java`);
 fs.copyFileSync('android-src/MizanNotifs.java', `${PKG}/MizanNotifs.java`);
 fs.copyFileSync('android-src/MizanSmsReceiver.java', `${PKG}/MizanSmsReceiver.java`);
+fs.copyFileSync('android-src/MizanWidget.java', `${PKG}/MizanWidget.java`);
 fs.copyFileSync('android-src/MizanTools.java', `${PKG}/MizanTools.java`);
 fs.writeFileSync(`${PKG}/MainActivity.java`, `package io.github.technicalteam774.mizan;
 
@@ -125,6 +126,8 @@ public class MainActivity extends BridgeActivity {
     }
 
     private void take(Intent i) {
+        // Reopened from the recent-apps list: the old tap was already handled.
+        if (i != null && (i.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;
         if (i != null && i.getStringExtra("mizan_to") != null) MizanSms.openTo = i.getStringExtra("mizan_to");
     }
 }
@@ -153,5 +156,24 @@ edit(path.join(APP, 'src/main/AndroidManifest.xml'), (s) => (s.includes('MizanNo
             </intent-filter>
         </service>
     </application>`)));
+
+// ويدجت الشاشة الرئيسية
+edit(path.join(APP, 'src/main/AndroidManifest.xml'), (s) => (s.includes('MizanWidget')
+  ? s
+  : s.replace('</application>', `        <receiver android:name=".MizanWidget" android:exported="false" android:label="ميزان: متاح النهاردة">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mizan_widget_info" />
+        </receiver>
+    </application>`)));
+// قفل البصمة
+edit(path.join(APP, 'build.gradle'), (s) => (s.includes('androidx.biometric')
+  ? s
+  : s.replace(/\ndependencies \{\n/, '\ndependencies {\n    implementation "androidx.biometric:biometric:1.1.0"\n')));
+if (!fs.readFileSync(path.join(APP, 'build.gradle'), 'utf8').includes('androidx.biometric')) {
+  console.error('biometric dependency was not added: the dependencies anchor moved');
+  process.exit(1);
+}
 
 console.log('android project patched');

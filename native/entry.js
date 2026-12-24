@@ -12,6 +12,16 @@ const MizanSms = registerPlugin('MizanSms');
 const MizanTools = registerPlugin('MizanTools');
 
 window.MizanNative = {
+  // قفل التطبيق: بصمة أو وش، أو رقم قفل الموبايل نفسه.
+  lock: {
+    can: async () => (await MizanTools.lockState()).ok,
+    ask: async (title) => (await MizanTools.unlock({ title })).ok,
+    recents: (on) => MizanTools.hideRecents({ on }).catch(() => {}),
+  },
+  widget: {
+    set: (d) => MizanTools.widgetSet({ data: JSON.stringify(d) }).catch(() => {}),
+    pin: async () => (await MizanTools.widgetPin()).ok,
+  },
   // بيرجّع true لما الملف يتكتب فعلًا، وfalse لو المستخدم رجع من غير ما يحفظ.
   saveFile: async (name, content, type) => (await MizanTools.saveFile({ name, content, type })).saved,
 
