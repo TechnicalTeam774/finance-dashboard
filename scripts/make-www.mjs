@@ -14,6 +14,16 @@ let html = fs.readFileSync('index.html', 'utf8');
 // native.js لازم يتحمّل قبل الصفحة عشان isNative() تكون جاهزة وقت التشغيل:
 // عليها متوقّف تسجيل الـ service worker وطريقة الدخول بجوجل.
 html = html.replace('</head>', '<script src="native.js"></script>\n</head>');
+// مكتبة Firebase جوه الأبلكيشن نفسه، عشان يفتح ويفضل فاكر حسابك من غير نت.
+html = html.replace(/https:\/\/www\.gstatic\.com\/firebasejs\/([\d.]+)\/(firebase-[a-z]+-compat\.js)/g, (m, ver, f) => {
+  const have = JSON.parse(fs.readFileSync('node_modules/firebase-web/package.json', 'utf8')).version;
+  if (ver !== have) {
+    console.error(`index.html uses Firebase ${ver} but package.json has ${have}`);
+    process.exit(1);
+  }
+  fs.copyFileSync(`node_modules/firebase-web/${f}`, `${OUT}/${f}`);
+  return f;
+});
 fs.writeFileSync(`${OUT}/index.html`, html);
 
 await build({

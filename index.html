@@ -391,7 +391,7 @@ transition:opacity .22s,transform .22s}
 @media(min-width:900px){
  body{display:flex;align-items:center;justify-content:center;padding:26px}
  #app{max-width:1400px;width:97vw;height:min(94vh,960px);border-radius:24px;overflow:hidden;
-  display:grid;grid-template-columns:252px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+  display:grid;grid-template-columns:252px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
   box-shadow:0 30px 90px rgba(0,0,0,.5),0 0 0 1px var(--line)}
  header{grid-column:1;grid-row:1;min-width:0;border-inline-end:1px solid var(--line);border-bottom:none;
   display:flex;flex-direction:column;padding:24px 16px 14px;position:static;backdrop-filter:none}
@@ -782,8 +782,20 @@ nav.tb{background:var(--pa);border-top:1px solid var(--line2);box-shadow:none;pa
 .fab{display:none!important}
 /* wealth */
 .wv{font-size:36px}
+/* 2.7: the save button is always in reach; undo; a failed save says so */
+.savebar{position:sticky;bottom:0;z-index:2;background:var(--surf);margin:0 -16px calc(-16px - env(safe-area-inset-bottom));padding:10px 16px calc(16px + env(safe-area-inset-bottom))}
+#toast.un{pointer-events:auto}
+#toast button{background:none;border:none;color:var(--acc);font:inherit;font-weight:700;padding:6px 8px;margin:-6px 0;cursor:pointer;white-space:nowrap}
+.syncbad{display:flex;align-items:center;gap:12px;background:var(--pa);border:1px solid var(--red);border-radius:18px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.7}
+.syncbad span{flex:1}.syncbad .btn{flex:none;width:auto}
+#syncB:empty{display:none}
+.dot.bad{background:var(--red)}
 @media (min-width:900px){
  .pg-home header{display:flex}
+ header{padding:20px 16px 14px;border-bottom:none}
+ .brand{display:flex}
+ nav.tb{background:transparent;padding-top:0;overflow-y:auto;justify-content:flex-start}
+ .tab .nb{position:static;order:3;margin-inline-start:auto}
  .band{margin:0 0 6px;border-radius:26px;padding:16px 18px 26px}
  .ptitle{display:none}
 }
@@ -802,10 +814,18 @@ const firebaseConfig={apiKey:"AIzaSyAPXVmu8Icq-ZI5GJ_eLA8_1DF7u2z3TPQ",authDomai
 projectId:"the-root-8558e",storageBucket:"the-root-8558e.firebasestorage.app",messagingSenderId:"147347678300",
 appId:"1:147347678300:web:b3fd9d3fc8640d11483299"};
 const FB_ON=firebaseConfig.apiKey!=="YOUR_API_KEY";
-const K={data:"mizan_data_v1",lang:"mizan_lang",theme:"mizan_theme",cur:"mizan_currency",sync:"mizan_sync_code"};
+const K={data:"mizan_data_v1",lang:"mizan_lang",theme:"mizan_theme",cur:"mizan_currency",sync:"mizan_sync_code",base:"mizan_sync_base_v1"};
 /* Keep APP_VER equal to version.json — the Android workflow fails the build if they drift. */
-const APP_VER="2.6.1";
-const CHANGES={"2.6.1":["تحديث أمان: حماية أقوى لبياناتك ضد أي محتوى ملغّم جاي من رسالة أو نسخة احتياطية", "رسايل أكواد الدخول (OTP) مبقتش بتوصل للتطبيق خالص", "المزامنة القديمة بالكود اتقفلت. المزامنة دلوقتي بحساب جوجل بس"],
+const APP_VER="2.7.0";
+const CHANGES={"2.7.0":[
+ "المزامنة بقت أأمن: لو دخلت من موبايل أو متصفح جديد، بياناتك بتنزل عليه ومفيش حاجة بتتمسح",
+ "لو سجّلت من جهازين، ميزان بيجمع الحركات من الاتنين بدل ما واحد يغطي على التاني",
+ "«محفوظ بحسابك» بتظهر بس لما الحفظ ينجح. ولو فشل، ميزان بيقولك وتقدر تجرّب تاني",
+ "أي حاجة تمسحها تقدر ترجّعها من زرار «تراجع»",
+ "النسخة الاحتياطية وملف الشيت بيتحفظوا على الموبايل في المكان اللي تختاره",
+ "زرار الحفظ ثابت قدامك وانت بتسجّل، والبند اللي ميزان يخمّنه بيتعلّم قدامك",
+ "القايمة على الكمبيوتر اتظبطت، وصفحة السجل رجعت باسمها"],
+"2.6.1":["تحديث أمان: حماية أقوى لبياناتك ضد أي محتوى ملغّم جاي من رسالة أو نسخة احتياطية", "رسايل أكواد الدخول (OTP) مبقتش بتوصل للتطبيق خالص", "المزامنة القديمة بالكود اتقفلت. المزامنة دلوقتي بحساب جوجل بس"],
 "2.6.0":["أول ما رسالة البنك توصل، ميزان يبعتلك إشعار: «صرفت ١٩٥ جنيه، دي كانت إيه؟». تدوس عليه وتصنّفها على طول",
 "شكل جديد: شريط أزرق فوق فيه صرفك كبير في النص، وأزرار دايرية للتسجيل والدخل والسجل",
 "كروت بيضا أهدى، وأيقونات بخلفية فاتحة، وخط أوضح",
@@ -1151,10 +1171,10 @@ gHint:"ادخل بحسابك في جوجل، وبياناتك هتتحفظ وت�
 gWait:"بيفتح جوجل…",gFail:"الدخول مانجحش — جرب تاني",
 gBlocked:"المتصفح منع نافذة جوجل. اسمح بالنوافذ المنبثقة للموقع ده وجرب تاني.",
 gDomain:"الدومين ده مش مسموح في إعدادات Firebase.",
-syncOn:"متصل ومتزامن",syncOff:"مش متصل — البيانات على الجهاز ده بس",syncWait:"بيوصّل…",syncErr:"خطأ في الاتصال",
+syncOn:"متصل ومتزامن",syncOff:"مش متصل — البيانات على الجهاز ده بس",syncWait:"بيتحفظ في حسابك…",syncErr:"الحفظ في حسابك فشل. بياناتك لسه على الجهاز ده",syncOffl:"مفيش نت. هيتحفظ في حسابك أول ما يرجع",syncBadB:"آخر تعديلاتك محفوظة على الجهاز ده بس، ولسه ما وصلتش لحسابك.",syncNow:"زامن دلوقتي",retry:"جرّب تاني",undo:"تراجع",undone:"رجع زي ما كان ✓",expErr:"الملف ما اتحفظش. جرّب تاني",lsFull:"مساحة التخزين على الجهاز مليانة، وآخر تعديل ما اتحفظش",
 codeDesc:"بديل للدخول بجوجل: اعمل كود واكتبه على أجهزتك التانية.",
 mkCode:"إنشاء كود",join:"اتصال بالكود",off:"قطع الاتصال",codePh:"AB12-CD34",
-resetAsk:"هتمسح كل بياناتك نهائياً. متأكد؟",impAsk:"الاستيراد هيستبدل كل بياناتك. تمام؟",
+resetAsk:"هتمسح كل بياناتك من الجهاز ده ومن حسابك. متأكد؟",impAsk:"الاستيراد هيستبدل كل بياناتك. تمام؟",
 sv:"اتسجلت ✓",svI:"الدخل اتسجل ✓",upd:"اتعدّلت ✓",del:"اتمسح",ovr:n=>`تجاوزت ميزانية "${n}"`,
 catAdd:"التصنيف اتضاف",addCat:"تصنيف جديد",catName:"اسم التصنيف",budget:"الميزانية الشهرية",
 needAmt:"اكتب المبلغ الأول",needCat:"اختار تصنيف",exported:"اتصدّر ✓",imported:"تم الاستيراد ✓",
@@ -1233,7 +1253,7 @@ hPlanShort:"التزاماتك أكبر من دخلك",hPlanNA:"سجّل قبض�
 hEm:"صندوق الطوارئ",hEmNA:"مفيش استثمار سايل متسجّل",hEmS:n=>`بيغطي ${n} شهر (الهدف ٣)`,
 hDebtOk:"الديون تحت السيطرة",hDebtBad:"دين بيكبر أو أقساط عالية",hDebtNone:"مفيش ديون",
 hGoals:"أهداف الادخار",hGoalsLate:"في هدف متأخر عن ميعاده",hGoalsOk:"أهدافك ماشية",hGoalsNone:"مفيش هدف لسه",
-hLog:"انتظام التسجيل",hLogS:n=>`قفلت ${n} من آخر ٧ أيام`,
+hHabit:"انتظام التسجيل",hLogS:n=>`قفلت ${n} من آخر ٧ أيام`,
 gotIt:"تمام",of100:"من ١٠٠",advT:"مستشارك المالي",advB:"نصايح مبنية على اللي سجّلته بس، ومفيش افتراضات.",
 gAct:"محتاج تتصرف",gInfo:"تذكيرات وفرص",gGood:"أخبار حلوة",showHid:n=>`رجّع ${n} نصيحة خفيتها`,
 nTitle:"الإشعارات",nOn:"إشعارات على الموبايل",nOnB:"تذكير بالليل، ميعاد القبض، أهداف قربت، ونصايح جديدة",
@@ -1374,10 +1394,10 @@ gHint:"Sign in and your data is saved and synced to every device you use.",
 gWait:"Opening Google…",gFail:"Sign-in failed — try again",
 gBlocked:"Your browser blocked the Google window. Allow pop-ups for this site and try again.",
 gDomain:"This domain is not authorised in your Firebase settings.",
-syncOn:"Connected & syncing",syncOff:"Not connected — this device only",syncWait:"Connecting…",syncErr:"Connection error",
+syncOn:"Connected & syncing",syncOff:"Not connected — this device only",syncWait:"Saving to your account…",syncErr:"Could not save to your account. Your data is still on this device",syncOffl:"Offline. It will save to your account once you reconnect",syncBadB:"Your latest changes are on this device only and have not reached your account yet.",syncNow:"Sync now",retry:"Try again",undo:"Undo",undone:"Restored ✓",expErr:"The file was not saved. Try again",lsFull:"This device is out of storage, so the last change was not saved",
 codeDesc:"Alternative to Google: create a code and enter it on your other devices.",
 mkCode:"Generate code",join:"Connect",off:"Disconnect",codePh:"AB12-CD34",
-resetAsk:"This erases all your data permanently. Sure?",impAsk:"Importing replaces all current data. Continue?",
+resetAsk:"This erases all your data from this device and your account. Sure?",impAsk:"Importing replaces all current data. Continue?",
 sv:"Saved ✓",svI:"Income saved ✓",upd:"Updated ✓",del:"Deleted",ovr:n=>`Over budget: "${n}"`,
 catAdd:"Category added",addCat:"New category",catName:"Category name",budget:"Monthly budget",
 needAmt:"Enter an amount first",needCat:"Pick a category",exported:"Exported ✓",imported:"Imported ✓",
@@ -1456,7 +1476,7 @@ hPlanShort:"Commitments exceed income",hPlanNA:"Log your pay first",
 hEm:"Emergency fund",hEmNA:"No liquid investment logged",hEmS:n=>`Covers ${n} months (aim for 3)`,
 hDebtOk:"Debt under control",hDebtBad:"A debt is growing or payments are high",hDebtNone:"No debts",
 hGoals:"Savings goals",hGoalsLate:"A goal is behind its date",hGoalsOk:"Goals on track",hGoalsNone:"No goal yet",
-hLog:"Logging habit",hLogS:n=>`${n} of the last 7 days closed`,
+hHabit:"Logging habit",hLogS:n=>`${n} of the last 7 days closed`,
 gotIt:"Got it",of100:"of 100",advT:"Your financial advisor",advB:"Tips built only on what you logged. No assumptions.",
 gAct:"Needs action",gInfo:"Reminders & ideas",gGood:"Good news",showHid:n=>`Show ${n} hidden tips`,
 nTitle:"Notifications",nOn:"Phone notifications",nOnB:"Evening reminder, payday, goals nearing their date and new tips",
@@ -1560,7 +1580,7 @@ function normalize(d){
  d.expenses.forEach(e=>{if(RM[e.categoryId])e.categoryId=RM[e.categoryId]});
  const seen=new Set();
  d.categories=d.categories.filter(c=>seen.has(c.id)?false:(seen.add(c.id),true));
- DEF.forEach(c=>{if(!seen.has(c.id))d.categories.push(JSON.parse(JSON.stringify(c)))});
+ DEF.forEach(c=>{if(!seen.has(c.id)&&!(d.noCat||{})[c.id])d.categories.push(JSON.parse(JSON.stringify(c)))});
  d.categories.forEach(c=>{if(!c.emoji)c.emoji="🏷️"});
  // The old palette's defaults move to the 2.0 colours; colours you picked stay.
  const RC={"#D6B262":"#F59E0B","#6FA37B":"#22A06B","#8A6FBF":"#7C5CFA","#C4635A":"#E5484D","#5CA5A5":"#14B8A6",
@@ -1582,41 +1602,131 @@ const st={data:loadData(),month:mKey(),tab:"home",
  filter:"all",cf:null,wtab:"debt",allIns:false,booted:false,pi:0,sub:null,q:""};
 if(!st.currency)st.currency=st.lang==="ar"?"ج.م":"EGP";
 
-let db=null,auth=null,unsub=null,remote=false,timer=null,prompt_=null;
-const sync={status:"off",code:null,user:null,busy:false};
+let db=null,auth=null,unsub=null,timer=null,prompt_=null;
+const sync={status:"off",user:null,busy:false,ready:false,dirty:false,known:false,last:0};
 if(FB_ON){try{firebase.initializeApp(firebaseConfig);db=firebase.firestore();auth=firebase.auth()}catch(e){console.error(e)}}
 
-/* ============ Persist + cloud ============ */
-function persist(){if(!remote)st.data.updatedAt=Date.now();lsS(K.data,JSON.stringify(st.data));if(!remote)push()}
+/* ============ Merging ============
+ * merge3 combines two copies that both started from `base`: what only one side
+ * changed is kept, records are matched by id, and a record deleted on one side
+ * goes only if the other side left it alone. When both changed the same field,
+ * `pref` ("l" or "r") decides. */
+const clone=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
+const isObj=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
+function same(a,b){
+ if(a===b)return true;
+ if(Array.isArray(a)&&Array.isArray(b))return a.length===b.length&&a.every((x,i)=>same(x,b[i]));
+ if(isObj(a)&&isObj(b)){for(const k of new Set([...Object.keys(a),...Object.keys(b)]))if(!same(a[k],b[k]))return false;return true}
+ return false}
+const recKey=x=>isObj(x)?(x.id!=null?"i:"+x.id:x.k!=null?"k:"+x.k:null):null;
+const keyed=a=>Array.isArray(a)&&a.every(x=>recKey(x)!==null);
+function merge3(base,l,r,pref){
+ if(same(l,r))return l;
+ if(same(l,base))return r;
+ if(same(r,base))return l;
+ if(l===undefined)return r;
+ if(r===undefined)return l;
+ if(isObj(l)&&isObj(r)){const B=isObj(base)?base:{},o={};
+  for(const k of new Set([...Object.keys(r),...Object.keys(l)])){
+   const own=(x)=>Object.prototype.hasOwnProperty.call(x,k)?x[k]:undefined,v=merge3(own(B),own(l),own(r),pref);
+   if(v!==undefined)o[k]=v}
+  return o}
+ if(keyed(l)&&keyed(r)){const mp=a=>new Map((Array.isArray(a)?a:[]).map(x=>[recKey(x),x])),B=mp(base),L=mp(l),R=mp(r),o=[];
+  for(const k of new Set([...R.keys(),...L.keys()])){const v=merge3(B.get(k),L.get(k),R.get(k),pref);if(v!==undefined)o.push(v)}
+  return o}
+ return pref==="r"?r:l}
+const RECS=["expenses","incomes","debts","gameyas","savings","invests","fixed","accounts","transfers","ccPays"];
+const recCount=d=>d?RECS.reduce((n,k)=>n+(Array.isArray(d[k])?d[k].length:0),0):0;
+
+/* ============ Persist + cloud ============
+ * The cloud copy is never replaced blindly. This phone remembers the last copy it
+ * shared with the cloud (the base), and every save reads the cloud copy, merges
+ * and writes in one transaction. A new phone has no base, so it can only add. */
+let lsBad=false;
+function store(){try{localStorage.setItem(K.data,JSON.stringify(st.data));lsBad=false}
+ catch(e){console.error("store",e);if(!lsBad){lsBad=true;setTimeout(()=>toast(t("lsFull"),1),0)}}}
+function persist(){clearTimeout(timer);timer=null;st.data.updatedAt=Date.now();store();
+ if(sync.user){sync.dirty=true;if(sync.status==="on")sync.status="saving";badge();flush()}}
 function save(){clearTimeout(timer);timer=setTimeout(persist,130)}
-function docRef(){
- if(!db)return null;
- if(sync.user)return db.collection("mizan_users").doc(sync.user.uid);
- if(sync.code)return db.collection("finance_dashboards").doc(sync.code);
- return null;
-}
-function push(){const r=docRef();if(!r||remote)return;r.set(st.data).catch(e=>console.error("push",e))}
+const docRef=()=>db&&sync.user?db.collection("mizan_users").doc(sync.user.uid):null;
+function baseGet(){try{const b=JSON.parse(lsG(K.base,"null"));return b&&b.uid&&b.d?b:null}catch(e){return null}}
+function baseSet(uid,d){lsS(K.base,JSON.stringify({uid,d}))}
+// First meeting between this phone and the account: records made here before
+// signing in are added; for everything else the account's copy wins.
+function joinFirst(l,r){
+ l=clone(l);const have=new Map((r.accounts||[]).map(a=>[a.key,a.id])),mv={};
+ l.accounts=(l.accounts||[]).filter(a=>{if(!have.has(a.key))return true;mv[a.id]=have.get(a.key);return false});
+ ["expenses","incomes","transfers","smsQ"].forEach(k=>(l[k]||[]).forEach(x=>["acct","acct2","acctFrom","from","to"].forEach(f=>{if(mv[x[f]])x[f]=mv[x[f]]})));
+ const seen=r.smsSeen||{};l.smsQ=(l.smsQ||[]).filter(x=>!seen[x.k]);
+ return merge3(undefined,l,r,"r")}
+function join(l,r,uid,known){
+ const B=baseGet();
+ if(B&&B.uid!==uid)return r; // another account's data stays with that account
+ // A cloud copy that is suddenly empty, with no reset behind it, was wiped by an
+ // older version. This phone still has the data, so it is put back.
+ if(recCount(l)>=5&&!recCount(r)&&!((r.resetAt||0)>(l.resetAt||0)))return l;
+ if(B)return merge3(B.d,l,r,(l.updatedAt||0)>=(r.updatedAt||0)?"l":"r");
+ // Signed in since before 2.7: these two copies were already kept in step.
+ if(known&&recCount(l))return (l.updatedAt||0)>(r.updatedAt||0)?l:r;
+ return joinFirst(l,r)}
+const noStamp=d=>{const o={...d};delete o.updatedAt;return o};
+function take(d){
+ if(same(noStamp(d),noStamp(st.data)))return;
+ st.data=normalize(clone(d));store();
+ // Typing is not interrupted: the page redraws once the field is left.
+ const a=document.activeElement;
+ if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)&&a.closest("#main"))a.addEventListener("blur",()=>setTimeout(render,0),{once:true});
+ else render()}
+let busyF=false,againF=false,retryT=null,retryN=0;
+function flush(){
+ const r=docRef();if(!r||!sync.ready)return;
+ if(busyF){againF=true;return}
+ busyF=true;againF=false;const uid=sync.user.uid,known=sync.known;let L0=null;
+ db.runTransaction(async tx=>{
+  const s=await tx.get(r),R=s.exists?s.data():null;
+  L0=clone(st.data);
+  const M=clone(R?join(L0,R,uid,known):L0);
+  if(R&&same(noStamp(M),noStamp(R)))return R;
+  M.updatedAt=Date.now();tx.set(r,M);return M;
+ }).then(M=>{
+  busyF=false;if(!sync.user||sync.user.uid!==uid)return;
+  M=clone(M);baseSet(uid,M);
+  // Anything logged while the save was on its way goes on top.
+  const N=merge3(L0,st.data,M,"l");take(N);
+  retryN=0;sync.last=Date.now();
+  if(againF||!same(noStamp(st.data),noStamp(M))&&!same(L0,st.data)){sync.dirty=true;flush();return}
+  sync.dirty=false;sync.status="on";syncUI();
+ }).catch(e=>{busyF=false;if(sync.user&&sync.user.uid===uid)syncFail(e)})}
+function syncFail(e){
+ const off=navigator.onLine===false||/unavailable|deadline|offline/i.test(((e&&e.code)||"")+" "+((e&&e.message)||""));
+ if(!off)console.error("sync",e);
+ sync.status=off?"offline":"error";syncUI();
+ clearTimeout(retryT);retryT=setTimeout(syncRetry,Math.min(6e5,2e4*Math.pow(2,retryN++)))}
+function syncRetry(){clearTimeout(retryT);if(sync.user)attach()}
 function attach(){
  const r=docRef();if(!r)return;
- sync.status="connecting";badge();
+ sync.status="connecting";sync.ready=false;syncUI();
  if(unsub)unsub();
  unsub=r.onSnapshot(doc=>{
-  sync.status="on";
-  if(doc.exists){const d=doc.data();
-   if((d.updatedAt||0)>(st.data.updatedAt||0)){
-    remote=true;st.data=normalize({...d});lsS(K.data,JSON.stringify(st.data));remote=false;render();}
-   else if((st.data.updatedAt||0)>(d.updatedAt||0))push();
-  }else push();
-  badge();
- },e=>{console.error("sync",e);sync.status="error";badge()});
+  // Only the server's own answer counts. With no network the SDK reports the
+  // document as missing, which is not the same as an empty account.
+  if(doc.metadata&&(doc.metadata.fromCache||doc.metadata.hasPendingWrites)){
+   if(!sync.ready&&doc.metadata.fromCache&&sync.status!=="offline"){sync.status="offline";syncUI()}
+   return}
+  sync.ready=true;flush();
+ },e=>{sync.ready=false;syncFail(e)});
 }
-function startCode(code){sync.code=code;lsS(K.sync,code);attach()}
-function stopCode(){if(unsub)unsub();unsub=null;sync.code=null;sync.status="off";lsS(K.sync,"");badge()}
+window.addEventListener("online",()=>{if(sync.user&&sync.status!=="on")syncRetry()});
+window.addEventListener("offline",()=>{if(sync.user){sync.status="offline";syncUI()}});
+window.addEventListener("pagehide",()=>{if(timer)persist()});
+const syncTxt=()=>!sync.user?t("syncOff"):sync.status==="on"?t("signedIn"):sync.status==="error"?t("syncErr"):sync.status==="offline"?t("syncOffl"):t("syncWait");
 function badge(){const el=document.getElementById("badge");if(!el)return;
- let cls="",txt=t("local");
- if(sync.user){cls=" cl";txt=t("signedIn")}
- else if(sync.status==="on"){cls=" ok";txt=t("cloud")}
- el.innerHTML=`<span class="dot${cls}"></span>${txt}`;}
+ const s=sync.status,cls=!sync.user?"":s==="on"?" ok":s==="error"?" bad":" cl";
+ el.innerHTML=`<span class="dot${cls}"></span>${sync.user?syncTxt():t("local")}`;}
+function syncUI(){badge();const e=document.getElementById("syncL");if(e)e.innerHTML=syncTxt();
+ const b=document.getElementById("syncB");if(b)b.innerHTML=syncBar()}
+// Home stays quiet unless saving to the account actually failed.
+const syncBar=()=>sync.user&&sync.status==="error"?`<div class="syncbad"><span>${t("syncBadB")}</span><button class="btn sm" onclick="syncRetry()">${t("retry")}</button></div>`:"";
 
 /* ============ Derived ============ */
 // A period is a pay cycle (or a calendar month before any payday); a "YYYY-MM" string still means that month.
@@ -2648,6 +2758,7 @@ function vHome(){
   <p class="note" style="margin-bottom:12px">${t("startB")}</p><button class="btn" onclick="openAdd('i',true)">${I.plus}${t("logPay")}</button></div>`:"";
  return `<div class="sec">
  ${band}
+ <div id="syncB" class="wide">${syncBar()}</div>
  ${needsCard()}
  ${start}
  ${accStrip()}
@@ -2870,7 +2981,7 @@ function wInvs(){
   <label class="chk"><input type="checkbox" id="iL" checked><span>${t("liquidAsk")}</span></label>
   <button class="btn" onclick="addInv()">${I.plus}${t("save")}</button></div>`}
 function vSet(){
- const on=sync.status==="on",u=sync.user;
+ const u=sync.user;
  const inst=(()=>{try{return(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true}catch(e){return false}})();
  return `<div class="sec">${backRow()}
  <div class="sgh wide">${t("gAcc")}</div>
@@ -2914,8 +3025,8 @@ function vSet(){
   <input value="${esc(st.currency)}" onchange="setCur(this.value)"></div></div>
  <div class="sgh wide">${t("gData")}</div>
  <div class="card"><div class="ch">${I.cloud}${t("sync")}</div>
-  <div class="sl">${on?I.link:I.unlink}<span>${u?t("signedIn"):on?t("syncOn"):sync.status==="connecting"?t("syncWait"):sync.status==="error"?t("syncErr"):t("syncOff")}</span></div>
-  ${u?`<p class="note">${t("sLinked")}</p>`
+  <div class="sl">${u&&sync.status!=="error"?I.link:I.unlink}<span id="syncL">${syncTxt()}</span></div>
+  ${u?`<p class="note" style="margin-bottom:11px">${t("sLinked")}</p><button class="btn ghost" onclick="syncRetry()">${t("syncNow")}</button>`
    :""}</div>
  <div class="card"><div class="ch">${I.dl}${t("data")}</div>
   <button class="btn ghost" onclick="expCSV()">${I.dl}${t("csv")}</button><div style="height:8px"></div>
@@ -3021,7 +3132,7 @@ function health(){
   {k:"em",ok:NW.coverMonths===null?null:NW.coverMonths>=3,t:t("hEm"),s:NW.coverMonths===null?t("hEmNA"):t("hEmS",Math.floor(NW.coverMonths))},
   {k:"debt",ok:ds.length?dOk:true,t:t("hDebtC"),s:ds.length?(dOk?t("hDebtOk"):t("hDebtBad")):t("hDebtNone")},
   {k:"goals",ok:ss.length?!ss.some(s=>savOf(s).late):false,t:t("hGoals"),s:ss.length?(ss.some(s=>savOf(s).late)?t("hGoalsLate"):t("hGoalsOk")):t("hGoalsNone")},
-  {k:"log",ok:closedN>=4,t:t("hLog"),s:t("hLogS",closedN)}];
+  {k:"log",ok:closedN>=4,t:t("hHabit"),s:t("hLogS",closedN)}];
  const app=c.filter(x=>x.ok!==null);
  return{checks:c,score:app.length?Math.round(app.filter(x=>x.ok).length/app.length*100):0};
 }
@@ -3072,7 +3183,7 @@ function pushNote(n){st.data.inbox=st.data.inbox||[];if(st.data.inbox.some(x=>x.
 function vMore(){
  const tile=(s,ic,tone,l,d)=>`<button class="mtile" style="--tone:${tone}" onclick="${s==="log"?"go('log')":`sub('${s}')`}"><span class="mi">${ic}</span><b>${l}</b><i>${d}</i></button>`;
  return `<div class="sec"><div class="mgrid">
-  ${tile("log","📋","#1C7493",t("hLog"),t("mLog"))}
+  ${tile("log","🧾","#1C7493",t("hLog"),t("mLog"))}
   ${tile("rep","📊","#4C4DDC",t("hRep"),t("mRep"))}
   ${tile("debt","💳","#E5484D",t("hDebt"),t("mDebt"))}
   ${tile("fixed","📌","#C97C00",t("fixed"),t("mFixed"))}
@@ -3141,8 +3252,7 @@ function saveDep(id,sign){
  save();closeModal();render();
  toast(savOf(s).done?t("savDone"):sign>0?t("depDone",fmt(a)+" "+st.currency):t("wdDone",fmt(a)+" "+st.currency))}
 function delDep(gid,did){const s=(st.data.savings||[]).find(x=>x.id===gid);if(!s)return;
- if(!confirm(t("delDepAsk")))return;
- s.log=(s.log||[]).filter(x=>x.id!==did);save();render();toast(t("del"))}
+ undoable(t("del"),()=>{s.log=(s.log||[]).filter(x=>x.id!==did)},1)}
 function newGoal(){
  modal(`<div class="stitle"><span>🎯 ${t("newGoal")}</span><button class="xb" onclick="closeModal()">${I.x}</button></div>
   <div class="fld"><label class="fl">${t("savName")}</label><input id="sN" placeholder="${t("savPh")}"></div>
@@ -3271,7 +3381,7 @@ function sheetBody(){
    <button class="key" onclick="kp('del')" aria-label="${t("del")}">${I.back}</button></div>
   <div class="frow"><div class="fld" style="flex:1.6"><input id="noteI" placeholder="${t("noteShort")}" value="${esc(ad.note)}" oninput="typed(this.value)"></div>
    <div class="fld"><input type="date" value="${ad.date}" onchange="ad.date=this.value" aria-label="${t("date")}"></div></div>
-  <button class="btn" onclick="saveTx()">${I.ok}${t("save")}</button>`}
+  <div class="savebar"><button class="btn" onclick="saveTx()">${I.ok}${t("save")}</button></div>`}
 const fmtIn=v=>v&&/^\d+$/.test(v)?Number(v).toLocaleString("en-US"):v;
 /* ---- one purchase, several categories ----
  * The category chosen above keeps whatever is not split off, so the parts always
@@ -3394,17 +3504,25 @@ function typed(v){
  ad.g=g;
  // A guessed category selects itself, but never over a category you picked.
  if(g.catId&&!ad.touchedCat&&ad.cat!==g.catId){ad.cat=g.catId;
-  document.querySelectorAll("#sheet .chip").forEach(el=>{
-   el.classList.toggle("on",el.getAttribute("onclick")===`pickC('${g.catId}')`)})}
+  const g0=document.querySelector("#sheet .cgrid"),w=document.createElement("div");w.innerHTML=sheetBody();
+  const g1=w.querySelector(".cgrid");if(g0&&g1)g0.replaceWith(g1);splitRest()}
  if(JSON.stringify(g)!==was){const h=document.getElementById("ghint");if(h)h.innerHTML=hintHTML();
   const w=document.getElementById("paytW");if(w&&ad.kind==="i")w.innerHTML=payToggle()}
 }
 function useC(c,a){ad.cat=c;ad.amount=String(a);sheet()}
 /* ============ Actions ============ */
-function delExp(id){st.data.expenses=st.data.expenses.filter(r=>r.id!==id);save();paint();toast(t("del"))}
-function delInc(id){st.data.incomes=st.data.incomes.filter(r=>r.id!==id);save();paint();toast(t("del"))}
-function delCat(id){st.data.categories=st.data.categories.filter(c=>c.id!==id);
- st.data.expenses=st.data.expenses.filter(e=>e.categoryId!==id);save();paint()}
+// Every delete can be taken back. Undo reverses only that change, so anything
+// logged or synced in between stays.
+let undoS=null;
+function undoable(msg,fn,all){const before=clone(st.data);fn();st.data=normalize(st.data);save();if(all)render();else paint();
+ undoS={before,after:clone(st.data)};toast(msg,0,1)}
+function undoLast(){if(!undoS)return;const u=undoS;undoS=null;
+ st.data=normalize(clone(merge3(u.after,st.data,u.before,"r")));save();render();toast(t("undone"))}
+function delExp(id){undoable(t("del"),()=>{st.data.expenses=(st.data.expenses||[]).filter(r=>r.id!==id)})}
+function delInc(id){undoable(t("del"),()=>{st.data.incomes=(st.data.incomes||[]).filter(r=>r.id!==id)})}
+function delCat(id){undoable(t("del"),()=>{st.data.categories=st.data.categories.filter(c=>c.id!==id);
+ (st.data.noCat=st.data.noCat||{})[id]=1; // a deleted default stays deleted
+ st.data.expenses=st.data.expenses.filter(e=>e.categoryId!==id)})}
 function addCat(){const n=document.getElementById("ncN").value.trim();if(!n)return;
  const b=Number(document.getElementById("ncB").value)||0,e=document.getElementById("ncE").value||"🏷️";
  st.data.categories.push({id:uid("cat"),name:n,budget:b,emoji:e,color:PAL[st.data.categories.length%PAL.length]});
@@ -3415,7 +3533,7 @@ function addDebt(){const n=document.getElementById("dN").value.trim();if(!n)retu
  st.data.debts.push({id:uid("debt"),name:n,balance:Number(document.getElementById("dB").value)||0,
   rate:Number(document.getElementById("dR").value)||0,monthlyPay:Number(document.getElementById("dP").value)||0,createdAt:Date.now()});
  save();paint();toast(t("sv"))}
-function delDebt(id){st.data.debts=st.data.debts.filter(d=>d.id!==id);save();paint()}
+function delDebt(id){undoable(t("del"),()=>{st.data.debts=(st.data.debts||[]).filter(r=>r.id!==id)})}
 const fNum=id=>{const e=document.getElementById(id);return e?Number(e.value)||0:0};
 const fStr=id=>{const e=document.getElementById(id);return e?e.value.trim():""};
 function addGam(){const n=fStr("gN");if(!n){toast(t("gamName"),1);return}
@@ -3424,8 +3542,8 @@ function addGam(){const n=fStr("gN");if(!n){toast(t("gamName"),1);return}
   turn:Math.min(members,Math.max(1,Math.round(fNum("gT")||1))),
   start:fStr("gS")||mKey(),goalId:fStr("gG"),banked:false,createdAt:Date.now()});
  save();closeModal();render();toast(t("sv"))}
-function delGam(id){st.data.gameyas=st.data.gameyas.filter(x=>x.id!==id);save();paint()}
-function delSav(id){st.data.savings=st.data.savings.filter(x=>x.id!==id);save();paint()}
+function delGam(id){undoable(t("del"),()=>{st.data.gameyas=(st.data.gameyas||[]).filter(r=>r.id!==id)})}
+function delSav(id){undoable(t("del"),()=>{st.data.savings=(st.data.savings||[]).filter(r=>r.id!==id)})}
 function addToSav(id){const s=st.data.savings.find(x=>x.id===id);if(!s)return;
  const v=prompt(t("addAmt"),"");if(v===null)return;
  const n=Number(v);if(isNaN(n)||!n)return;
@@ -3439,7 +3557,7 @@ function addInv(){const n=fStr("iN");if(!n){toast(t("invName"),1);return}
  st.data.invests.push({id:uid("inv"),name:n,amount:put,value:val,emoji:e?e.value:"📈",
   liquid:lq?lq.checked:true,createdAt:Date.now()});
  save();paint();toast(t("sv"))}
-function delInv(id){st.data.invests=st.data.invests.filter(x=>x.id!==id);save();paint()}
+function delInv(id){undoable(t("del"),()=>{st.data.invests=(st.data.invests||[]).filter(r=>r.id!==id)})}
 function updInv(id){const i=st.data.invests.find(x=>x.id===id);if(!i)return;
  const v=prompt(t("invNow"),String(i.value||0));if(v===null)return;
  const n=Number(v);if(isNaN(n)||n<0)return;i.value=n;save();paint();toast(t("upd"))}
@@ -3516,7 +3634,7 @@ function addFixedFrom(cat,amt){
  st.data.fixed.push({id:uid("fix"),name:c?cNm(c):t("fixed"),amount:amt,categoryId:cat,
   emoji:c?c.emoji:"📌",active:true,createdAt:Date.now()});
  save();paint();toast(t("sv"))}
-function delFixed(id){st.data.fixed=(st.data.fixed||[]).filter(f=>f.id!==id);save();paint();toast(t("del"))}
+function delFixed(id){undoable(t("del"),()=>{st.data.fixed=(st.data.fixed||[]).filter(r=>r.id!==id)})}
 // One tap turns a due commitment into a real expense, tagged so it is not asked for twice.
 function logFixed(id){
  const f=fixedOf().find(x=>x.id===id);if(!f||f.paid)return;
@@ -3535,14 +3653,21 @@ function setLang(l){const def=st.currency==="ج.م"||st.currency==="EGP";
  if(def){st.currency=l==="ar"?"ج.م":"EGP";lsS(K.cur,st.currency)}
  const r=document.getElementById("root");r.setAttribute("lang",l);r.setAttribute("dir",l==="ar"?"rtl":"ltr");render()}
 function setCur(v){st.currency=(v||"").trim()||(st.lang==="ar"?"ج.م":"EGP");lsS(K.cur,st.currency);paint()}
-function toast(msg,warn){const el=document.getElementById("toast");
- el.innerHTML=(warn?I.warn:I.ok)+`<span>${esc(msg)}</span>`;
- iconize(el);el.className=warn?"on warn":"on";clearTimeout(el._t);el._t=setTimeout(()=>{el.className=""},3000)}
+function toast(msg,warn,undo){const el=document.getElementById("toast");
+ el.innerHTML=(warn?I.warn:I.ok)+`<span>${esc(msg)}</span>`+(undo?`<button onclick="undoLast()">${t("undo")}</button>`:"");
+ iconize(el);el.className="on"+(warn?" warn":"")+(undo?" un":"");clearTimeout(el._t);el._t=setTimeout(()=>{el.className=""},undo?7000:3000)}
 
 /* ============ Export ============ */
-function dl(name,content,type){const b=new Blob([content],{type});const a=document.createElement("a");
+// In the Android app a web download goes nowhere, so the phone's own "save as"
+// screen writes the file. Success is announced only once the file is written.
+async function dl(name,content,type){
+ if(isNative()&&window.MizanNative.saveFile){
+  try{if(await window.MizanNative.saveFile(name,content,type))toast(t("exported"))}
+  catch(e){console.error("save",e);toast(t("expErr"),1)}
+  return}
+ const b=new Blob([content],{type}),a=document.createElement("a");
  a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
- setTimeout(()=>{try{URL.revokeObjectURL(a.href)}catch(e){}a.remove()},300)}
+ setTimeout(()=>{try{URL.revokeObjectURL(a.href)}catch(e){}a.remove()},300);toast(t("exported"))}
 function expCSV(all){
  const rows=[["التاريخ","النوع","التصنيف / المصدر","المبلغ","الملاحظة"]];
  const E=all?st.data.expenses:expOf(),N=all?st.data.incomes:incOf();
@@ -3553,23 +3678,19 @@ function expCSV(all){
  rows.push([]);rows.push(["إجمالي الدخل","","",sum(N),""]);rows.push(["إجمالي المصروفات","","",sum(E),""]);
  const csv=rows.map(r=>r.map(c=>{const s=String(c==null?"":c);
   return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(",")).join("\r\n");
- dl(`mizan-${all?"all":per().key}.csv`,"﻿"+csv,"text/csv;charset=utf-8;");toast(t("exported"))}
-function expJSON(){dl(`mizan-backup-${mKey()}.json`,JSON.stringify(st.data,null,2),"application/json")}
+ dl(`mizan-${all?"all":per().key}.csv`,"﻿"+csv,"text/csv")}
+function expJSON(){dl(`mizan-backup-${dKey()}.json`,JSON.stringify(st.data,null,2),"application/json")}
 function impJSON(inp){const f=inp.files&&inp.files[0];if(!f)return;
  if(!confirm(t("impAsk"))){inp.value="";return}
  const r=new FileReader();
- r.onload=()=>{try{st.data=normalize(JSON.parse(r.result));persist();render();toast(t("imported"))}
-  catch(e){alert(t("tBadFile"))}inp.value=""};
+ r.onload=()=>{try{const d=JSON.parse(r.result);if(!isObj(d)||!Array.isArray(d.expenses)||!Array.isArray(d.categories))throw 0;
+  undoable(t("imported"),()=>{st.data=d},1)}
+  catch(e){toast(t("tBadFile"),1)}inp.value=""};
  r.readAsText(f)}
 function resetAll(){if(!confirm(t("resetAsk")))return;
- st.data={categories:JSON.parse(JSON.stringify(DEF)),incomes:[],expenses:[],debts:[],gameyas:[],savings:[],invests:[],fixed:[]};
- persist();render();toast(t("del"))}
+ undoable(t("del"),()=>{st.data={resetAt:Date.now(),seenVer:APP_VER,categories:clone(DEF),incomes:[],expenses:[],debts:[],gameyas:[],savings:[],invests:[],fixed:[]}},1)}
 
 /* ============ Sync / Auth ============ */
-const mkC=()=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint32Array(8));let o="";r.forEach((n,i)=>{o+=(i===4?"-":"")+A[n%A.length]});return o};
-function mkCode(){const c=mkC();const f=document.getElementById("syncF");if(f)f.value=c;startCode(c);paint();toast(t("tCode"))}
-function joinCode(){const f=document.getElementById("syncF");const c=f?f.value.trim():"";if(!c)return;startCode(c);paint();toast(t("syncWait"))}
-function offCode(){stopCode();paint()}
 function isNative(){return !!(window.MizanNative&&window.MizanNative.isNative&&window.MizanNative.isNative())}
 function gIn(){
  if(!auth){toast(t("gFail"),1);return}
@@ -3608,7 +3729,7 @@ function gIn(){
   .catch(fail)}
 function gOut(){if(!auth)return;
  if(unsub){unsub();unsub=null}
- sync.status="off";
+ clearTimeout(retryT);sync.status="off";sync.ready=false;
  // Sign out of the native plugin too, or Android keeps offering the same account.
  if(isNative()&&window.MizanNative.signOut)window.MizanNative.signOut();
  auth.signOut().then(()=>{sync.user=null;render()})}
@@ -3688,8 +3809,9 @@ document.addEventListener("visibilitychange",()=>{
  if(document.visibilityState==="visible"){
   try{if(NN())window.MizanNative.notif.cancel([3])}catch(e){}
   planNotifs();render();
+  if(sync.user&&sync.status!=="on")syncRetry();
   if(Date.now()-updLast>6*3600000)checkUpdate(false)}
- else nudgeLater()});
+ else{if(timer)persist();nudgeLater()}});
 
 /* ============ Android back button ============
  * native/entry.js calls this; returning false lets the app close. */
@@ -3708,7 +3830,7 @@ Object.assign(window,{closeModal,updLater,updGo,showNotes,linkGam,saveLinks,addP
 
 Object.assign(window,{go,shiftM,openAdd,closeAdd,setKind,moreCats,pickC,useC,kp,saveTx,editTx,setF,
  delExp,delInc,delCat,addCat,editB,addDebt,delDebt,setTheme,setLang,setCur,
- expCSV,expJSON,impJSON,resetAll,mkCode,joinCode,offCode,gIn,gOut,doInstall,ad,
+ expCSV,expJSON,impJSON,resetAll,gIn,gOut,doInstall,ad,syncRetry,undoLast,
  sub,closeDay,depGoal,saveDep,delDep,newGoal,newGam,editPayday,savePayday,setNotif,planNotifs,hideTip,readNote,editCat,saveCat,markSeen,
  setW,seeCat,addGam,delGam,addSav,delSav,addToSav,addInv,delInv,updInv,checkUpdate,editEnt,saveEnt,bankGam,newFixed,addFixed,addFixedFrom,delFixed,logFixed});
 
@@ -3724,14 +3846,17 @@ Object.assign(window,{go,shiftM,openAdd,closeAdd,setKind,moreCats,pickC,useC,kp,
  if(m)m.setAttribute("content",getComputedStyle(document.body).backgroundColor);
 
  if(FB_ON&&auth){
+  let first=true;
   auth.onAuthStateChanged(u=>{
+   sync.known=!!u&&first;first=false;
    const was=sync.user&&sync.user.uid;
    sync.user=u?{uid:u.uid,email:u.email,displayName:u.displayName,photoURL:u.photoURL}:null;
    if(unsub){unsub();unsub=null}
+   sync.ready=false;
    if(u){attach()}
    // 2.6.1: the old sync-by-code is closed on the server, so a saved code is dropped.
-   else{if(lsG(K.sync,""))lsS(K.sync,"");sync.code=null;sync.status="off"}
-   if(was!==(u&&u.uid))render();else{badge();if(st.tab==="set")paint()}
+   else{if(lsG(K.sync,""))lsS(K.sync,"");sync.status="off"}
+   if(was!==(u&&u.uid))render();else badge()
   });
   try{auth.getRedirectResult().catch(e=>{if(e&&e.code)console.error("redirect",e.code)})}catch(e){}
  }

@@ -8,7 +8,13 @@ import { LocalNotifications } from '@capacitor/local-notifications';
 // رسايل البنك: بلجن صغير جوه الأبلكيشن (android-src/MizanSms.java). بيقرا بس، ومش بيبعت حاجة.
 const MizanSms = registerPlugin('MizanSms');
 
+// حفظ ملف في مكان يختاره المستخدم (android-src/MizanTools.java)
+const MizanTools = registerPlugin('MizanTools');
+
 window.MizanNative = {
+  // بيرجّع true لما الملف يتكتب فعلًا، وfalse لو المستخدم رجع من غير ما يحفظ.
+  saveFile: async (name, content, type) => (await MizanTools.saveFile({ name, content, type })).saved,
+
   isNative: () => Capacitor.isNativePlatform(),
 
   // شاشة اختيار الحساب بتاعة أندرويد نفسها، مش نافذة منبثقة في متصفح.
