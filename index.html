@@ -783,7 +783,14 @@ nav.tb{background:var(--pa);border-top:1px solid var(--line2);box-shadow:none;pa
 /* wealth */
 .wv{font-size:36px}
 /* 2.7: the save button is always in reach; undo; a failed save says so */
-.savebar{position:sticky;bottom:0;z-index:2;background:var(--surf);margin:0 -16px calc(-16px - env(safe-area-inset-bottom));padding:10px 16px calc(16px + env(safe-area-inset-bottom))}
+.savebar{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));z-index:2;background:var(--surf);margin:0 -16px calc(-16px - env(safe-area-inset-bottom));padding:10px 16px calc(16px + env(safe-area-inset-bottom))}
+@media(max-height:860px) and (max-width:899px){
+ #sheet .stitle{margin-bottom:6px}#sheet .amt{padding:0;margin:0 0 4px}#sheet .amt .v{font-size:32px;line-height:1.2}#sheet .amt .c{display:none}
+ #sheet .cgrid{gap:2px 6px;margin-bottom:4px}#sheet .cg{padding:4px 2px}#sheet .cg .ci{width:32px;height:32px}
+ #sheet .cg .cn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-height:0}
+ #sheet .linkb{margin-bottom:0}#sheet .accrow{margin:2px 0}
+ #sheet .kp{gap:5px;margin-bottom:6px}#sheet .kp .key{height:38px}#sheet .fld{margin-bottom:4px}
+}
 #toast.un{pointer-events:auto}
 #toast button{background:none;border:none;color:var(--acc);font:inherit;font-weight:700;padding:6px 8px;margin:-6px 0;cursor:pointer;white-space:nowrap}
 .syncbad{display:flex;align-items:center;gap:12px;background:var(--pa);border:1px solid var(--red);border-radius:18px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.7}
