@@ -1,6 +1,6 @@
 /* ميزان — service worker. Bump CACHE on every new index.html upload. */
-const CACHE = "mizan-v20";
-const SHELL = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png"];
+const CACHE = "mizan-v21";
+const SHELL = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./fonts/plex-ar-400.woff2","./fonts/plex-ar-500.woff2","./fonts/plex-ar-600.woff2","./fonts/plex-ar-700.woff2"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL).catch(()=>{})).then(()=>self.skipWaiting()));

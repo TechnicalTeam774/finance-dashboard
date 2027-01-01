@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
+import android.speech.RecognizerIntent;
 import androidx.activity.result.ActivityResult;
 import androidx.annotation.NonNull;
 import androidx.biometric.BiometricManager;
@@ -20,6 +21,7 @@ import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 
 /* Phone features the page can't reach by itself. */
 @CapacitorPlugin(name = "MizanTools")
@@ -95,6 +97,33 @@ public class MizanTools extends Plugin {
         }
         JSObject r = new JSObject();
         r.put("ok", ok);
+        call.resolve(r);
+    }
+
+    // The phone's own speech screen: it listens and returns the words. No microphone
+    // permission is needed here, and nothing is recorded by the app.
+    @PluginMethod
+    public void speech(PluginCall call) {
+        Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, call.getString("lang", "ar-EG"));
+        i.putExtra(RecognizerIntent.EXTRA_PROMPT, call.getString("prompt", ""));
+        i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+        try {
+            startActivityForResult(call, i, "speechDone");
+        } catch (Exception e) {
+            call.reject("no_speech", e);
+        }
+    }
+
+    @ActivityCallback
+    private void speechDone(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        Intent data = result.getData();
+        ArrayList<String> said = result.getResultCode() == Activity.RESULT_OK && data != null
+            ? data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS) : null;
+        JSObject r = new JSObject();
+        r.put("text", said == null || said.isEmpty() ? "" : said.get(0));
         call.resolve(r);
     }
 

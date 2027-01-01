@@ -25,6 +25,9 @@ window.MizanNative = {
   // بيرجّع true لما الملف يتكتب فعلًا، وfalse لو المستخدم رجع من غير ما يحفظ.
   saveFile: async (name, content, type) => (await MizanTools.saveFile({ name, content, type })).saved,
 
+  // شاشة الكلام بتاعة الموبايل نفسه: بترجّع النص، أو فاضي لو المستخدم قفلها.
+  speech: async (lang, prompt) => (await MizanTools.speech({ lang, prompt })).text || '',
+
   isNative: () => Capacitor.isNativePlatform(),
 
   // شاشة اختيار الحساب بتاعة أندرويد نفسها، مش نافذة منبثقة في متصفح.
@@ -80,7 +83,7 @@ function toNative(n) {
     body: n.body,
     largeBody: n.body,
     smallIcon: 'ic_stat_mizan',
-    iconColor: '#4C4DDC',
+    iconColor: '#111111',
     extra: { to: n.to || '' },
     schedule: n.every
       ? { on: { hour: n.hour, minute: n.minute }, allowWhileIdle: true }
