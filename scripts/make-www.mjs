@@ -10,6 +10,8 @@ for (const f of fs.readdirSync('.')) {
   if (/\.(png|webmanifest)$/.test(f)) fs.copyFileSync(f, `${OUT}/${f}`);
 }
 
+fs.cpSync('fonts', `${OUT}/fonts`, { recursive: true });
+
 let html = fs.readFileSync('index.html', 'utf8');
 // native.js لازم يتحمّل قبل الصفحة عشان isNative() تكون جاهزة وقت التشغيل:
 // عليها متوقّف تسجيل الـ service worker وطريقة الدخول بجوجل.

@@ -1,5 +1,5 @@
 {
-  "name": "ميزان — إدارة مالية",
+  "name": "ميزان",
   "short_name": "ميزان",
   "description": "سجّل مصروفاتك ودخلك، اعرف بتصرف فين، وتابع ديونك وجمعياتك.",
   "lang": "ar",
@@ -9,8 +9,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0F1113",
-  "theme_color": "#0F1113",
+  "background_color": "#111111",
+  "theme_color": "#111111",
   "categories": ["finance", "productivity"],
   "prefer_related_applications": false,
   "icons": [

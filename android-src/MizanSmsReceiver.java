@@ -70,7 +70,7 @@ public class MizanSmsReceiver extends BroadcastReceiver {
         int icon = ctx.getResources().getIdentifier("ic_stat_mizan", "drawable", ctx.getPackageName());
         NotificationCompat.Builder n = new NotificationCompat.Builder(ctx, CH)
             .setSmallIcon(icon != 0 ? icon : android.R.drawable.ic_dialog_info)
-            .setColor(0xFF1F7A99)
+            .setColor(0xFF111111)
             .setContentTitle(title)
             .setContentText(text)
             .setAutoCancel(true)

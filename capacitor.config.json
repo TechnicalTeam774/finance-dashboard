@@ -3,7 +3,7 @@
   "appName": "ميزان",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#F4F5FA"
+    "backgroundColor": "#F5F5F5"
   },
   "plugins": {
     "SystemBars": {
@@ -18,7 +18,7 @@
     },
     "LocalNotifications": {
       "smallIcon": "ic_stat_mizan",
-      "iconColor": "#4C4DDC"
+      "iconColor": "#111111"
     }
   }
 }
